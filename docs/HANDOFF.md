@@ -15,7 +15,7 @@
 - `classics.js`：10 題驗證過之開局、避毒戰術、2×2 變體與精確殘局題庫。
 - `pvp.js`：PeerJS Cloud WebRTC P2P、4 碼房號、最多 8 人唯讀觀戰、雙方同意電腦輔助與嚴格封包驗證。
 - `app.js` / `style.css` / `index.html` / `locales.js`（18 語系）/ `qr.js`：完整前端介面與 `localStorage` 自動續盤（`quarto.state.v1`）。
-- 目前版本：`v001`（尚未初始化 Git／未提交／未推送／未登記 `webApps`）。
+- 目前版本：`v001`（已完成本機 `main` 首次提交 `8b06b3f`；因同時多專案建庫觸發 GitHub `createRepository` 短期速率限制 HTTP 403，尚未建立遠端 `peterkuo/quarto`、推送 Pages 與同步 `webApps`）。
 
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生 `offline.html`（自動排除 `site.js`、`download.js`、`versions.js`、`pvp.js`，確保 0 網路呼叫並通過 `history.mjs` 封存安全檢查）。
