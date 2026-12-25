@@ -1,0 +1,36 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Static & offline verification
+        run: node --test tools/verify.mjs
+      - name: Differential, invariant, tactical & P2P audit (Gates 1, 2, 3, 5)
+        run: node tools/audit-quarto.mjs
+      - name: Targeted mutation testing (Gate 4)
+        run: node tools/audit-mutation.mjs
+      - name: AI L1-L6 monotonic level calibration
+        run: node tools/calibrate-levels.mjs
+      - name: Post-deploy Pages HTTP check (public main push)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+        continue-on-error: true
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          sleep 20
+          BASE="https://${OWNER}.github.io/${REPO}"
+          VER="$(node -e "console.log(require('fs').readFileSync('version.js','utf8').match(/RELEASE = '([^']+)'/)?.[1]||'')")"
+          curl -sf "${BASE}/" > /dev/null
+          curl -sf "${BASE}/offline.html" > /dev/null
+          curl -sf "${BASE}/version.js" | grep -q "${VER}"

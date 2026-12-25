@@ -6,8 +6,13 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Quarto — offline-ready 4×4 four-attribute strategy board game with exact-endgame Bitboard AI, optional 2×2 variant, study puzzles, endgame setup, and P2P online play with spectators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quarto">
+  <meta property="og:description" content="Quarto — offline-ready 4×4 four-attribute strategy board game with exact-endgame Bitboard AI, optional 2×2 variant, study puzzles, endgame setup, and P2P online play with spectators.">
   <title>Quarto</title>
   <!-- web:head -->
+  <meta property="og:url" content="https://peterkuo.github.io/quarto/">
+  <meta property="og:image" content="https://peterkuo.github.io/quarto/icons/app-512.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
@@ -67,6 +72,7 @@
             <div class="status-right">
               <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
               <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
+              <button id="winShareBtn" type="button" class="mini-pill win-share-btn" hidden data-text="shareAction">Share</button>
               <span id="statusMeta" dir="ltr"></span>
             </div>
           </div>
@@ -329,6 +335,10 @@
         </div>
       </div>
       <div class="export-grid">
+        <button id="shareNativeUrlBtn" type="button" class="export-card export-card-wide is-featured">
+          <strong data-text="shareNativeUrl">Share link</strong>
+          <span data-text="shareNativeUrlDesc">Send link via system share sheet or copy clean URL</span>
+        </button>
         <button id="shareBoardBtn" type="button" class="export-card export-card-wide">
           <strong data-text="shareBoardBtn">Share board PNG + URL</strong>
           <span data-text="shareBoardDesc">Share or save a crisp PNG image of the current board with link</span>
@@ -474,6 +484,13 @@
     </footer>
   </dialog>
 
+  <div id="errorHatch" class="error-hatch" role="alert" hidden>
+    <span id="errorHatchText" data-text="errorNotice">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-hatch-actions">
+      <button id="errorResetBtn" type="button" data-text="errorReset">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="primary-btn" data-text="errorReload">Reload</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 </body>
 </html>

@@ -195,7 +195,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Share",
+    "shareNativeUrl": "Share link",
+    "shareNativeUrlDesc": "Send via system share sheet or copy clean URL",
+    "shareTextWin": "I finished a game of Quarto!",
+    "errorNotice": "Something went wrong. Reload or reset saved settings to continue.",
+    "errorReset": "Reset settings",
+    "errorReload": "Reload",
+    "undoReqSent": "Undo request sent",
+    "undoConsentAsk": "Opponent requests to undo the last move",
+    "undoDeclined": "Opponent declined undo"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -391,7 +401,17 @@ const messages = {
     "savedImage": "已儲存盤面 PNG",
     "downloaded": "已下載 .txt 棋譜",
     "rulesTitle": "Quarto 四屬性棋規則與評估說明",
-    "rulesText": "Quarto 在 4×4 盤面使用 16 顆四屬性棋子（深／淺、高／矮、圓／方、實心／空心）。每回合先將對手交給你的棋子放入空位，再從棋池挑一顆交給對手。任一列、行或對角線（開啟 2×2 變體時亦包含任一 2×2 小方陣）的 4 顆棋子共享任一屬性即勝！開啟「◎ 評估」時，單人對 AI 會依對手難度換算預期勝率；進入殘局完全算透區間則會直接標示「已算透：必勝（N 步）／必和／必負（N 步）」。"
+    "rulesText": "Quarto 在 4×4 盤面使用 16 顆四屬性棋子（深／淺、高／矮、圓／方、實心／空心）。每回合先將對手交給你的棋子放入空位，再從棋池挑一顆交給對手。任一列、行或對角線（開啟 2×2 變體時亦包含任一 2×2 小方陣）的 4 顆棋子共享任一屬性即勝！開啟「◎ 評估」時，單人對 AI 會依對手難度換算預期勝率；進入殘局完全算透區間則會直接標示「已算透：必勝（N 步）／必和／必負（N 步）」。",
+    "shareAction": "分享",
+    "shareNativeUrl": "分享連結",
+    "shareNativeUrlDesc": "透過系統分享面板傳送或複製乾淨網址",
+    "shareTextWin": "我剛完成一局 Quarto 四屬性棋！",
+    "errorNotice": "發生未預期錯誤，可重新載入或重設設定後繼續。",
+    "errorReset": "重設設定",
+    "errorReload": "重新載入",
+    "undoReqSent": "已送出悔棋請求",
+    "undoConsentAsk": "對方請求悔棋一步，是否同意？",
+    "undoDeclined": "對方拒絕悔棋"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -587,7 +607,17 @@ const messages = {
     "savedImage": "已儲存盤面 PNG",
     "downloaded": "已下載 .txt 棋譜",
     "rulesTitle": "Quarto 四属性棋规则与评估说明",
-    "rulesText": "Quarto 在 4×4 盘面使用 16 颗四属性棋子（深／浅、高／矮、圆／方、实心／空心）。每回合先将对手交给你的棋子放入空位，再从棋池挑一颗交给对手。任一列、行或对角线（开启 2×2 变体时亦包含任一 2×2 小方阵）的 4 颗棋子共享任一属性即胜！开启“◎ 评估”时，单人对 AI 会依对手难度换算预期胜率；进入残局完全算透区间则会直接标示“已算透：必胜（N 步）／必和／必负（N 步）”。"
+    "rulesText": "Quarto 在 4×4 盘面使用 16 颗四属性棋子（深／浅、高／矮、圆／方、实心／空心）。每回合先将对手交给你的棋子放入空位，再从棋池挑一颗交给对手。任一列、行或对角线（开启 2×2 变体时亦包含任一 2×2 小方阵）的 4 颗棋子共享任一属性即胜！开启“◎ 评估”时，单人对 AI 会依对手难度换算预期胜率；进入残局完全算透区间则会直接标示“已算透：必胜（N 步）／必和／必负（N 步）”。",
+    "shareAction": "分享",
+    "shareNativeUrl": "分享链接",
+    "shareNativeUrlDesc": "通过系统分享或复制干净网址",
+    "shareTextWin": "我刚完成一局 Quarto 四属性棋！",
+    "errorNotice": "发生未预期错误，可重新加载或重置设置后继续。",
+    "errorReset": "重置设置",
+    "errorReload": "重新加载",
+    "undoReqSent": "已发送悔棋请求",
+    "undoConsentAsk": "对方请求悔棋一步，是否同意？",
+    "undoDeclined": "对方拒绝悔棋"
   },
   "ja": {
     "name": "日本語",
@@ -783,7 +813,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "共有",
+    "shareNativeUrl": "リンクを共有",
+    "shareNativeUrlDesc": "共有シートまたはURLコピーで送信",
+    "shareTextWin": "Quarto を1局終えました！",
+    "errorNotice": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
+    "errorReset": "設定をリセット",
+    "errorReload": "再読み込み",
+    "undoReqSent": "待ったのリクエストを送信しました",
+    "undoConsentAsk": "相手が1手戻すことをリクエストしています",
+    "undoDeclined": "相手が待ったを辞退しました"
   },
   "ko": {
     "name": "한국어",
@@ -979,7 +1019,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "공유",
+    "shareNativeUrl": "링크 공유",
+    "shareNativeUrlDesc": "시스템 공유 창 또는 URL 복사로 전송",
+    "shareTextWin": "Quarto 한 판을 마쳤습니다!",
+    "errorNotice": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
+    "errorReset": "설정 초기화",
+    "errorReload": "새로고침",
+    "undoReqSent": "무르기 요청을 보냈습니다",
+    "undoConsentAsk": "상대가 마지막 수 무르기를 요청했습니다",
+    "undoDeclined": "상대가 무르기를 거절했습니다"
   },
   "es": {
     "name": "Español",
@@ -1175,7 +1225,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Compartir",
+    "shareNativeUrl": "Compartir enlace",
+    "shareNativeUrlDesc": "Enviar con el menú del sistema o copiar URL limpia",
+    "shareTextWin": "¡Terminé una partida de Quarto!",
+    "errorNotice": "Ocurrió un error inesperado. Recarga o restablece los ajustes.",
+    "errorReset": "Restablecer ajustes",
+    "errorReload": "Recargar",
+    "undoReqSent": "Solicitud de deshacer enviada",
+    "undoConsentAsk": "El rival pide deshacer el último movimiento",
+    "undoDeclined": "El rival rechazó deshacer"
   },
   "pt": {
     "name": "Português",
@@ -1371,7 +1431,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Compartilhar",
+    "shareNativeUrl": "Compartilhar link",
+    "shareNativeUrlDesc": "Enviar pelo menu do sistema ou copiar URL limpa",
+    "shareTextWin": "Terminei uma partida de Quarto!",
+    "errorNotice": "Ocorreu um erro inesperado. Recarregue ou redefina as configurações.",
+    "errorReset": "Redefinir configurações",
+    "errorReload": "Recarregar",
+    "undoReqSent": "Pedido para desfazer enviado",
+    "undoConsentAsk": "O oponente pede para desfazer a última jogada",
+    "undoDeclined": "O oponente recusou desfazer"
   },
   "fr": {
     "name": "Français",
@@ -1567,7 +1637,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Partager",
+    "shareNativeUrl": "Partager le lien",
+    "shareNativeUrlDesc": "Envoyer via le partage système ou copier l’URL propre",
+    "shareTextWin": "J’ai terminé une partie de Quarto !",
+    "errorNotice": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
+    "errorReset": "Réinitialiser",
+    "errorReload": "Recharger",
+    "undoReqSent": "Demande d’annulation envoyée",
+    "undoConsentAsk": "L’adversaire demande d’annuler le dernier coup",
+    "undoDeclined": "L’adversaire a refusé l’annulation"
   },
   "de": {
     "name": "Deutsch",
@@ -1763,7 +1843,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Teilen",
+    "shareNativeUrl": "Link teilen",
+    "shareNativeUrlDesc": "Per System-Teilen senden oder saubere URL kopieren",
+    "shareTextWin": "Ich habe eine Partie Quarto beendet!",
+    "errorNotice": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReset": "Einstellungen zurücksetzen",
+    "errorReload": "Neu laden",
+    "undoReqSent": "Anfrage zum Zurücknehmen gesendet",
+    "undoConsentAsk": "Gegner möchte den letzten Zug zurücknehmen",
+    "undoDeclined": "Gegner hat abgelehnt"
   },
   "it": {
     "name": "Italiano",
@@ -1959,7 +2049,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Condividi",
+    "shareNativeUrl": "Condividi link",
+    "shareNativeUrlDesc": "Invia tramite condivisione di sistema o copia URL pulito",
+    "shareTextWin": "Ho concluso una partita a Quarto!",
+    "errorNotice": "Si è verificato un errore imprevisto. Ricarica o reimposta le impostazioni.",
+    "errorReset": "Reimposta impostazioni",
+    "errorReload": "Ricarica",
+    "undoReqSent": "Richiesta di annullamento inviata",
+    "undoConsentAsk": "L’avversario chiede di annullare l’ultima mossa",
+    "undoDeclined": "L’avversario ha rifiutato"
   },
   "ru": {
     "name": "Русский",
@@ -2155,7 +2255,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Поделиться",
+    "shareNativeUrl": "Поделиться ссылкой",
+    "shareNativeUrlDesc": "Отправить через системное меню или скопировать чистую ссылку",
+    "shareTextWin": "Я завершил партию в Quarto!",
+    "errorNotice": "Произошла непредвиденная ошибка. Перезагрузите или сбросьте настройки.",
+    "errorReset": "Сбросить настройки",
+    "errorReload": "Перезагрузить",
+    "undoReqSent": "Запрос на отмену хода отправлен",
+    "undoConsentAsk": "Соперник просит отменить последний ход",
+    "undoDeclined": "Соперник отклонил отмену хода"
   },
   "tr": {
     "name": "Türkçe",
@@ -2351,7 +2461,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Paylaş",
+    "shareNativeUrl": "Bağlantıyı paylaş",
+    "shareNativeUrlDesc": "Sistem paylaşımıyla gönder veya temiz bağlantıyı kopyala",
+    "shareTextWin": "Bir Quarto oyununu tamamladım!",
+    "errorNotice": "Beklenmeyen bir hata oluştu. Yeniden yükleyin veya ayarları sıfırlayın.",
+    "errorReset": "Ayarları sıfırla",
+    "errorReload": "Yeniden yükle",
+    "undoReqSent": "Geri alma isteği gönderildi",
+    "undoConsentAsk": "Rakip son hamleyi geri almak istiyor",
+    "undoDeclined": "Rakip geri almayı reddetti"
   },
   "ar": {
     "name": "العربية",
@@ -2547,7 +2667,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "مشاركة",
+    "shareNativeUrl": "مشاركة الرابط",
+    "shareNativeUrlDesc": "إرسال عبر قائمة النظام أو نسخ رابط نظيف",
+    "shareTextWin": "أنهيتُ مباراة في كوارتو!",
+    "errorNotice": "حدث خطأ غير متوقع. أعد التحميل أو أعد ضبط الإعدادات.",
+    "errorReset": "إعادة ضبط الإعدادات",
+    "errorReload": "إعادة التحميل",
+    "undoReqSent": "تم إرسال طلب التراجع",
+    "undoConsentAsk": "يطلب الخصم التراجع عن النقلة الأخيرة",
+    "undoDeclined": "رفض الخصم طلب التراجع"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2743,7 +2873,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "शेयर करें",
+    "shareNativeUrl": "लिंक शेयर करें",
+    "shareNativeUrlDesc": "सिस्टम शेयर से भेजें या साफ URL कॉपी करें",
+    "shareTextWin": "मैंने Quarto का एक मैच पूरा किया!",
+    "errorNotice": "एक अनपेक्षित त्रुटि हुई। पुनः लोड करें या सेटिंग रीसेट करें।",
+    "errorReset": "सेटिंग रीसेट करें",
+    "errorReload": "पुनः लोड करें",
+    "undoReqSent": "पूर्ववत अनुरोध भेजा गया",
+    "undoConsentAsk": "विरोधी पिछली चाल वापस लेना चाहता है",
+    "undoDeclined": "विरोधी ने पूर्ववत अस्वीकार कर दिया"
   },
   "bn": {
     "name": "বাংলা",
@@ -2939,7 +3079,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "শেয়ার",
+    "shareNativeUrl": "লিঙ্ক শেয়ার করুন",
+    "shareNativeUrlDesc": "সিস্টেম শেয়ারে পাঠান বা পরিষ্কার URL কপি করুন",
+    "shareTextWin": "আমি Quarto-এর একটি খেলা শেষ করেছি!",
+    "errorNotice": "অপ্রত্যাশিত ত্রুটি ঘটেছে। রিলোড করুন বা সেটিংস রিসেট করুন।",
+    "errorReset": "সেটিংস রিসেট",
+    "errorReload": "রিলোড",
+    "undoReqSent": "ফেরত নেওয়ার অনুরোধ পাঠানো হয়েছে",
+    "undoConsentAsk": "প্রতিপক্ষ শেষ চাল ফেরত নিতে চাইছে",
+    "undoDeclined": "প্রতিপক্ষ প্রত্যাখ্যান করেছে"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3135,7 +3285,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Bagikan",
+    "shareNativeUrl": "Bagikan tautan",
+    "shareNativeUrlDesc": "Kirim lewat menu berbagi sistem atau salin URL bersih",
+    "shareTextWin": "Saya baru menyelesaikan permainan Quarto!",
+    "errorNotice": "Terjadi kesalahan tak terduga. Muat ulang atau atur ulang setelan.",
+    "errorReset": "Atur ulang setelan",
+    "errorReload": "Muat ulang",
+    "undoReqSent": "Permintaan batal langkah dikirim",
+    "undoConsentAsk": "Lawan meminta membatalkan langkah terakhir",
+    "undoDeclined": "Lawan menolak pembatalan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3331,7 +3491,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Chia sẻ",
+    "shareNativeUrl": "Chia sẻ liên kết",
+    "shareNativeUrlDesc": "Gửi qua menu hệ thống hoặc sao chép URL sạch",
+    "shareTextWin": "Tôi vừa hoàn thành một ván Quarto!",
+    "errorNotice": "Đã xảy ra lỗi không mong muốn. Hãy tải lại hoặc đặt lại cài đặt.",
+    "errorReset": "Đặt lại cài đặt",
+    "errorReload": "Tải lại",
+    "undoReqSent": "Đã gửi yêu cầu đi lại",
+    "undoConsentAsk": "Đối thủ yêu cầu đi lại nước vừa rồi",
+    "undoDeclined": "Đối thủ đã từ chối"
   },
   "th": {
     "name": "ไทย",
@@ -3527,9 +3697,20 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "แชร์",
+    "shareNativeUrl": "แชร์ลิงก์",
+    "shareNativeUrlDesc": "ส่งผ่านเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "shareTextWin": "ฉันเพิ่งเล่น Quarto จบหนึ่งกระดาน!",
+    "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดโหลดใหม่หรือรีเซ็ตการตั้งค่า",
+    "errorReset": "รีเซ็ตการตั้งค่า",
+    "errorReload": "โหลดใหม่",
+    "undoReqSent": "ส่งคำขอเดินย้อนกลับแล้ว",
+    "undoConsentAsk": "คู่แข่งขอย้อนกลับตาที่แล้ว",
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอย้อนกลับ"
   }
 };
+
 
 function matchLanguage(tag) {
   if (!tag) return;

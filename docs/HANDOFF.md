@@ -1,30 +1,42 @@
 # 專案交接 — Quarto (`quarto`)
 
 ## 目標與使用情境
-- 全裝置離線優先 4×4 四屬性策略棋盤遊戲（桌機橫向雙欄＋手機直向單欄 `390×844` 零溢出），完整對齊 `xiangqi` 母版功能與 6 道品質驗收。
+- 全裝置離線優先 4×4 四屬性策略棋盤遊戲（桌機橫向雙欄＋手機直向單欄 `390×844` 零溢出），完整對齊 `xiangqi` 母版功能、`d6540e5` 最新共通規範與 6 道品質驗收。
 
 ## 使用者已確認的偏好、專案例外及原因
 - 規則：標準 4×4（10 勝線）自動判勝（無須手動喊 Quarto），並於 `☰ 模式`／擺殘局內提供進階「2×2 方塊也算勝」（19 勝線）開關。
-- 悔棋／記譜粒度：每個獨立動作（挑首子／放子／挑子）為一歷史節點，方便精準悔棋、猜著與接手續下。
+- 悔棋／記譜粒度：每個獨立動作（挑首子／放子／挑子）為一歷史節點；AI 對戰無條件可悔棋，同機雙人與線上 P2P 採雙方同意制（`#pvpConsentBanner`、`undo_req`／`undo_res`）。
 - AI：純 JS 單一輕量版（MIT）即達數學完美解級別，不另出 `*-master`。
 - 憲法 10 項清單：0 省略，全數實作。
+- R053 分享歸類：**成果／互動／帶參數型** — 保留頂列獨立彎箭頭 `#quickShareBtn` 開 `#shareDialog`（內置頂「分享連結」`#shareNativeUrlBtn`、棋盤 PNG、QR Code、位置連結、棋譜與房號連結），結算畫面另於 `.status-right` 浮現高動機「分享」鈕 `#winShareBtn`，優先呼叫 `navigator.share`，不支援時降級複製乾淨網址並顯示 1.8s 不擠動版面 Toast。
 
 ## 檔案分工、資料保存、版本與快取機制
 - `engine.js`：8×16-bit 屬性 Bitboard、標準／2×2 雙規則、D4 對稱、`Q1:...` 盤面碼與文字棋譜匯入匯出。
 - `ai.js`：Zobrist 置換表、雙階段 PVS、安全子／毒子剪枝、殘局完全算透、L1–L6 校準與 `opponentLevel` 勝率模型。
 - `classics.js`：10 題驗證過之開局、避毒戰術、2×2 變體與精確殘局題庫。
-- `pvp.js`：PeerJS Cloud WebRTC P2P、4 碼房號、最多 8 人唯讀觀戰、雙方同意電腦輔助與嚴格封包驗證。
-- `app.js` / `style.css` / `index.html` / `locales.js`（18 語系）/ `qr.js`：完整前端介面與 `localStorage` 自動續盤（`quarto.state.v1`）。
-- 目前版本：`v001`（已完成本機 `main` 首次提交 `8b06b3f`；因同時多專案建庫觸發 GitHub `createRepository` 短期速率限制 HTTP 403，尚未建立遠端 `peterkuo/quarto`、推送 Pages 與同步 `webApps`）。
+- `pvp.js`：PeerJS Cloud WebRTC P2P、4 碼房號、最多 8 人唯讀觀戰、雙方同意電腦輔助與悔棋協商（`undo_req`／`undo_res`）及嚴格封包驗證。
+- `app.js` / `style.css` / `index.html` / `locales.js`（18 語系）/ `qr.js`：
+  - Design Tokens（`--bg`、`--surface`、`--ink`、`--accent`、`--line`、`--radius`、`--tap-min: 44px`）、`:focus-visible`、WCAG AA `--muted: #5b5449`、`@media (prefers-reduced-motion: reduce)`、SVG 棋盤鍵盤操作（`tabindex="0"` + Enter/Space）。
+  - 防禦性前端：`localStorage` 全包裝 `try/catch`（僅用 `getItem`/`setItem`/`removeItem` 相容 `history.mjs`）並帶 `schemaVersion: 1`，損毀 JSON 或不相容版號安全降級；全域 `error`/`unhandledrejection` 逃生出口 `#errorHatch`（重設設定／`history.go(0)` 重新載入）。
+  - Open Graph：`og:type`、`og:title`、`og:description`（`og:url`、`og:image` 置於 `<!-- web:head -->` 內避免污染 `offline.html`）。
+  - 快捷鍵：`?` 開說明、`Esc` 關彈窗、`Ctrl/⌘+S` 下載離線單檔。
+- `.github/workflows/verify.yml`：自動化 CI 執行 `verify.mjs`、`audit-quarto.mjs`、`audit-mutation.mjs`、`calibrate-levels.mjs` 及部署後 HTTP 檢查。
+- 目前版本：`v002`（`v001` 離線快照已封存於 `history/v001.html` 與 `history/index.json`）。
+- 遠端狀態：`remote_pending`（本機尚未設定 `origin` 遠端，因先前同時多專案建庫觸發 GitHub `createRepository` 速率限制 HTTP 403；尚未推送 GitHub Pages 與同步 `webApps`）。
 
 ## 單檔離線版產生與驗收、授權和素材來源
-- `node tools/offline.mjs` 產生 `offline.html`（自動排除 `site.js`、`download.js`、`versions.js`、`pvp.js`，確保 0 網路呼叫並通過 `history.mjs` 封存安全檢查）。
+- `node tools/offline.mjs` 產生 `v002` `offline.html`（自動排除 `site.js`、`download.js`、`versions.js`、`pvp.js`，零外部 CDN／網路呼叫並通過 `history.mjs` 檢查）。
 - 全部程式、SVG 2.5D 棋子與 PNG 圖示均為自製原創，採 MIT License（`by TaiOne`）。
 
 ## 本機預覽、測試、建置及發布指令
-- 區網預覽（執行中）：`http://192.168.1.25:4201`（`node tools/preview.mjs 4201 --lan 192.168.1.25`）
-- 驗證指令：`node --test tools/verify.mjs`、`node tools/audit-quarto.mjs`、`node tools/audit-mutation.mjs`、`node tools/calibrate-levels.mjs`。
+- 區網預覽：`node tools/preview.mjs 4201 --lan 192.168.1.25`
+- 驗證指令：`node --test tools/verify.mjs`、`node tools/audit-quarto.mjs`、`node tools/audit-mutation.mjs`、`node tools/calibrate-levels.mjs`
 
 ## 已測項目與結果、實機待測項目
-- 已測全綠燈：Gate 1–6、`verify.mjs` 18/18、12/12 突變 100% KILLED、`calibrate-levels.mjs` 全項達標、Desktop `1280×800` & Mobile `390×844` Edge Chromium E2E（0 錯誤、0px 溢出、QR `<svg>` `200×200` 渲染、打譜／擺殘局／匯入／評估全過）。
-- 待使用者試玩確認：實體手機手感與 4 屬性辨識度確認；獲准「發布」後才執行 `git init`／提交／推送 GitHub Pages 與 `webApps` 同步。
+- 已測全綠燈（`v002`）：
+  - `tools/verify.mjs`：18/18 PASS（18 語系完整翻譯、離線單檔、`history/v001.html` 封存驗證、QR 直接呼叫）。
+  - `tools/audit-quarto.mjs`：Gate 1（3,000 局差分／67,446 手）、Gate 2（200 局不變量＋D4 8 對稱）、Gate 3（10 題經典／戰術／`opponentLevel`／殘局算透）、Gate 5（14 項 P2P 故障注入）全 PASS。
+  - `tools/audit-mutation.mjs`：12/12 KILLED（100%）。
+  - `tools/calibrate-levels.mjs`：ALL GREEN（L2vL1 75.0%、L3vL2 66.7%、L4vL3 74.0%、L5vL4 76.0%、L6vL5 65.6%；L3–L6 一步殺／避毒 0/40 漏失；L4–L6 100% 確定；P95 L1–L5 ≤ 84.30ms、L6 307.86ms）。
+  - 無頭 Edge CDP 煙霧測試：Desktop `1280×800`、Mobile `390×844`、`file:// offline.html` 全數 0 `console.error`、0 `pageerror`、0 HTTP≥400、0px 水平溢位、主要按鈕 ≥ 44×44px、QR `200×200`、R053 1.8s 不擠動版面 Toast、`schemaVersion: 1` 重整還原與損毀／未來版號安全降級、同機雙人同意制悔棋、`?`/`Esc`、`#errorHatch`、`prefers-reduced-motion` 全 PASS。
+- 實機待測／下一步：補建 GitHub 遠端倉庫 `peterkuo/quarto`、執行 `git push -u origin main` 啟用 GitHub Pages 並由協調者統一同步 `webApps` 公開清單；實體手機確認觸控手感與 4 屬性辨識度。

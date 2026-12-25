@@ -115,6 +115,35 @@ const QuartoP2P = (() => {
       return { ok: true, kind: 'undo', state: prev };
     }
 
+    if (packet.type === 'undo_req') {
+      if (!state || state.ply === 0) return { ok: false, reason: 'nothingToUndo' };
+      if (!Number.isInteger(packet.seq) || packet.seq !== state.ply) {
+        return { ok: false, reason: 'undoSeqMismatch' };
+      }
+      return {
+        ok: true,
+        kind: 'undo_req',
+        seq: packet.seq,
+        reqId: typeof packet.reqId === 'string' ? packet.reqId : ''
+      };
+    }
+
+    if (packet.type === 'undo_res') {
+      if (typeof packet.accept !== 'boolean') {
+        return { ok: false, reason: 'invalidUndoRes' };
+      }
+      if (packet.accept && (!state || state.ply === 0 || !Number.isInteger(packet.seq) || packet.seq !== state.ply)) {
+        return { ok: false, reason: 'undoSeqMismatch' };
+      }
+      return {
+        ok: true,
+        kind: 'undo_res',
+        accept: packet.accept,
+        seq: Number.isInteger(packet.seq) ? packet.seq : 0,
+        reqId: typeof packet.reqId === 'string' ? packet.reqId : ''
+      };
+    }
+
     if (packet.type === 'resign') {
       if (!state || state.finished) return { ok: false, reason: 'gameFinished' };
       if (packet.player !== engine.P1 && packet.player !== engine.P2) {

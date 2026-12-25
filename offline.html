@@ -6,6 +6,9 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Quarto — offline-ready 4×4 four-attribute strategy board game with exact-endgame Bitboard AI, optional 2×2 variant, study puzzles, endgame setup, and P2P online play with spectators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quarto">
+  <meta property="og:description" content="Quarto — offline-ready 4×4 four-attribute strategy board game with exact-endgame Bitboard AI, optional 2×2 variant, study puzzles, endgame setup, and P2P online play with spectators.">
   <title>Quarto</title>
   <meta name="robots" content="noindex">
   <style>
@@ -13,16 +16,20 @@
   font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --bg: #f4f1e8;
   --surface: #fbf9f3;
+  --surface-alt: #efe9dc;
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5b5449;
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
   --p1: #38574a;
   --p2: #9b5a2e;
   --danger: #a8322d;
+  --radius: 12px;
+  --tap-min: 44px;
+  --shadow-sm: 0 2px 8px rgba(44, 42, 38, 0.06);
   --top-gap: 14px;
   background: var(--bg);
   color: var(--ink);
@@ -121,35 +128,39 @@ main {
 }
 
 button, select, input, #offline {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
   background: var(--btn);
   color: var(--ink);
-  padding: 5px 10px;
+  padding: 6px 11px;
   cursor: pointer;
   touch-action: manipulation;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
 }
 
 button:hover, select:hover, #offline:hover { background: var(--btn-active); }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: 0.48; cursor: not-allowed; }
 button.primary-btn { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 button.primary-btn:hover { filter: brightness(1.08); background: var(--accent); }
 button.danger-btn { background: #f3dfde; color: var(--danger); font-weight: 600; }
 button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+button.primary-btn:focus-visible, button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
 
 select { font-size: 0.86rem; padding-inline: 8px; }
-#language { min-width: 112px; max-width: 9.2rem; }
+#language { min-width: 112px; max-width: 9.2rem; white-space: nowrap; }
 #levelSelect { font-weight: 600; min-width: 54px; }
-#quickShareBtn, #help { min-width: 36px; padding: 0; }
+#quickShareBtn, #help { min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; }
 .pvp-badge { background: #e4ebf5; color: #244a75; font-weight: 700; font-size: 0.82rem; }
 
 /* Workspace: Desktop 2-column, Mobile 1-column */
@@ -176,9 +187,10 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   justify-content: space-between;
   gap: 8px;
   padding: 7px 11px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
   min-width: 0;
   flex-wrap: wrap;
 }
@@ -208,11 +220,18 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   font-variant-numeric: tabular-nums;
 }
 .mini-pill {
-  min-height: 28px;
-  padding: 2px 9px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 3px 10px;
   font-size: 0.78rem;
+  font-weight: 600;
   border-radius: 999px;
 }
+.win-share-btn {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.win-share-btn:hover { background: var(--accent); filter: brightness(1.08); }
 .consent-banner {
   display: flex;
   align-items: center;
@@ -239,6 +258,7 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   width: 100%;
   max-width: 480px;
   aspect-ratio: 1 / 1;
+  filter: drop-shadow(0 6px 14px rgba(44, 38, 28, 0.12));
 }
 .board-svg {
   width: 100%;
@@ -250,6 +270,9 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 }
 .cell-hit { cursor: pointer; fill: transparent; }
 .cell-hit.is-disabled { cursor: default; }
+.cell-hit:focus { outline: none; }
+.cell-hit:focus-visible + .cell-hover-ring,
+.cell-group:focus-within .cell-hover-ring { opacity: 0.95; stroke-dasharray: none; }
 .cell-hover-ring {
   fill: none;
   stroke: var(--accent);
@@ -265,8 +288,9 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .pending-card, .pool-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 8px 10px;
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  box-shadow: var(--shadow-sm);
   min-width: 0;
 }
 .pending-card.is-place-phase {
@@ -384,22 +408,23 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .move-log {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   overflow-x: auto;
   padding: 6px 8px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
-  min-height: 38px;
+  box-shadow: var(--shadow-sm);
+  min-height: 44px;
   scrollbar-width: thin;
 }
 .move-chip {
   min-width: auto;
-  min-height: 26px;
-  padding: 2px 7px;
-  font-size: 0.76rem;
-  border-radius: 7px;
-  background: #efeae0;
+  min-height: 32px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  background: var(--surface-alt);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   flex: none;
@@ -430,8 +455,9 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .setup-bar, .study-bar {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 9px 10px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -441,7 +467,7 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .setup-toggles { display: flex; gap: 6px; flex-wrap: wrap; }
 .setup-hint { font-size: 0.8rem; color: var(--muted); }
 .setup-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.pill-btn { min-height: 32px; padding: 4px 10px; font-size: 0.8rem; border-radius: 999px; }
+.pill-btn { min-height: 36px; padding: 4px 11px; font-size: 0.8rem; border-radius: 999px; }
 
 .study-head strong { font-size: 0.94rem; display: block; }
 .study-note { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); }
@@ -477,7 +503,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   margin-bottom: 10px;
 }
 .dialog-head h2 { margin: 0; font-size: 1.06rem; }
-.icon-close { min-width: 34px; min-height: 34px; padding: 0; font-size: 1.25rem; }
+.icon-close { min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; font-size: 1.35rem; }
 
 .rule-box {
   background: #f0ece2;
@@ -514,8 +540,15 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   white-space: normal;
   min-width: 0;
 }
-.export-card strong { font-size: 0.84rem; }
-.export-card span { font-size: 0.74rem; color: var(--muted); }
+.export-card strong { font-size: 0.86rem; }
+.export-card span { font-size: 0.76rem; color: var(--muted); }
+.export-card.is-featured {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.export-card.is-featured:hover { background: var(--accent); filter: brightness(1.08); }
+.export-card.is-featured span { color: rgba(255, 255, 255, 0.86); }
+.export-card.is-featured:focus-visible { outline-color: var(--ink); }
 .export-card-wide { grid-column: 1 / -1; }
 .export-pair-card {
   background: #edf3f8;
@@ -603,22 +636,52 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 #helpDialog footer a { color: var(--accent); }
 #offline { width: 100%; justify-content: space-between; margin: 6px 0; }
 
-/* Top-layer toast */
+/* Top-layer toast (zero layout shift, 1.8s fade) */
 .app-toast {
   position: fixed;
   margin: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: #2c2a26;
   color: #fff;
   font-size: 0.82rem;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 8px 13px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
   max-width: min(90vw, 320px);
   white-space: normal;
   pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
+.app-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Global error recovery escape hatch */
+.error-hatch {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  max-width: 520px;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid #d7b2ae;
+  background: #fdf3f2;
+  color: #4f1a17;
+  font-size: 0.84rem;
+  box-shadow: 0 12px 32px rgba(44, 20, 18, 0.18);
+}
+.error-hatch-actions { display: flex; gap: 6px; margin-inline-start: auto; }
 
 /* Mobile portrait (<= 820px) */
 @media (max-width: 820px) {
@@ -634,10 +697,19 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   }
   .board-wrap { max-width: min(94vw, 370px); }
   #language { min-width: 7.4rem; max-width: 8.2rem; }
-  .pool-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .pool-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
   .export-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar { gap: 5px; }
   .top-controls { gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -683,6 +755,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
             <div class="status-right">
               <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
               <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
+              <button id="winShareBtn" type="button" class="mini-pill win-share-btn" hidden data-text="shareAction">Share</button>
               <span id="statusMeta" dir="ltr"></span>
             </div>
           </div>
@@ -945,6 +1018,10 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
         </div>
       </div>
       <div class="export-grid">
+        <button id="shareNativeUrlBtn" type="button" class="export-card export-card-wide is-featured">
+          <strong data-text="shareNativeUrl">Share link</strong>
+          <span data-text="shareNativeUrlDesc">Send link via system share sheet or copy clean URL</span>
+        </button>
         <button id="shareBoardBtn" type="button" class="export-card export-card-wide">
           <strong data-text="shareBoardBtn">Share board PNG + URL</strong>
           <span data-text="shareBoardDesc">Share or save a crisp PNG image of the current board with link</span>
@@ -1090,9 +1167,16 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 
+  <div id="errorHatch" class="error-hatch" role="alert" hidden>
+    <span id="errorHatchText" data-text="errorNotice">Something went wrong. You can reload or reset saved settings.</span>
+    <div class="error-hatch-actions">
+      <button id="errorResetBtn" type="button" data-text="errorReset">Reset settings</button>
+      <button id="errorReloadBtn" type="button" class="primary-btn" data-text="errorReload">Reload</button>
+    </div>
+  </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1292,7 +1376,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Share",
+    "shareNativeUrl": "Share link",
+    "shareNativeUrlDesc": "Send via system share sheet or copy clean URL",
+    "shareTextWin": "I finished a game of Quarto!",
+    "errorNotice": "Something went wrong. Reload or reset saved settings to continue.",
+    "errorReset": "Reset settings",
+    "errorReload": "Reload",
+    "undoReqSent": "Undo request sent",
+    "undoConsentAsk": "Opponent requests to undo the last move",
+    "undoDeclined": "Opponent declined undo"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1488,7 +1582,17 @@ const messages = {
     "savedImage": "已儲存盤面 PNG",
     "downloaded": "已下載 .txt 棋譜",
     "rulesTitle": "Quarto 四屬性棋規則與評估說明",
-    "rulesText": "Quarto 在 4×4 盤面使用 16 顆四屬性棋子（深／淺、高／矮、圓／方、實心／空心）。每回合先將對手交給你的棋子放入空位，再從棋池挑一顆交給對手。任一列、行或對角線（開啟 2×2 變體時亦包含任一 2×2 小方陣）的 4 顆棋子共享任一屬性即勝！開啟「◎ 評估」時，單人對 AI 會依對手難度換算預期勝率；進入殘局完全算透區間則會直接標示「已算透：必勝（N 步）／必和／必負（N 步）」。"
+    "rulesText": "Quarto 在 4×4 盤面使用 16 顆四屬性棋子（深／淺、高／矮、圓／方、實心／空心）。每回合先將對手交給你的棋子放入空位，再從棋池挑一顆交給對手。任一列、行或對角線（開啟 2×2 變體時亦包含任一 2×2 小方陣）的 4 顆棋子共享任一屬性即勝！開啟「◎ 評估」時，單人對 AI 會依對手難度換算預期勝率；進入殘局完全算透區間則會直接標示「已算透：必勝（N 步）／必和／必負（N 步）」。",
+    "shareAction": "分享",
+    "shareNativeUrl": "分享連結",
+    "shareNativeUrlDesc": "透過系統分享面板傳送或複製乾淨網址",
+    "shareTextWin": "我剛完成一局 Quarto 四屬性棋！",
+    "errorNotice": "發生未預期錯誤，可重新載入或重設設定後繼續。",
+    "errorReset": "重設設定",
+    "errorReload": "重新載入",
+    "undoReqSent": "已送出悔棋請求",
+    "undoConsentAsk": "對方請求悔棋一步，是否同意？",
+    "undoDeclined": "對方拒絕悔棋"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1684,7 +1788,17 @@ const messages = {
     "savedImage": "已儲存盤面 PNG",
     "downloaded": "已下載 .txt 棋譜",
     "rulesTitle": "Quarto 四属性棋规则与评估说明",
-    "rulesText": "Quarto 在 4×4 盘面使用 16 颗四属性棋子（深／浅、高／矮、圆／方、实心／空心）。每回合先将对手交给你的棋子放入空位，再从棋池挑一颗交给对手。任一列、行或对角线（开启 2×2 变体时亦包含任一 2×2 小方阵）的 4 颗棋子共享任一属性即胜！开启“◎ 评估”时，单人对 AI 会依对手难度换算预期胜率；进入残局完全算透区间则会直接标示“已算透：必胜（N 步）／必和／必负（N 步）”。"
+    "rulesText": "Quarto 在 4×4 盘面使用 16 颗四属性棋子（深／浅、高／矮、圆／方、实心／空心）。每回合先将对手交给你的棋子放入空位，再从棋池挑一颗交给对手。任一列、行或对角线（开启 2×2 变体时亦包含任一 2×2 小方阵）的 4 颗棋子共享任一属性即胜！开启“◎ 评估”时，单人对 AI 会依对手难度换算预期胜率；进入残局完全算透区间则会直接标示“已算透：必胜（N 步）／必和／必负（N 步）”。",
+    "shareAction": "分享",
+    "shareNativeUrl": "分享链接",
+    "shareNativeUrlDesc": "通过系统分享或复制干净网址",
+    "shareTextWin": "我刚完成一局 Quarto 四属性棋！",
+    "errorNotice": "发生未预期错误，可重新加载或重置设置后继续。",
+    "errorReset": "重置设置",
+    "errorReload": "重新加载",
+    "undoReqSent": "已发送悔棋请求",
+    "undoConsentAsk": "对方请求悔棋一步，是否同意？",
+    "undoDeclined": "对方拒绝悔棋"
   },
   "ja": {
     "name": "日本語",
@@ -1880,7 +1994,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "共有",
+    "shareNativeUrl": "リンクを共有",
+    "shareNativeUrlDesc": "共有シートまたはURLコピーで送信",
+    "shareTextWin": "Quarto を1局終えました！",
+    "errorNotice": "予期しないエラーが発生しました。再読み込みか設定リセットをお試しください。",
+    "errorReset": "設定をリセット",
+    "errorReload": "再読み込み",
+    "undoReqSent": "待ったのリクエストを送信しました",
+    "undoConsentAsk": "相手が1手戻すことをリクエストしています",
+    "undoDeclined": "相手が待ったを辞退しました"
   },
   "ko": {
     "name": "한국어",
@@ -2076,7 +2200,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "공유",
+    "shareNativeUrl": "링크 공유",
+    "shareNativeUrlDesc": "시스템 공유 창 또는 URL 복사로 전송",
+    "shareTextWin": "Quarto 한 판을 마쳤습니다!",
+    "errorNotice": "예기치 않은 오류가 발생했습니다. 새로고침하거나 설정을 초기화하세요.",
+    "errorReset": "설정 초기화",
+    "errorReload": "새로고침",
+    "undoReqSent": "무르기 요청을 보냈습니다",
+    "undoConsentAsk": "상대가 마지막 수 무르기를 요청했습니다",
+    "undoDeclined": "상대가 무르기를 거절했습니다"
   },
   "es": {
     "name": "Español",
@@ -2272,7 +2406,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Compartir",
+    "shareNativeUrl": "Compartir enlace",
+    "shareNativeUrlDesc": "Enviar con el menú del sistema o copiar URL limpia",
+    "shareTextWin": "¡Terminé una partida de Quarto!",
+    "errorNotice": "Ocurrió un error inesperado. Recarga o restablece los ajustes.",
+    "errorReset": "Restablecer ajustes",
+    "errorReload": "Recargar",
+    "undoReqSent": "Solicitud de deshacer enviada",
+    "undoConsentAsk": "El rival pide deshacer el último movimiento",
+    "undoDeclined": "El rival rechazó deshacer"
   },
   "pt": {
     "name": "Português",
@@ -2468,7 +2612,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Compartilhar",
+    "shareNativeUrl": "Compartilhar link",
+    "shareNativeUrlDesc": "Enviar pelo menu do sistema ou copiar URL limpa",
+    "shareTextWin": "Terminei uma partida de Quarto!",
+    "errorNotice": "Ocorreu um erro inesperado. Recarregue ou redefina as configurações.",
+    "errorReset": "Redefinir configurações",
+    "errorReload": "Recarregar",
+    "undoReqSent": "Pedido para desfazer enviado",
+    "undoConsentAsk": "O oponente pede para desfazer a última jogada",
+    "undoDeclined": "O oponente recusou desfazer"
   },
   "fr": {
     "name": "Français",
@@ -2664,7 +2818,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Partager",
+    "shareNativeUrl": "Partager le lien",
+    "shareNativeUrlDesc": "Envoyer via le partage système ou copier l’URL propre",
+    "shareTextWin": "J’ai terminé une partie de Quarto !",
+    "errorNotice": "Une erreur inattendue est survenue. Rechargez ou réinitialisez les réglages.",
+    "errorReset": "Réinitialiser",
+    "errorReload": "Recharger",
+    "undoReqSent": "Demande d’annulation envoyée",
+    "undoConsentAsk": "L’adversaire demande d’annuler le dernier coup",
+    "undoDeclined": "L’adversaire a refusé l’annulation"
   },
   "de": {
     "name": "Deutsch",
@@ -2860,7 +3024,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Teilen",
+    "shareNativeUrl": "Link teilen",
+    "shareNativeUrlDesc": "Per System-Teilen senden oder saubere URL kopieren",
+    "shareTextWin": "Ich habe eine Partie Quarto beendet!",
+    "errorNotice": "Ein unerwarteter Fehler ist aufgetreten. Neu laden oder Einstellungen zurücksetzen.",
+    "errorReset": "Einstellungen zurücksetzen",
+    "errorReload": "Neu laden",
+    "undoReqSent": "Anfrage zum Zurücknehmen gesendet",
+    "undoConsentAsk": "Gegner möchte den letzten Zug zurücknehmen",
+    "undoDeclined": "Gegner hat abgelehnt"
   },
   "it": {
     "name": "Italiano",
@@ -3056,7 +3230,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Condividi",
+    "shareNativeUrl": "Condividi link",
+    "shareNativeUrlDesc": "Invia tramite condivisione di sistema o copia URL pulito",
+    "shareTextWin": "Ho concluso una partita a Quarto!",
+    "errorNotice": "Si è verificato un errore imprevisto. Ricarica o reimposta le impostazioni.",
+    "errorReset": "Reimposta impostazioni",
+    "errorReload": "Ricarica",
+    "undoReqSent": "Richiesta di annullamento inviata",
+    "undoConsentAsk": "L’avversario chiede di annullare l’ultima mossa",
+    "undoDeclined": "L’avversario ha rifiutato"
   },
   "ru": {
     "name": "Русский",
@@ -3252,7 +3436,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Поделиться",
+    "shareNativeUrl": "Поделиться ссылкой",
+    "shareNativeUrlDesc": "Отправить через системное меню или скопировать чистую ссылку",
+    "shareTextWin": "Я завершил партию в Quarto!",
+    "errorNotice": "Произошла непредвиденная ошибка. Перезагрузите или сбросьте настройки.",
+    "errorReset": "Сбросить настройки",
+    "errorReload": "Перезагрузить",
+    "undoReqSent": "Запрос на отмену хода отправлен",
+    "undoConsentAsk": "Соперник просит отменить последний ход",
+    "undoDeclined": "Соперник отклонил отмену хода"
   },
   "tr": {
     "name": "Türkçe",
@@ -3448,7 +3642,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Paylaş",
+    "shareNativeUrl": "Bağlantıyı paylaş",
+    "shareNativeUrlDesc": "Sistem paylaşımıyla gönder veya temiz bağlantıyı kopyala",
+    "shareTextWin": "Bir Quarto oyununu tamamladım!",
+    "errorNotice": "Beklenmeyen bir hata oluştu. Yeniden yükleyin veya ayarları sıfırlayın.",
+    "errorReset": "Ayarları sıfırla",
+    "errorReload": "Yeniden yükle",
+    "undoReqSent": "Geri alma isteği gönderildi",
+    "undoConsentAsk": "Rakip son hamleyi geri almak istiyor",
+    "undoDeclined": "Rakip geri almayı reddetti"
   },
   "ar": {
     "name": "العربية",
@@ -3644,7 +3848,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "مشاركة",
+    "shareNativeUrl": "مشاركة الرابط",
+    "shareNativeUrlDesc": "إرسال عبر قائمة النظام أو نسخ رابط نظيف",
+    "shareTextWin": "أنهيتُ مباراة في كوارتو!",
+    "errorNotice": "حدث خطأ غير متوقع. أعد التحميل أو أعد ضبط الإعدادات.",
+    "errorReset": "إعادة ضبط الإعدادات",
+    "errorReload": "إعادة التحميل",
+    "undoReqSent": "تم إرسال طلب التراجع",
+    "undoConsentAsk": "يطلب الخصم التراجع عن النقلة الأخيرة",
+    "undoDeclined": "رفض الخصم طلب التراجع"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3840,7 +4054,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "शेयर करें",
+    "shareNativeUrl": "लिंक शेयर करें",
+    "shareNativeUrlDesc": "सिस्टम शेयर से भेजें या साफ URL कॉपी करें",
+    "shareTextWin": "मैंने Quarto का एक मैच पूरा किया!",
+    "errorNotice": "एक अनपेक्षित त्रुटि हुई। पुनः लोड करें या सेटिंग रीसेट करें।",
+    "errorReset": "सेटिंग रीसेट करें",
+    "errorReload": "पुनः लोड करें",
+    "undoReqSent": "पूर्ववत अनुरोध भेजा गया",
+    "undoConsentAsk": "विरोधी पिछली चाल वापस लेना चाहता है",
+    "undoDeclined": "विरोधी ने पूर्ववत अस्वीकार कर दिया"
   },
   "bn": {
     "name": "বাংলা",
@@ -4036,7 +4260,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "শেয়ার",
+    "shareNativeUrl": "লিঙ্ক শেয়ার করুন",
+    "shareNativeUrlDesc": "সিস্টেম শেয়ারে পাঠান বা পরিষ্কার URL কপি করুন",
+    "shareTextWin": "আমি Quarto-এর একটি খেলা শেষ করেছি!",
+    "errorNotice": "অপ্রত্যাশিত ত্রুটি ঘটেছে। রিলোড করুন বা সেটিংস রিসেট করুন।",
+    "errorReset": "সেটিংস রিসেট",
+    "errorReload": "রিলোড",
+    "undoReqSent": "ফেরত নেওয়ার অনুরোধ পাঠানো হয়েছে",
+    "undoConsentAsk": "প্রতিপক্ষ শেষ চাল ফেরত নিতে চাইছে",
+    "undoDeclined": "প্রতিপক্ষ প্রত্যাখ্যান করেছে"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4232,7 +4466,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Bagikan",
+    "shareNativeUrl": "Bagikan tautan",
+    "shareNativeUrlDesc": "Kirim lewat menu berbagi sistem atau salin URL bersih",
+    "shareTextWin": "Saya baru menyelesaikan permainan Quarto!",
+    "errorNotice": "Terjadi kesalahan tak terduga. Muat ulang atau atur ulang setelan.",
+    "errorReset": "Atur ulang setelan",
+    "errorReload": "Muat ulang",
+    "undoReqSent": "Permintaan batal langkah dikirim",
+    "undoConsentAsk": "Lawan meminta membatalkan langkah terakhir",
+    "undoDeclined": "Lawan menolak pembatalan"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4428,7 +4672,17 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "Chia sẻ",
+    "shareNativeUrl": "Chia sẻ liên kết",
+    "shareNativeUrlDesc": "Gửi qua menu hệ thống hoặc sao chép URL sạch",
+    "shareTextWin": "Tôi vừa hoàn thành một ván Quarto!",
+    "errorNotice": "Đã xảy ra lỗi không mong muốn. Hãy tải lại hoặc đặt lại cài đặt.",
+    "errorReset": "Đặt lại cài đặt",
+    "errorReload": "Tải lại",
+    "undoReqSent": "Đã gửi yêu cầu đi lại",
+    "undoConsentAsk": "Đối thủ yêu cầu đi lại nước vừa rồi",
+    "undoDeclined": "Đối thủ đã từ chối"
   },
   "th": {
     "name": "ไทย",
@@ -4624,9 +4878,20 @@ const messages = {
     "savedImage": "Board PNG saved",
     "downloaded": "Downloaded .txt",
     "rulesTitle": "How to Play Quarto",
-    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw."
+    "rulesText": "Quarto is played on a 4×4 board with 16 unique pieces differing in 4 binary attributes: Dark/Light, Tall/Short, Round/Square, and Solid/Hollow. On each turn you first place the piece your opponent handed you, then pick a remaining piece for your opponent to place next. Align 4 pieces sharing any single attribute in a row, column, or diagonal (or any 2×2 box when the 2×2 variant is enabled) to win! When Evaluate reaches solved endgames, it shows exact Forced Win / Forced Loss (in plies) or Exact Draw.",
+    "shareAction": "แชร์",
+    "shareNativeUrl": "แชร์ลิงก์",
+    "shareNativeUrlDesc": "ส่งผ่านเมนูแชร์ของระบบหรือคัดลอกลิงก์สะอาด",
+    "shareTextWin": "ฉันเพิ่งเล่น Quarto จบหนึ่งกระดาน!",
+    "errorNotice": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดโหลดใหม่หรือรีเซ็ตการตั้งค่า",
+    "errorReset": "รีเซ็ตการตั้งค่า",
+    "errorReload": "โหลดใหม่",
+    "undoReqSent": "ส่งคำขอเดินย้อนกลับแล้ว",
+    "undoConsentAsk": "คู่แข่งขอย้อนกลับตาที่แล้ว",
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอย้อนกลับ"
   }
 };
+
 
 function matchLanguage(tag) {
   if (!tag) return;
@@ -7559,9 +7824,21 @@ return exports.encodeQR;
 
   const STORAGE_KEY = 'quarto.state.v1';
   const LANG_KEY = 'quarto.lang.v1';
+  const SCHEMA_VERSION = 1;
+  const CANONICAL_URL = 'https://peterkuo.github.io/quarto/';
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
   const $ = id => document.getElementById(id);
+
+  function safeGetStorage(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeSetStorage(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  function safeRemoveStorage(key) {
+    try { localStorage.removeItem(key); } catch {}
+  }
 
   // DOM references
   const dom = {
@@ -7579,6 +7856,7 @@ return exports.encodeQR;
     statusMeta: $('statusMeta'),
     resumeAiBtn: $('resumeAiBtn'),
     backToStudyBtn: $('backToStudyBtn'),
+    winShareBtn: $('winShareBtn'),
     pvpConsentBanner: $('pvpConsentBanner'),
     pvpConsentText: $('pvpConsentText'),
     pvpConsentAcceptBtn: $('pvpConsentAcceptBtn'),
@@ -7658,6 +7936,7 @@ return exports.encodeQR;
     shareRoomBox: $('shareRoomBox'),
     shareRoomLinkBtn: $('shareRoomLinkBtn'),
     shareRoomQrBtn: $('shareRoomQrBtn'),
+    shareNativeUrlBtn: $('shareNativeUrlBtn'),
     shareBoardBtn: $('shareBoardBtn'),
     shareQrBtn: $('shareQrBtn'),
     copyShareUrlBtn: $('copyShareUrlBtn'),
@@ -7691,6 +7970,10 @@ return exports.encodeQR;
     resignBtn: $('resignBtn'),
     leaveRoomBtn: $('leaveRoomBtn'),
     helpDialog: $('helpDialog'),
+    errorHatch: $('errorHatch'),
+    errorHatchText: $('errorHatchText'),
+    errorResetBtn: $('errorResetBtn'),
+    errorReloadBtn: $('errorReloadBtn'),
     appToast: $('appToast')
   };
 
@@ -7745,8 +8028,10 @@ return exports.encodeQR;
       connected: false,
       disconnectedBy: null, // null | 'self' | 'peer' | 'resign'
       resignedWinner: 0,
-      pendingAssistReq: null
-    }
+      pendingAssistReq: null,
+      pendingUndoReq: null
+    },
+    localPendingUndo: false
   };
 
   function currentLang() {
@@ -7784,11 +8069,15 @@ return exports.encodeQR;
     ].join(' · ');
   }
 
-  // Toast near trigger element (top-layer popover)
+  // Toast near trigger element (top-layer popover, zero layout shift, 1.8s fade)
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(msg, anchor) {
     const el = dom.appToast;
     if (!el) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+    el.classList.remove('is-visible');
     el.textContent = msg;
     if (typeof el.showPopover === 'function') {
       try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
@@ -7809,15 +8098,35 @@ return exports.encodeQR;
     }
     el.style.left = Math.round(x) + 'px';
     el.style.top = Math.round(y) + 'px';
-    if (toastTimer) clearTimeout(toastTimer);
+    el.classList.add('is-visible');
     toastTimer = setTimeout(() => {
-      if (typeof el.hidePopover === 'function') {
-        try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
-      } else {
-        el.hidden = true;
-      }
-    }, 2200);
+      el.classList.remove('is-visible');
+      toastHideTimer = setTimeout(() => {
+        if (typeof el.hidePopover === 'function') {
+          try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
+        } else {
+          el.hidden = true;
+        }
+      }, 220);
+    }, 1800);
   }
+
+  // Global error recovery escape hatch
+  function showErrorHatch() {
+    if (!dom.errorHatch) return;
+    if (dom.errorHatchText && typeof messages !== 'undefined') {
+      dom.errorHatchText.textContent = t('errorNotice');
+    }
+    if (dom.errorResetBtn && typeof messages !== 'undefined') {
+      dom.errorResetBtn.textContent = t('errorReset');
+    }
+    if (dom.errorReloadBtn && typeof messages !== 'undefined') {
+      dom.errorReloadBtn.textContent = t('errorReload');
+    }
+    dom.errorHatch.hidden = false;
+  }
+  window.addEventListener('error', showErrorHatch);
+  window.addEventListener('unhandledrejection', showErrorHatch);
 
   // Crisp 2.5D SVG piece builder (unmistakable Light/Dark, Tall/Short, Round/Square, Solid/Hollow)
   function createPieceSvgNode(piece, cx, cy, scale = 1) {
@@ -8043,9 +8352,19 @@ return exports.encodeQR;
       hit.setAttribute('height', String(CELL_STEP - 4));
       hit.setAttribute('rx', '12');
       hit.setAttribute('class', 'cell-hit');
+      hit.setAttribute('tabindex', '0');
+      hit.setAttribute('role', 'button');
+      hit.setAttribute('aria-label', `${Engine.COLS[sq & 3]}${Engine.ROWS[sq >> 2]}`);
       hit.dataset.sq = String(sq);
       hit.addEventListener('click', () => handleBoardClick(sq));
+      hit.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          handleBoardClick(sq);
+        }
+      });
       g.appendChild(hit);
+      g.insertBefore(hit, ring);
       dom.hitLayer.appendChild(g);
     }
   }
@@ -8185,17 +8504,22 @@ return exports.encodeQR;
       dom.pendingAttrs.textContent = '';
     }
 
-    // Eval summary box
+    // Eval summary box (safe DOM nodes)
     if (app.evalOn && app.evalResult && canUseEval() && !isSetup) {
       dom.evalSummary.hidden = false;
+      dom.evalSummary.textContent = '';
       const ev = app.evalResult;
       const bestTxt = ev.bestAction >= 0 ? Engine.formatActionToken(ev.bestAction) : '—';
+      const strong = document.createElement('strong');
       if (ev.exact && ev.exactOutcome) {
         const key = ev.exactOutcome === 'win' ? 'evalExactWin' : (ev.exactOutcome === 'loss' ? 'evalExactLoss' : 'evalExactDraw');
-        dom.evalSummary.innerHTML = `<strong>${t(key, { n: ev.pliesToEnd ?? 0 })}</strong> · ${t('evalBest')}: <code>${bestTxt}</code>`;
+        strong.textContent = t(key, { n: ev.pliesToEnd ?? 0 });
       } else {
-        dom.evalSummary.innerHTML = `<strong>${t('evalWinRate', { pct: Math.round(ev.winProb) })}</strong> · ${t('evalBest')}: <code>${bestTxt}</code>`;
+        strong.textContent = t('evalWinRate', { pct: Math.round(ev.winProb) });
       }
+      const codeEl = document.createElement('code');
+      codeEl.textContent = bestTxt;
+      dom.evalSummary.append(strong, ` · ${t('evalBest')}: `, codeEl);
     } else {
       dom.evalSummary.hidden = true;
     }
@@ -8354,10 +8678,12 @@ return exports.encodeQR;
       dom.statusMeta.textContent = `#${st.ply}`;
     }
 
-    // Resume AI & Back to Study pills
+    // Resume AI, Back to Study & settlement Share pills
     const showResumeAi = app.mode === 'ai' && isViewingHistory() && !st.finished;
+    const isResignWin = app.mode === 'pvp' && app.pvp.disconnectedBy === 'resign';
     dom.resumeAiBtn.hidden = !showResumeAi;
     dom.backToStudyBtn.hidden = !app.studyReturnSnap || app.mode === 'study';
+    dom.winShareBtn.hidden = app.mode === 'setup' || (!st.finished && !isResignWin);
 
     // Play bar buttons
     dom.undoBtn.disabled = app.historyIndex <= 0 || (app.mode === 'pvp' && app.pvp.spectator);
@@ -8648,6 +8974,10 @@ return exports.encodeQR;
     dom.studyNextBtn.disabled = app.studyIndex >= app.studyStates.length - 1;
     dom.studyEvalBtn.setAttribute('aria-pressed', String(app.evalOn));
     dom.studyGuessBtn.setAttribute('aria-pressed', String(app.studyGuess));
+    const activeStudyChip = dom.studyMoves.querySelector('.is-active');
+    if (activeStudyChip && activeStudyChip.scrollIntoView) {
+      activeStudyChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   }
 
   function handleStudyGuess(action) {
@@ -8730,7 +9060,9 @@ return exports.encodeQR;
 
   // ===== Share, QR, PNG & Notation I/O =====
   function buildShareUrl(forRoom = false) {
-    const url = new URL(location.href);
+    const isLocalFile = location.protocol === 'file:';
+    const base = isLocalFile ? CANONICAL_URL : (location.origin + location.pathname);
+    const url = new URL(base);
     url.search = '';
     url.hash = '';
     if (forRoom && app.mode === 'pvp' && app.pvp.roomCode) {
@@ -8748,6 +9080,24 @@ return exports.encodeQR;
       url.searchParams.set('pos', Engine.encodePosition(st));
     }
     return url.href;
+  }
+
+  async function shareAppOrPosition(anchor, opts = {}) {
+    const shareUrl = buildShareUrl(Boolean(opts.forRoom));
+    const st = activeState();
+    const isDone = st.finished || (app.mode === 'pvp' && app.pvp.disconnectedBy === 'resign');
+    const payload = { title: t('title'), url: shareUrl };
+    if (opts.text) payload.text = opts.text;
+    else if (isDone) payload.text = `${t('shareTextWin')} ${dom.statusText.textContent}`;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(payload);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(shareUrl, anchor);
   }
 
   function renderQrInto(container, url) {
@@ -8789,6 +9139,10 @@ return exports.encodeQR;
     const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const img = new Image();
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      showToast(t('copyFailed'), anchor);
+    };
     img.onload = async () => {
       const canvas = document.createElement('canvas');
       canvas.width = 600;
@@ -8806,7 +9160,9 @@ return exports.encodeQR;
           try {
             await navigator.share({ title: t('title'), url: shareUrl, files: [file] });
             return;
-          } catch {}
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
         }
         const dlUrl = URL.createObjectURL(pngBlob);
         const a = document.createElement('a');
@@ -8858,6 +9214,8 @@ return exports.encodeQR;
     app.pvp.spectatorCount = 0;
     app.pvp.roomCode = '';
     app.pvp.pendingAssistReq = null;
+    app.pvp.pendingUndoReq = null;
+    app.localPendingUndo = false;
     dom.pvpConsentBanner.hidden = true;
     if (!silent && app.mode === 'pvp') {
       app.mode = 'ai';
@@ -8982,6 +9340,22 @@ return exports.encodeQR;
         app.state = app.history[app.historyIndex];
         renderAll();
       }
+    } else if (res.kind === 'undo_req') {
+      app.pvp.pendingUndoReq = { seq: res.seq, reqId: res.reqId };
+      app.pvp.pendingAssistReq = null;
+      app.localPendingUndo = false;
+      dom.pvpConsentText.textContent = t('undoConsentAsk');
+      dom.pvpConsentBanner.hidden = false;
+    } else if (res.kind === 'undo_res') {
+      if (res.accept && app.history.length > 1 && app.history[app.history.length - 1].ply === res.seq) {
+        app.history.pop();
+        app.historyIndex = app.history.length - 1;
+        app.state = app.history[app.historyIndex];
+        if (app.pvp.role === 'host') broadcastSpectatorSync();
+        renderAll();
+      } else if (!res.accept) {
+        showToast(t('undoDeclined'));
+      }
     } else if (res.kind === 'resign') {
       app.pvp.disconnectedBy = 'resign';
       app.pvp.resignedWinner = res.winner;
@@ -9023,19 +9397,18 @@ return exports.encodeQR;
   // ===== Persistence & URL Init =====
   function saveLocalState() {
     if (app.mode === 'pvp' || app.mode === 'study' || app.mode === 'setup') return;
-    try {
-      const finalSt = app.history[app.history.length - 1] || app.state;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        mode: app.mode,
-        aiLevel: app.aiLevel,
-        humanPlayer: app.humanPlayer,
-        rule2x2: finalSt.rule2x2,
-        assistMode: app.assistMode,
-        evalStrength: app.evalStrength,
-        startPosition: finalSt.startPosition,
-        moves: finalSt.moves
-      }));
-    } catch {}
+    const finalSt = app.history[app.history.length - 1] || app.state;
+    safeSetStorage(STORAGE_KEY, JSON.stringify({
+      schemaVersion: SCHEMA_VERSION,
+      mode: app.mode,
+      aiLevel: app.aiLevel,
+      humanPlayer: app.humanPlayer,
+      rule2x2: finalSt.rule2x2,
+      assistMode: app.assistMode,
+      evalStrength: app.evalStrength,
+      startPosition: finalSt.startPosition,
+      moves: finalSt.moves
+    }));
   }
 
   function restoreInitialState() {
@@ -9064,16 +9437,23 @@ return exports.encodeQR;
     }
 
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      const raw = safeGetStorage(STORAGE_KEY);
+      const saved = raw ? JSON.parse(raw) : null;
       if (saved && typeof saved === 'object') {
+        const ver = saved.schemaVersion === undefined ? 1 : saved.schemaVersion;
+        if (ver !== SCHEMA_VERSION) {
+          // Unsupported schema version: safely fall back without crashing
+          throw new Error('schemaVersion mismatch');
+        }
         if (saved.mode === 'ai' || saved.mode === 'local') app.mode = saved.mode;
         if (saved.aiLevel >= 1 && saved.aiLevel <= 6) app.aiLevel = saved.aiLevel;
         if (saved.humanPlayer === Engine.P1 || saved.humanPlayer === Engine.P2) app.humanPlayer = saved.humanPlayer;
         if (typeof saved.rule2x2 === 'boolean') app.rule2x2 = saved.rule2x2;
         if (['off', 'both', 'p1', 'p2'].includes(saved.assistMode)) app.assistMode = saved.assistMode;
         if (['fast', 'deep', 'ultra'].includes(saved.evalStrength)) app.evalStrength = saved.evalStrength;
-        const st = Engine.replayActions(saved.moves || [], {
-          startPosition: saved.startPosition || null,
+        const moves = Array.isArray(saved.moves) ? saved.moves : [];
+        const st = Engine.replayActions(moves, {
+          startPosition: typeof saved.startPosition === 'string' ? saved.startPosition : null,
           rule2x2: app.rule2x2
         });
         if (st) {
@@ -9121,6 +9501,15 @@ return exports.encodeQR;
       const key = el.dataset.text;
       if (key) el.textContent = t(key);
     }
+    dom.quickShareBtn.setAttribute('aria-label', t('shareAction'));
+    dom.quickShareBtn.setAttribute('title', t('shareAction'));
+    dom.help.setAttribute('aria-label', t('help'));
+    dom.language.setAttribute('aria-label', t('language'));
+    dom.localAssistTopSelect.setAttribute('aria-label', t('assistLabel'));
+    dom.poolGrid.setAttribute('aria-label', t('poolLabel'));
+    for (const closeBtn of document.querySelectorAll('.icon-close')) {
+      closeBtn.setAttribute('aria-label', t('close'));
+    }
     dom.studySearch.placeholder = t('studySearchPlaceholder');
     dom.ioImportInput.placeholder = t('ioImportPlaceholder');
     renderAll();
@@ -9134,7 +9523,7 @@ return exports.encodeQR;
   function bindEvents() {
     dom.language.addEventListener('change', () => {
       const val = dom.language.value;
-      try { localStorage.setItem(LANG_KEY, val); } catch {}
+      safeSetStorage(LANG_KEY, val);
       applyLanguage(val);
     });
 
@@ -9169,12 +9558,16 @@ return exports.encodeQR;
       cancelAi();
       if (app.mode === 'pvp' && app.pvp.session && app.pvp.session.isOpen() && !app.pvp.spectator) {
         const cur = app.history[app.history.length - 1];
-        app.pvp.session.send({ type: 'undo', seq: cur.ply });
-        app.history.pop();
-        app.historyIndex = app.history.length - 1;
-        app.state = app.history[app.historyIndex];
-        if (app.pvp.role === 'host') broadcastSpectatorSync();
-        renderAll();
+        app.pvp.session.send({ type: 'undo_req', seq: cur.ply, reqId: String(Date.now()) });
+        showToast(t('undoReqSent'), dom.undoBtn);
+        return;
+      }
+      if (app.mode === 'local') {
+        app.localPendingUndo = true;
+        app.pvp.pendingAssistReq = null;
+        app.pvp.pendingUndoReq = null;
+        dom.pvpConsentText.textContent = t('undoConsentAsk');
+        dom.pvpConsentBanner.hidden = false;
         return;
       }
       app.historyIndex = Math.max(0, app.historyIndex - 1);
@@ -9294,7 +9687,9 @@ return exports.encodeQR;
       showToast(t('ioImportOk'), dom.menuBtn);
     });
 
-    // Share dialog
+    // Share dialog & R053 direct share
+    dom.winShareBtn.addEventListener('click', () => shareAppOrPosition(dom.winShareBtn));
+    dom.shareNativeUrlBtn.addEventListener('click', () => shareAppOrPosition(dom.shareNativeUrlBtn));
     dom.shareBoardBtn.addEventListener('click', () => shareBoardPng(dom.shareBoardBtn));
     dom.shareQrBtn.addEventListener('click', () => showQrPopup(buildShareUrl(false), 'qrCaption'));
     dom.copyShareUrlBtn.addEventListener('click', () => copyText(buildShareUrl(false), dom.copyShareUrlBtn));
@@ -9436,6 +9831,27 @@ return exports.encodeQR;
       showToast(t('assistReqSent'), dom.pvpProposeAssistBtn);
     });
     dom.pvpConsentAcceptBtn.addEventListener('click', () => {
+      if (app.localPendingUndo) {
+        app.localPendingUndo = false;
+        dom.pvpConsentBanner.hidden = true;
+        app.historyIndex = Math.max(0, app.historyIndex - 1);
+        renderAll();
+        return;
+      }
+      if (app.pvp.pendingUndoReq && app.pvp.session) {
+        const req = app.pvp.pendingUndoReq;
+        app.pvp.pendingUndoReq = null;
+        dom.pvpConsentBanner.hidden = true;
+        app.pvp.session.send({ type: 'undo_res', accept: true, seq: req.seq, reqId: req.reqId });
+        if (app.history.length > 1 && app.history[app.history.length - 1].ply === req.seq) {
+          app.history.pop();
+          app.historyIndex = app.history.length - 1;
+          app.state = app.history[app.historyIndex];
+          if (app.pvp.role === 'host') broadcastSpectatorSync();
+          renderAll();
+        }
+        return;
+      }
       if (!app.pvp.pendingAssistReq || !app.pvp.session) return;
       const req = app.pvp.pendingAssistReq;
       app.pvp.pendingAssistReq = null;
@@ -9447,11 +9863,49 @@ return exports.encodeQR;
       renderAll();
     });
     dom.pvpConsentDeclineBtn.addEventListener('click', () => {
+      if (app.localPendingUndo) {
+        app.localPendingUndo = false;
+        dom.pvpConsentBanner.hidden = true;
+        showToast(t('undoDeclined'));
+        return;
+      }
+      if (app.pvp.pendingUndoReq && app.pvp.session) {
+        const req = app.pvp.pendingUndoReq;
+        app.pvp.pendingUndoReq = null;
+        dom.pvpConsentBanner.hidden = true;
+        app.pvp.session.send({ type: 'undo_res', accept: false, seq: req.seq, reqId: req.reqId });
+        return;
+      }
       if (!app.pvp.pendingAssistReq || !app.pvp.session) return;
       const req = app.pvp.pendingAssistReq;
       app.pvp.pendingAssistReq = null;
       dom.pvpConsentBanner.hidden = true;
       app.pvp.session.send({ type: 'assist_res', accept: false, assistMode: req.assistMode, reqId: req.reqId });
+    });
+
+    // Global error escape hatch buttons
+    if (dom.errorResetBtn) {
+      dom.errorResetBtn.addEventListener('click', () => {
+        safeRemoveStorage(STORAGE_KEY);
+        safeRemoveStorage(LANG_KEY);
+        history.go(0);
+      });
+    }
+    if (dom.errorReloadBtn) {
+      dom.errorReloadBtn.addEventListener('click', () => {
+        history.go(0);
+      });
+    }
+
+    // Global keyboard shortcut: '?' opens Help dialog when not typing
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+      if ((event.key === '?' || (event.key === '/' && event.shiftKey)) && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        dom.helpDialog.showModal();
+      }
     });
   }
 
@@ -9464,8 +9918,7 @@ return exports.encodeQR;
   restoreInitialState();
 
   const urlLang = new URLSearchParams(location.search).get('lang');
-  let savedLang = 'auto';
-  try { savedLang = localStorage.getItem(LANG_KEY) || 'auto'; } catch {}
+  const savedLang = safeGetStorage(LANG_KEY) || 'auto';
   applyLanguage(urlLang && messages[urlLang] ? urlLang : savedLang);
   scheduleAiIfNeeded();
 })();
