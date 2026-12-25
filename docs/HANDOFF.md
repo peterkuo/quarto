@@ -40,3 +40,9 @@
   - `tools/calibrate-levels.mjs`：ALL GREEN（L2vL1 75.0%、L3vL2 66.7%、L4vL3 74.0%、L5vL4 76.0%、L6vL5 65.6%；L3–L6 一步殺／避毒 0/40 漏失；L4–L6 100% 確定；P95 L1–L5 ≤ 84.30ms、L6 307.86ms）。
   - 無頭 Edge CDP 煙霧測試：Desktop `1280×800`、Mobile `390×844`、`file:// offline.html` 全數 0 `console.error`、0 `pageerror`、0 HTTP≥400、0px 水平溢位、主要按鈕 ≥ 44×44px、QR `200×200`、R053 1.8s 不擠動版面 Toast、`schemaVersion: 1` 重整還原與損毀／未來版號安全降級、同機雙人同意制悔棋、`?`/`Esc`、`#errorHatch`、`prefers-reduced-motion` 全 PASS。
 - 實機待測／下一步：補建 GitHub 遠端倉庫 `peterkuo/quarto`、執行 `git push -u origin main` 啟用 GitHub Pages 並由協調者統一同步 `webApps` 公開清單；實體手機確認觸控手感與 4 屬性辨識度。
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/quarto](https://github.com/peterkuo/quarto)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/quarto/](https://peterkuo.github.io/quarto/)（`main` / `/` 已啟用）
+- **交付版本**：`v002`（程式提交 `ffe8e0e5b3a8e3c34fb22b89d9b3baf979bb0763`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
