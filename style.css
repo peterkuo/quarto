@@ -258,7 +258,7 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .cell-hit.is-disabled { cursor: default; }
 .cell-hit:focus { outline: none; }
 .cell-hit:focus-visible + .cell-hover-ring,
-.cell-group:focus-within .cell-hover-ring { opacity: 0.95; stroke-dasharray: none; }
+.cell-group:not(.is-disabled):focus-within .cell-hover-ring { opacity: 0.95; stroke-dasharray: none; }
 .cell-hover-ring {
   fill: none;
   stroke: var(--accent);
@@ -268,7 +268,8 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   transition: opacity 0.12s ease;
   pointer-events: none;
 }
-.cell-group:hover .cell-hover-ring { opacity: 0.85; }
+.cell-group:not(.is-disabled):hover .cell-hover-ring { opacity: 0.85; }
+.cell-group.is-disabled .cell-hover-ring { opacity: 0 !important; }
 
 /* Pending piece card */
 .pending-card, .pool-card {
@@ -315,6 +316,13 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   border-style: solid;
   border-color: var(--accent);
   background: #f7f3ea;
+}
+.pending-preview.is-removable {
+  cursor: pointer;
+}
+.pending-preview.is-removable:hover {
+  border-color: var(--danger);
+  background: #fae9e8;
 }
 .eval-summary {
   flex: 1;
@@ -431,10 +439,16 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   min-width: 0;
 }
 .move-slot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.move-slot.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .eval-slot.is-pair { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
 .eval-slot:not(.is-pair) { grid-template-columns: minmax(0, 1fr); }
 .end-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .action-bar button, .action-bar select { min-width: 0; font-size: 0.86rem; }
+#newGameBtn.is-confirming {
+  background: #f3dfde;
+  color: var(--danger);
+  font-weight: 700;
+}
 .eval-mini-sel { width: 100%; max-width: none; }
 
 /* Setup & Study bars */
@@ -498,6 +512,34 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   padding: 9px 11px;
   margin-bottom: 10px;
 }
+.rule-box .pref-row + .pref-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.help-lang-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  margin-bottom: 8px;
+}
+.help-lang-row label { font-size: 0.88rem; font-weight: 600; }
+.share-io-details {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.share-io-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  min-height: var(--tap-min);
+  display: flex;
+  align-items: center;
+}
+.share-io-details[open] summary { margin-bottom: 8px; }
+.share-io-details .io-import-section { margin-top: 10px; }
+.share-io-details .io-import-section h3 { margin: 0 0 6px; font-size: 0.86rem; }
 .rule-label-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rule-label-col strong { font-size: 0.88rem; }
 .rule-label-col small { font-size: 0.76rem; color: var(--muted); white-space: normal; }
@@ -672,21 +714,34 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 /* Mobile portrait (<= 820px) */
 @media (max-width: 820px) {
   body {
-    padding: calc(env(safe-area-inset-top, 0px) + 8px)
+    padding: calc(env(safe-area-inset-top, 0px) + 6px)
              max(6px, env(safe-area-inset-right))
              max(10px, env(safe-area-inset-bottom))
              max(6px, env(safe-area-inset-left));
   }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 6px;
   }
-  .board-wrap { max-width: min(94vw, 370px); }
-  #language { min-width: 7.4rem; max-width: 8.2rem; }
-  .pool-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
+  .board-wrap { max-width: min(86vw, 320px); }
+  .pending-card { padding: 6px 10px; }
+  .pending-head { margin-bottom: 4px; }
+  .pending-body { min-height: 46px; gap: 8px; }
+  .pending-preview { width: 46px; height: 46px; }
+  .pool-card { padding: 7px 9px; }
+  .pool-head { margin-bottom: 5px; }
+  .pool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .pool-item {
+    aspect-ratio: auto;
+    min-height: var(--tap-min);
+    height: 48px;
+    padding: 3px 6px;
+  }
+  .pool-item svg { width: 42px; height: 42px; }
+  .pool-badge { top: 2px; bottom: auto; right: 3px; font-size: 0.64rem; }
   .export-grid { grid-template-columns: minmax(0, 1fr); }
-  .topbar { gap: 5px; }
-  .top-controls { gap: 4px; }
+  .topbar { gap: 5px; flex-wrap: nowrap; }
+  .top-controls { gap: 4px; flex-wrap: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

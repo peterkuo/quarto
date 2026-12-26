@@ -572,7 +572,8 @@ const QuartoEngine = (() => {
         const hashParams = new URLSearchParams(u.hash.replace(/^#/, ''));
         const pos = params.get('pos') || hashParams.get('pos');
         const movesStr = params.get('moves') || hashParams.get('moves');
-        const rule2x2 = (params.get('r') || hashParams.get('r')) === '1';
+        const hasRuleParam = params.has('r') || hashParams.has('r');
+        const rule2x2 = hasRuleParam ? ((params.get('r') || hashParams.get('r')) === '1') : undefined;
         if (movesStr) {
           const actions = decodeMovesParam(movesStr);
           if (actions) {
@@ -582,15 +583,17 @@ const QuartoEngine = (() => {
         }
         if (pos) {
           const st = decodePosition(pos);
-          if (st) return st;
+          if (st) {
+            if (hasRuleParam) st.rule2x2 = rule2x2;
+            return st;
+          }
         }
       } catch {}
     }
 
     // 2. Extract optional [Rule "..."] and [Start "..."] headers
-    let rule2x2 = false;
     const ruleMatch = /\[Rule\s+"([^"]+)"\]/i.exec(text);
-    if (ruleMatch && /2x2|box|square/i.test(ruleMatch[1])) rule2x2 = true;
+    const rule2x2 = ruleMatch ? /2x2|box|square/i.test(ruleMatch[1]) : undefined;
     const startMatch = /\[Start\s+"([^"]+)"\]/i.exec(text);
     const startPosition = startMatch ? startMatch[1].trim() : null;
 

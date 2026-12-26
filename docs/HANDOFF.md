@@ -21,7 +21,7 @@
   - Open Graph：`og:type`、`og:title`、`og:description`（`og:url`、`og:image` 置於 `<!-- web:head -->` 內避免污染 `offline.html`）。
   - 快捷鍵：`?` 開說明、`Esc` 關彈窗、`Ctrl/⌘+S` 下載離線單檔。
 - `.github/workflows/verify.yml`：自動化 CI 執行 `verify.mjs`、`audit-quarto.mjs`、`audit-mutation.mjs`、`calibrate-levels.mjs` 及部署後 HTTP 檢查。
-- 目前版本：`v002`（`v001` 離線快照已封存於 `history/v001.html` 與 `history/index.json`）。
+- 目前版本：`v003`（`v001` 離線快照已封存於 `history/v001.html` 與 `history/index.json`）。
 - 遠端狀態：`remote_pending`（本機尚未設定 `origin` 遠端，因先前同時多專案建庫觸發 GitHub `createRepository` 速率限制 HTTP 403；尚未推送 GitHub Pages 與同步 `webApps`）。
 
 ## 單檔離線版產生與驗收、授權和素材來源
@@ -46,3 +46,23 @@
 - **正式網址 / Pages**：[https://peterkuo.github.io/quarto/](https://peterkuo.github.io/quarto/)（`main` / `/` 已啟用）
 - **交付版本**：`v002`（程式提交 `ffe8e0e5b3a8e3c34fb22b89d9b3baf979bb0763`，純交接紀錄不升版）
 - **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
+
+## v003 修繕紀錄（2026-12-26，依 `docs/REVIEW.md`）
+- **關鍵 Bug 與防誤觸（Top 1）**：
+  - 落實 `.cell-hit.is-disabled` / `.cell-group.is-disabled`：非落子階段（`give`、結算或非己方回合）關閉棋盤 hover 綠框與手指游標；`give` 階段誤點空盤時以 Top-Layer `#appToast` 引導先從棋池挑子。
+  - `#newGameBtn` 於對局中（`history.length > 2 && !finished`）改為 2.5 秒內雙擊確認，防止誤觸毀檔。
+  - 擺殘局 `#pendingPreview` 支援點擊與鍵盤（Enter/Space）清除待放手牌回到 `give` 階段；分享／匯出棋譜統一改讀 `currentExportState()`（修正在殘局模式複製到舊局的問題）。
+  - 同機雙人（`local`）隱藏無效的 `#swapBtn` 並將 `.move-slot` 切為雙欄。
+  - 修正 `engine.js` `parseImport` 與 `app.js` URL 還原在未帶 `&r=1` 或 `[Rule]` 時將 `Q1:B:...` 的 `rule2x2` 覆寫回 `false` 的問題。
+  - 修正 P2P 認輸未同步給觀戰者（`pvp.js` `sync` 封包加入 `resignedWinner`，`app.js` 認輸時廣播觀戰同步）。
+  - 離線單檔（`offline.html`）開啟雙人彈窗時禁用線上建房／加入頁籤並預設切至同機雙人模式。
+- **手機端 44px 熱區與首屏緊湊化（Top 2）**：
+  - `<= 820px` 下 `#poolGrid` 改為 4 欄 × 4 列緊湊大格（單格高 48px ≥ 44px），評估徽章 `.pool-badge` 移至右上角留白不遮棋子頂面孔洞，並收斂 `#pendingCard` 與棋盤高度提升單屏可視範圍。
+- **80/20 主頁瘦身與傳播加分（Top 3）**：
+  - 將 `#language` 移入 `#helpDialog`（手機頂欄收斂為單列）、`#evalStrengthSelect` 移入 `☰ 模式`（`#modeDialog`）、整併 `#ioDialog` 進 `#shareDialog` 底部折疊區；`#statusMeta` 改為多語步數文案（如 `第 12 手` / `Move 12`）；PNG 分享圖新增頂部 48px 無印風標題與戰況脈絡橫幅；補齊 18 語系 6 個新鍵值並重建 `offline.html`。
+- **自動化驗收（v003 全綠燈）**：
+  - `node tools/offline.mjs`：重建 `v003` `offline.html` 成功。
+  - `node --test tools/verify.mjs`：18/18 PASS。
+  - `node tools/audit-quarto.mjs`：Gate 1 / 2 / 3 / 5 全 PASS（含 `Q1:B` 2×2 保留與 `sync.resignedWinner` 回歸檢查）。
+  - `stability-lint quarto`：0 error(s), 0 warn(s)。
+  - `stability-smoke quarto`：5/5 gates PASS。

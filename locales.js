@@ -205,7 +205,13 @@ const messages = {
     "errorReload": "Reload",
     "undoReqSent": "Undo request sent",
     "undoConsentAsk": "Opponent requests to undo the last move",
-    "undoDeclined": "Opponent declined undo"
+    "undoDeclined": "Opponent declined undo",
+    "pickPieceFirst": "Pick a piece from the pool for your opponent first",
+    "newGameConfirm": "Tap New Game again to start over",
+    "setupRemovePendingHint": "Tap to clear piece in hand",
+    "evalDepthLabel": "Evaluation depth",
+    "plyCount": "Move {n}",
+    "pvpOfflineDisabled": "Online rooms are unavailable in offline HTML; use Same Device mode"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -411,7 +417,13 @@ const messages = {
     "errorReload": "重新載入",
     "undoReqSent": "已送出悔棋請求",
     "undoConsentAsk": "對方請求悔棋一步，是否同意？",
-    "undoDeclined": "對方拒絕悔棋"
+    "undoDeclined": "對方拒絕悔棋",
+    "pickPieceFirst": "請先從下方棋池挑一顆棋子交給對手",
+    "newGameConfirm": "再按一次「新一局」確認重新開局",
+    "setupRemovePendingHint": "點此清除待放手牌",
+    "evalDepthLabel": "評估深度",
+    "plyCount": "第 {n} 手",
+    "pvpOfflineDisabled": "離線單檔不支援線上連線，請使用同機雙人模式"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -617,7 +629,13 @@ const messages = {
     "errorReload": "重新加载",
     "undoReqSent": "已发送悔棋请求",
     "undoConsentAsk": "对方请求悔棋一步，是否同意？",
-    "undoDeclined": "对方拒绝悔棋"
+    "undoDeclined": "对方拒绝悔棋",
+    "pickPieceFirst": "请先从下方棋池挑一颗棋子交给对手",
+    "newGameConfirm": "再按一次「新一局」确认重新开局",
+    "setupRemovePendingHint": "点此清除待放手牌",
+    "evalDepthLabel": "评估深度",
+    "plyCount": "第 {n} 手",
+    "pvpOfflineDisabled": "离线单文件不支持在线联机，请使用同机双人模式"
   },
   "ja": {
     "name": "日本語",
@@ -823,7 +841,13 @@ const messages = {
     "errorReload": "再読み込み",
     "undoReqSent": "待ったのリクエストを送信しました",
     "undoConsentAsk": "相手が1手戻すことをリクエストしています",
-    "undoDeclined": "相手が待ったを辞退しました"
+    "undoDeclined": "相手が待ったを辞退しました",
+    "pickPieceFirst": "まず下の駒プールから相手に渡す駒を選んでください",
+    "newGameConfirm": "もう一度「新規対局」を押すと最初からやり直します",
+    "setupRemovePendingHint": "タップして手駒をクリア",
+    "evalDepthLabel": "評価の深さ",
+    "plyCount": "{n}手目",
+    "pvpOfflineDisabled": "オフラインHTMLではオンライン対局は使えません（同じ端末で対局してください）"
   },
   "ko": {
     "name": "한국어",
@@ -1029,7 +1053,13 @@ const messages = {
     "errorReload": "새로고침",
     "undoReqSent": "무르기 요청을 보냈습니다",
     "undoConsentAsk": "상대가 마지막 수 무르기를 요청했습니다",
-    "undoDeclined": "상대가 무르기를 거절했습니다"
+    "undoDeclined": "상대가 무르기를 거절했습니다",
+    "pickPieceFirst": "먼저 아래 말 목록에서 상대에게 줄 말을 고르세요",
+    "newGameConfirm": "새 게임을 한 번 더 누르면 다시 시작합니다",
+    "setupRemovePendingHint": "눌러서 손에 든 말 지우기",
+    "evalDepthLabel": "평가 깊이",
+    "plyCount": "{n}수",
+    "pvpOfflineDisabled": "오프라인 HTML에서는 온라인 방을 사용할 수 없습니다. 같은 기기 모드를 이용하세요"
   },
   "es": {
     "name": "Español",
@@ -1235,7 +1265,13 @@ const messages = {
     "errorReload": "Recargar",
     "undoReqSent": "Solicitud de deshacer enviada",
     "undoConsentAsk": "El rival pide deshacer el último movimiento",
-    "undoDeclined": "El rival rechazó deshacer"
+    "undoDeclined": "El rival rechazó deshacer",
+    "pickPieceFirst": "Primero elige una pieza de la reserva para tu rival",
+    "newGameConfirm": "Pulsa Nueva partida otra vez para reiniciar",
+    "setupRemovePendingHint": "Toca para quitar la pieza en mano",
+    "evalDepthLabel": "Profundidad de evaluación",
+    "plyCount": "Jugada {n}",
+    "pvpOfflineDisabled": "Las salas en línea no están disponibles sin conexión; usa el modo en un dispositivo"
   },
   "pt": {
     "name": "Português",
@@ -1441,7 +1477,13 @@ const messages = {
     "errorReload": "Recarregar",
     "undoReqSent": "Pedido para desfazer enviado",
     "undoConsentAsk": "O oponente pede para desfazer a última jogada",
-    "undoDeclined": "O oponente recusou desfazer"
+    "undoDeclined": "O oponente recusou desfazer",
+    "pickPieceFirst": "Primeiro escolha uma peça da reserva para o adversário",
+    "newGameConfirm": "Toque em Novo jogo novamente para reiniciar",
+    "setupRemovePendingHint": "Toque para limpar a peça na mão",
+    "evalDepthLabel": "Profundidade da avaliação",
+    "plyCount": "Lance {n}",
+    "pvpOfflineDisabled": "Salas online indisponíveis no arquivo offline; use o modo no mesmo dispositivo"
   },
   "fr": {
     "name": "Français",
@@ -1647,7 +1689,13 @@ const messages = {
     "errorReload": "Recharger",
     "undoReqSent": "Demande d’annulation envoyée",
     "undoConsentAsk": "L’adversaire demande d’annuler le dernier coup",
-    "undoDeclined": "L’adversaire a refusé l’annulation"
+    "undoDeclined": "L’adversaire a refusé l’annulation",
+    "pickPieceFirst": "Choisissez d’abord une pièce de la réserve pour l’adversaire",
+    "newGameConfirm": "Appuyez encore sur Nouvelle partie pour recommencer",
+    "setupRemovePendingHint": "Touchez pour retirer la pièce en main",
+    "evalDepthLabel": "Profondeur d’évaluation",
+    "plyCount": "Coup {n}",
+    "pvpOfflineDisabled": "Les salons en ligne sont indisponibles hors ligne ; utilisez le mode même appareil"
   },
   "de": {
     "name": "Deutsch",
@@ -1853,7 +1901,13 @@ const messages = {
     "errorReload": "Neu laden",
     "undoReqSent": "Anfrage zum Zurücknehmen gesendet",
     "undoConsentAsk": "Gegner möchte den letzten Zug zurücknehmen",
-    "undoDeclined": "Gegner hat abgelehnt"
+    "undoDeclined": "Gegner hat abgelehnt",
+    "pickPieceFirst": "Wähle zuerst eine Figur aus dem Vorrat für den Gegner",
+    "newGameConfirm": "Tippe erneut auf Neues Spiel zum Neustarten",
+    "setupRemovePendingHint": "Tippen, um die Handfigur zu entfernen",
+    "evalDepthLabel": "Bewertungstiefe",
+    "plyCount": "Zug {n}",
+    "pvpOfflineDisabled": "Online-Räume sind in der Offline-Datei nicht verfügbar; nutze Ein Gerät"
   },
   "it": {
     "name": "Italiano",
@@ -2059,7 +2113,13 @@ const messages = {
     "errorReload": "Ricarica",
     "undoReqSent": "Richiesta di annullamento inviata",
     "undoConsentAsk": "L’avversario chiede di annullare l’ultima mossa",
-    "undoDeclined": "L’avversario ha rifiutato"
+    "undoDeclined": "L’avversario ha rifiutato",
+    "pickPieceFirst": "Scegli prima un pezzo dalla riserva per l’avversario",
+    "newGameConfirm": "Tocca di nuovo Nuova partita per ricominciare",
+    "setupRemovePendingHint": "Tocca per rimuovere il pezzo in mano",
+    "evalDepthLabel": "Profondità di valutazione",
+    "plyCount": "Mossa {n}",
+    "pvpOfflineDisabled": "Le stanze online non sono disponibili offline; usa la modalità stesso dispositivo"
   },
   "ru": {
     "name": "Русский",
@@ -2265,7 +2325,13 @@ const messages = {
     "errorReload": "Перезагрузить",
     "undoReqSent": "Запрос на отмену хода отправлен",
     "undoConsentAsk": "Соперник просит отменить последний ход",
-    "undoDeclined": "Соперник отклонил отмену хода"
+    "undoDeclined": "Соперник отклонил отмену хода",
+    "pickPieceFirst": "Сначала выберите фигуру из запаса для соперника",
+    "newGameConfirm": "Нажмите «Новая игра» ещё раз для подтверждения",
+    "setupRemovePendingHint": "Нажмите, чтобы убрать фигуру в руке",
+    "evalDepthLabel": "Глубина оценки",
+    "plyCount": "Ход {n}",
+    "pvpOfflineDisabled": "Онлайн-комнаты недоступны в офлайн-файле; используйте режим на одном устройстве"
   },
   "tr": {
     "name": "Türkçe",
@@ -2471,7 +2537,13 @@ const messages = {
     "errorReload": "Yeniden yükle",
     "undoReqSent": "Geri alma isteği gönderildi",
     "undoConsentAsk": "Rakip son hamleyi geri almak istiyor",
-    "undoDeclined": "Rakip geri almayı reddetti"
+    "undoDeclined": "Rakip geri almayı reddetti",
+    "pickPieceFirst": "Önce havuzdan rakibiniz için bir taş seçin",
+    "newGameConfirm": "Yeniden başlatmak için Yeni Oyun’a tekrar dokunun",
+    "setupRemovePendingHint": "Eldeki taşı temizlemek için dokunun",
+    "evalDepthLabel": "Değerlendirme derinliği",
+    "plyCount": "Hamle {n}",
+    "pvpOfflineDisabled": "Çevrimdışı HTML dosyasında çevrimiçi odalar kullanılamaz; Aynı cihaz modunu kullanın"
   },
   "ar": {
     "name": "العربية",
@@ -2677,7 +2749,13 @@ const messages = {
     "errorReload": "إعادة التحميل",
     "undoReqSent": "تم إرسال طلب التراجع",
     "undoConsentAsk": "يطلب الخصم التراجع عن النقلة الأخيرة",
-    "undoDeclined": "رفض الخصم طلب التراجع"
+    "undoDeclined": "رفض الخصم طلب التراجع",
+    "pickPieceFirst": "اختر قطعة من المجموعة لمنافسك أولاً",
+    "newGameConfirm": "اضغط على لعبة جديدة مرة أخرى لإعادة البدء",
+    "setupRemovePendingHint": "انقر لإزالة القطعة في اليد",
+    "evalDepthLabel": "عمق التقييم",
+    "plyCount": "النقلة {n}",
+    "pvpOfflineDisabled": "الغرف عبر الإنترنت غير متاحة في الملف غير المتصل؛ استخدم وضع نفس الجهاز"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2883,7 +2961,13 @@ const messages = {
     "errorReload": "पुनः लोड करें",
     "undoReqSent": "पूर्ववत अनुरोध भेजा गया",
     "undoConsentAsk": "विरोधी पिछली चाल वापस लेना चाहता है",
-    "undoDeclined": "विरोधी ने पूर्ववत अस्वीकार कर दिया"
+    "undoDeclined": "विरोधी ने पूर्ववत अस्वीकार कर दिया",
+    "pickPieceFirst": "पहले पूल से प्रतिद्वंद्वी के लिए एक मोहरा चुनें",
+    "newGameConfirm": "नया खेल शुरू करने के लिए फिर से टैप करें",
+    "setupRemovePendingHint": "हाथ का मोहरा हटाने के लिए टैप करें",
+    "evalDepthLabel": "मूल्यांकन गहराई",
+    "plyCount": "चाल {n}",
+    "pvpOfflineDisabled": "ऑफ़लाइन HTML में ऑनलाइन रूम उपलब्ध नहीं हैं; एक ही डिवाइस मोड उपयोग करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -3089,7 +3173,13 @@ const messages = {
     "errorReload": "রিলোড",
     "undoReqSent": "ফেরত নেওয়ার অনুরোধ পাঠানো হয়েছে",
     "undoConsentAsk": "প্রতিপক্ষ শেষ চাল ফেরত নিতে চাইছে",
-    "undoDeclined": "প্রতিপক্ষ প্রত্যাখ্যান করেছে"
+    "undoDeclined": "প্রতিপক্ষ প্রত্যাখ্যান করেছে",
+    "pickPieceFirst": "প্রথমে পুল থেকে প্রতিপক্ষের জন্য একটি ঘুঁটি বাছুন",
+    "newGameConfirm": "পুনরায় শুরু করতে নতুন খেলায় আবার ট্যাপ করুন",
+    "setupRemovePendingHint": "হাতের ঘুঁটি সরাতে ট্যাপ করুন",
+    "evalDepthLabel": "মূল্যায়নের গভীরতা",
+    "plyCount": "চাল {n}",
+    "pvpOfflineDisabled": "অফলাইন HTML-এ অনলাইন রুম উপলব্ধ নয়; একই ডিভাইস মোড ব্যবহার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3295,7 +3385,13 @@ const messages = {
     "errorReload": "Muat ulang",
     "undoReqSent": "Permintaan batal langkah dikirim",
     "undoConsentAsk": "Lawan meminta membatalkan langkah terakhir",
-    "undoDeclined": "Lawan menolak pembatalan"
+    "undoDeclined": "Lawan menolak pembatalan",
+    "pickPieceFirst": "Pilih bidak dari daftar untuk lawan terlebih dahulu",
+    "newGameConfirm": "Ketuk Permainan Baru sekali lagi untuk memulai ulang",
+    "setupRemovePendingHint": "Ketuk untuk menghapus bidak di tangan",
+    "evalDepthLabel": "Kedalaman evaluasi",
+    "plyCount": "Langkah {n}",
+    "pvpOfflineDisabled": "Ruang daring tidak tersedia di berkas luring; gunakan mode Perangkat sama"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3501,7 +3597,13 @@ const messages = {
     "errorReload": "Tải lại",
     "undoReqSent": "Đã gửi yêu cầu đi lại",
     "undoConsentAsk": "Đối thủ yêu cầu đi lại nước vừa rồi",
-    "undoDeclined": "Đối thủ đã từ chối"
+    "undoDeclined": "Đối thủ đã từ chối",
+    "pickPieceFirst": "Hãy chọn một quân từ khay cho đối thủ trước",
+    "newGameConfirm": "Chạm Ván mới lần nữa để bắt đầu lại",
+    "setupRemovePendingHint": "Chạm để bỏ quân đang cầm",
+    "evalDepthLabel": "Độ sâu đánh giá",
+    "plyCount": "Nước {n}",
+    "pvpOfflineDisabled": "Phòng trực tuyến không khả dụng ở bản ngoại tuyến; hãy dùng chế độ Cùng thiết bị"
   },
   "th": {
     "name": "ไทย",
@@ -3707,10 +3809,15 @@ const messages = {
     "errorReload": "โหลดใหม่",
     "undoReqSent": "ส่งคำขอเดินย้อนกลับแล้ว",
     "undoConsentAsk": "คู่แข่งขอย้อนกลับตาที่แล้ว",
-    "undoDeclined": "คู่แข่งปฏิเสธคำขอย้อนกลับ"
+    "undoDeclined": "คู่แข่งปฏิเสธคำขอย้อนกลับ",
+    "pickPieceFirst": "โปรดเลือกหมากจากกองให้ฝ่ายตรงข้ามก่อน",
+    "newGameConfirm": "แตะเริ่มเกมใหม่อีกครั้งเพื่อยืนยัน",
+    "setupRemovePendingHint": "แตะเพื่อล้างหมากในมือ",
+    "evalDepthLabel": "ความลึกการประเมิน",
+    "plyCount": "ตาที่ {n}",
+    "pvpOfflineDisabled": "ห้องออนไลน์ไม่พร้อมใช้งานในไฟล์ออฟไลน์ โปรดใช้โหมดเครื่องเดียวกัน"
   }
 };
-
 
 function matchLanguage(tag) {
   if (!tag) return;

@@ -5,7 +5,8 @@
   const Engine = QuartoEngine;
   const AI = QuartoAI;
   const Classics = QuartoClassics;
-  const P2P = typeof QuartoP2P !== 'undefined' ? QuartoP2P : {
+  const isOfflineMode = typeof QuartoP2P === 'undefined';
+  const P2P = !isOfflineMode ? QuartoP2P : {
     sanitizeRoomCode: r => String(r || '').replace(/\D+/g, '').slice(0, 6),
     generateRoomCode: () => '0000',
     validatePacket: () => ({ ok: false, reason: 'offline' }),
@@ -70,6 +71,7 @@
     poolGrid: $('poolGrid'),
     moveLog: $('moveLog'),
     playBar: $('playBar'),
+    moveSlot: $('moveSlot'),
     undoBtn: $('undoBtn'),
     redoBtn: $('redoBtn'),
     swapBtn: $('swapBtn'),
@@ -110,12 +112,9 @@
     pvpModeBtn: $('pvpModeBtn'),
     studyLibraryBtn: $('studyLibraryBtn'),
     endgameBtn: $('endgameBtn'),
-    ioMenuBtn: $('ioMenuBtn'),
     openShareFromMenuBtn: $('openShareFromMenuBtn'),
-    ioDialog: $('ioDialog'),
+    shareAdvancedIo: $('shareAdvancedIo'),
     ioCopyPosBtn: $('ioCopyPosBtn'),
-    ioCopyNotationBtn: $('ioCopyNotationBtn'),
-    ioCopyUrlBtn: $('ioCopyUrlBtn'),
     ioDownloadTxtBtn: $('ioDownloadTxtBtn'),
     ioImportInput: $('ioImportInput'),
     ioImportBtn: $('ioImportBtn'),
@@ -247,6 +246,11 @@
   function activeState() {
     if (app.mode === 'study') return app.studyStates[app.studyIndex] || app.state;
     return app.history[app.historyIndex] || app.state;
+  }
+
+  function currentExportState() {
+    if (app.mode === 'setup') return buildSetupState() || activeState();
+    return activeState();
   }
 
   function pieceAttrLabel(piece) {
@@ -602,6 +606,24 @@
     dom.pieceLayer.innerHTML = '';
     dom.evalBoardLayer.innerHTML = '';
 
+    // Update interactive/disabled state on board cells (fix phantom hover ring in give phase)
+    const canPlacePhase = (() => {
+      if (app.mode === 'setup') return true;
+      if (app.mode === 'study') return Boolean(app.studyGuess && !st.finished && st.phase === 'place');
+      if (app.aiThinking || st.finished || st.phase !== 'place') return false;
+      if (app.mode === 'pvp') return !app.pvp.spectator && app.pvp.connected && st.turn === app.pvp.myPlayer;
+      if (app.mode === 'ai' && !isViewingHistory() && st.turn !== app.humanPlayer) return false;
+      return true;
+    })();
+    const groups = dom.hitLayer.children;
+    for (let sq = 0; sq < groups.length; sq++) {
+      const g = groups[sq];
+      const hit = g.querySelector('.cell-hit');
+      const interactive = app.mode === 'setup' ? true : (canPlacePhase && st.board[sq] < 0);
+      g.classList.toggle('is-disabled', !interactive);
+      if (hit) hit.classList.toggle('is-disabled', !interactive);
+    }
+
     // Highlight winning lines
     if (st.winLines && st.winLines.length) {
       for (const wl of st.winLines) {
@@ -693,6 +715,19 @@
       dom.pendingPreview.classList.remove('has-piece');
       dom.pendingPreview.textContent = '—';
       dom.pendingAttrs.textContent = '';
+    }
+    const canClearPending = isSetup && st.pendingPiece >= 0;
+    dom.pendingPreview.classList.toggle('is-removable', canClearPending);
+    if (canClearPending) {
+      dom.pendingPreview.setAttribute('tabindex', '0');
+      dom.pendingPreview.setAttribute('role', 'button');
+      dom.pendingPreview.setAttribute('aria-label', t('setupRemovePendingHint'));
+      dom.pendingPreview.setAttribute('title', t('setupRemovePendingHint'));
+    } else {
+      dom.pendingPreview.removeAttribute('tabindex');
+      dom.pendingPreview.removeAttribute('role');
+      dom.pendingPreview.removeAttribute('aria-label');
+      dom.pendingPreview.removeAttribute('title');
     }
 
     // Eval summary box (safe DOM nodes)
@@ -857,16 +892,16 @@
       } else {
         dom.statusText.textContent = t('drawResult');
       }
-      dom.statusMeta.textContent = `#${st.ply}`;
+      dom.statusMeta.textContent = t('plyCount', { n: st.ply });
     } else if (app.aiThinking) {
       dom.statusText.textContent = t('aiThinking');
-      dom.statusMeta.textContent = `#${st.ply}`;
+      dom.statusMeta.textContent = t('plyCount', { n: st.ply });
     } else {
       const key = st.turn === Engine.P1
         ? (st.phase === 'place' ? 'p1Place' : 'p1Give')
         : (st.phase === 'place' ? 'p2Place' : 'p2Give');
       dom.statusText.textContent = t(key);
-      dom.statusMeta.textContent = `#${st.ply}`;
+      dom.statusMeta.textContent = t('plyCount', { n: st.ply });
     }
 
     // Resume AI, Back to Study & settlement Share pills
@@ -879,13 +914,14 @@
     // Play bar buttons
     dom.undoBtn.disabled = app.historyIndex <= 0 || (app.mode === 'pvp' && app.pvp.spectator);
     dom.redoBtn.disabled = app.historyIndex >= app.history.length - 1 || app.mode === 'pvp';
-    dom.swapBtn.disabled = app.mode === 'pvp';
+    dom.swapBtn.hidden = app.mode === 'local';
+    dom.swapBtn.disabled = app.mode === 'pvp' || app.mode === 'local';
+    if (dom.moveSlot) dom.moveSlot.classList.toggle('is-two', app.mode === 'local');
 
     const evalAllowed = canUseEval();
     dom.evalBtn.disabled = !evalAllowed;
     dom.evalBtn.setAttribute('aria-pressed', String(app.evalOn && evalAllowed));
-    dom.evalStrengthSelect.hidden = !evalAllowed;
-    dom.evalSlot.classList.toggle('is-pair', evalAllowed);
+    dom.evalStrengthSelect.disabled = !evalAllowed;
 
     // Setup bar labels
     if (app.mode === 'setup') {
@@ -983,12 +1019,18 @@
     }
     if (app.aiThinking) return;
     const st = activeState();
-    if (st.finished || st.phase !== 'place') return;
+    if (st.finished) return;
 
     if (app.mode === 'pvp') {
       if (app.pvp.spectator || !app.pvp.connected || st.turn !== app.pvp.myPlayer) return;
     }
     if (app.mode === 'ai' && !isViewingHistory() && st.turn !== app.humanPlayer) return;
+
+    if (st.phase === 'give') {
+      showToast(t('pickPieceFirst'), dom.poolCard);
+      return;
+    }
+    if (st.phase !== 'place') return;
 
     const act = 16 + sq;
     if (!Engine.isLegalAction(st, act)) return;
@@ -1335,13 +1377,33 @@
       showToast(t('copyFailed'), anchor);
     };
     img.onload = async () => {
+      const headerH = 48;
       const canvas = document.createElement('canvas');
       canvas.width = 600;
-      canvas.height = 600;
+      canvas.height = 600 + headerH;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#f4f1e8';
-      ctx.fillRect(0, 0, 600, 600);
-      ctx.drawImage(img, 0, 0, 600, 600);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Muji-style header banner with game context
+      ctx.fillStyle = '#fbf9f3';
+      ctx.fillRect(0, 0, canvas.width, headerH);
+      ctx.fillStyle = '#d6cfc0';
+      ctx.fillRect(0, headerH - 1, canvas.width, 1);
+      ctx.fillStyle = '#38574a';
+      ctx.font = '700 18px system-ui, -apple-system, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t('title'), 18, headerH / 2);
+      const statusSummary = dom.statusText ? dom.statusText.textContent : '';
+      if (statusSummary) {
+        ctx.fillStyle = '#5b5449';
+        ctx.font = '600 14px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(statusSummary.slice(0, 42), canvas.width - 18, headerH / 2);
+        ctx.textAlign = 'left';
+      }
+
+      ctx.drawImage(img, 0, headerH, 600, 600);
       URL.revokeObjectURL(url);
       canvas.toBlob(async pngBlob => {
         if (!pngBlob) return;
@@ -1368,7 +1430,7 @@
   }
 
   function downloadNotationTxt(anchor) {
-    const st = activeState();
+    const st = currentExportState();
     const content = Engine.formatNotation(st);
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const dlUrl = URL.createObjectURL(blob);
@@ -1391,6 +1453,7 @@
       rule2x2: st.rule2x2,
       startPosition: st.startPosition,
       assistMode: app.assistMode,
+      resignedWinner: app.pvp.disconnectedBy === 'resign' ? app.pvp.resignedWinner : 0,
       spectator: true
     });
   }
@@ -1511,6 +1574,13 @@
       app.pvp.myPlayer = res.spectator ? 0 : Engine.opponent(res.hostPlayer);
       app.assistMode = res.assistMode;
       app.rule2x2 = res.rule2x2;
+      if (res.resignedWinner === Engine.P1 || res.resignedWinner === Engine.P2) {
+        app.pvp.disconnectedBy = 'resign';
+        app.pvp.resignedWinner = res.resignedWinner;
+      } else {
+        app.pvp.disconnectedBy = null;
+        app.pvp.resignedWinner = 0;
+      }
       rebuildHistoryFromState(res.state);
       dom.pvpActiveAssistSelect.value = app.assistMode;
       renderAll();
@@ -1550,6 +1620,7 @@
     } else if (res.kind === 'resign') {
       app.pvp.disconnectedBy = 'resign';
       app.pvp.resignedWinner = res.winner;
+      if (app.pvp.role === 'host') broadcastSpectatorSync();
       renderAll();
     } else if (res.kind === 'assist_req') {
       app.pvp.pendingAssistReq = { assistMode: res.assistMode, reqId: res.reqId };
@@ -1616,7 +1687,8 @@
 
     const pos = params.get('pos') || hashParams.get('pos');
     const movesStr = params.get('moves') || hashParams.get('moves');
-    const rule2x2 = (params.get('r') || hashParams.get('r')) === '1';
+    const hasRuleParam = params.has('r') || hashParams.has('r');
+    const rule2x2 = hasRuleParam ? ((params.get('r') || hashParams.get('r')) === '1') : undefined;
     if (pos || movesStr) {
       const actions = movesStr ? (Engine.decodeMovesParam(movesStr) || []) : [];
       const st = Engine.replayActions(actions, { startPosition: pos || null, rule2x2 });
@@ -1734,6 +1806,7 @@
 
     dom.quickShareBtn.addEventListener('click', () => {
       dom.shareRoomBox.hidden = !(app.mode === 'pvp' && app.pvp.roomCode);
+      if (dom.ioImportInput) dom.ioImportInput.value = '';
       dom.shareDialog.showModal();
     });
 
@@ -1742,7 +1815,27 @@
       dom.modeDialog.showModal();
     });
 
-    dom.newGameBtn.addEventListener('click', () => startNewGame());
+    // Two-tap confirmation guard on New Game when mid-match
+    let newGameArmed = false;
+    let newGameArmTimer = null;
+    function clearNewGameArm() {
+      newGameArmed = false;
+      if (newGameArmTimer) { clearTimeout(newGameArmTimer); newGameArmTimer = null; }
+      dom.newGameBtn.classList.remove('is-confirming');
+    }
+    dom.newGameBtn.addEventListener('click', () => {
+      const st = activeState();
+      const needsConfirm = app.history.length > 2 && !st.finished && app.pvp.disconnectedBy !== 'resign';
+      if (needsConfirm && !newGameArmed) {
+        newGameArmed = true;
+        dom.newGameBtn.classList.add('is-confirming');
+        showToast(t('newGameConfirm'), dom.newGameBtn);
+        newGameArmTimer = setTimeout(clearNewGameArm, 2500);
+        return;
+      }
+      clearNewGameArm();
+      startNewGame();
+    });
 
     dom.undoBtn.addEventListener('click', () => {
       if (app.historyIndex <= 0) return;
@@ -1773,7 +1866,7 @@
     });
 
     dom.swapBtn.addEventListener('click', () => {
-      if (app.mode === 'pvp') return;
+      if (app.mode === 'pvp' || app.mode === 'local') return;
       cancelAi();
       app.humanPlayer = Engine.opponent(app.humanPlayer);
       saveLocalState();
@@ -1831,6 +1924,9 @@
       dom.modeDialog.close();
       dom.pvpSetup.hidden = Boolean(app.pvp.session);
       dom.pvpActive.hidden = !app.pvp.session;
+      if (isOfflineMode && !app.pvp.session) {
+        setPvpTab('local');
+      }
       dom.pvpDialog.showModal();
     });
 
@@ -1844,22 +1940,15 @@
       enterSetupMode();
     });
 
-    dom.ioMenuBtn.addEventListener('click', () => {
-      dom.modeDialog.close();
-      dom.ioImportInput.value = '';
-      dom.ioDialog.showModal();
-    });
-
     dom.openShareFromMenuBtn.addEventListener('click', () => {
       dom.modeDialog.close();
       dom.shareRoomBox.hidden = !(app.mode === 'pvp' && app.pvp.roomCode);
+      if (dom.ioImportInput) dom.ioImportInput.value = '';
       dom.shareDialog.showModal();
     });
 
-    // Save / Load dialog
-    dom.ioCopyPosBtn.addEventListener('click', () => copyText(Engine.encodePosition(activeState()), dom.ioCopyPosBtn));
-    dom.ioCopyNotationBtn.addEventListener('click', () => copyText(Engine.formatNotation(activeState()), dom.ioCopyNotationBtn));
-    dom.ioCopyUrlBtn.addEventListener('click', () => copyText(buildShareUrl(false), dom.ioCopyUrlBtn));
+    // Save / Load (integrated inside Share dialog)
+    dom.ioCopyPosBtn.addEventListener('click', () => copyText(Engine.encodePosition(currentExportState()), dom.ioCopyPosBtn));
     dom.ioDownloadTxtBtn.addEventListener('click', () => downloadNotationTxt(dom.ioDownloadTxtBtn));
     dom.ioImportBtn.addEventListener('click', () => {
       const parsed = Engine.parseImport(dom.ioImportInput.value);
@@ -1867,7 +1956,7 @@
         showToast(t('ioImportError'), dom.ioImportBtn);
         return;
       }
-      dom.ioDialog.close();
+      dom.shareDialog.close();
       leavePvpSession(true);
       stopStudyAuto();
       if (app.mode === 'study' || app.mode === 'setup') app.mode = 'ai';
@@ -1884,9 +1973,24 @@
     dom.shareBoardBtn.addEventListener('click', () => shareBoardPng(dom.shareBoardBtn));
     dom.shareQrBtn.addEventListener('click', () => showQrPopup(buildShareUrl(false), 'qrCaption'));
     dom.copyShareUrlBtn.addEventListener('click', () => copyText(buildShareUrl(false), dom.copyShareUrlBtn));
-    dom.copyNotationBtn.addEventListener('click', () => copyText(Engine.formatNotation(activeState()), dom.copyNotationBtn));
+    dom.copyNotationBtn.addEventListener('click', () => copyText(Engine.formatNotation(currentExportState()), dom.copyNotationBtn));
     dom.shareRoomLinkBtn.addEventListener('click', () => copyText(buildShareUrl(true), dom.shareRoomLinkBtn));
     dom.shareRoomQrBtn.addEventListener('click', () => showQrPopup(buildShareUrl(true), 'qrRoomCaption'));
+
+    // Setup pending preview click/keyboard to clear hand piece
+    function handleClearSetupPending() {
+      if (app.mode !== 'setup' || app.setupPending < 0) return;
+      app.setupPending = -1;
+      if (app.setupSelectedPiece < 0) app.setupSelectedPiece = findFirstUnusedSetupPiece();
+      renderAll();
+    }
+    dom.pendingPreview.addEventListener('click', handleClearSetupPending);
+    dom.pendingPreview.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        handleClearSetupPending();
+      }
+    });
 
     // Study controls
     dom.studySearch.addEventListener('input', renderStudyCatalog);
@@ -1969,12 +2073,23 @@
 
     // P2P & Local 2P dialog tabs
     function setPvpTab(tab) {
+      if (isOfflineMode && tab !== 'local') {
+        showToast(t('pvpOfflineDisabled'), dom.pvpTabLocal);
+        tab = 'local';
+      }
       dom.pvpTabCreate.setAttribute('aria-pressed', String(tab === 'create'));
       dom.pvpTabJoin.setAttribute('aria-pressed', String(tab === 'join'));
       dom.pvpTabLocal.setAttribute('aria-pressed', String(tab === 'local'));
       dom.pvpPaneCreate.hidden = tab !== 'create';
       dom.pvpPaneJoin.hidden = tab !== 'join';
       dom.pvpPaneLocal.hidden = tab !== 'local';
+    }
+    if (isOfflineMode) {
+      dom.pvpTabCreate.disabled = true;
+      dom.pvpTabJoin.disabled = true;
+      dom.createRoomBtn.disabled = true;
+      dom.joinRoomBtn.disabled = true;
+      setPvpTab('local');
     }
     dom.pvpTabCreate.addEventListener('click', () => setPvpTab('create'));
     dom.pvpTabJoin.addEventListener('click', () => setPvpTab('join'));
@@ -2008,6 +2123,7 @@
       app.pvp.session.send({ type: 'resign', player: app.pvp.myPlayer });
       app.pvp.disconnectedBy = 'resign';
       app.pvp.resignedWinner = Engine.opponent(app.pvp.myPlayer);
+      if (app.pvp.role === 'host') broadcastSpectatorSync();
       dom.pvpDialog.close();
       renderAll();
     });

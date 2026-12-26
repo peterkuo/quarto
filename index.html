@@ -55,7 +55,6 @@
           <option value="p2" data-text="assistP2">Player 2 only</option>
         </select>
         <button id="pvpRoomBadge" type="button" class="pvp-badge" hidden></button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -133,7 +132,7 @@
         <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
         <nav id="playBar" class="action-bar" aria-label="Game controls">
-          <div class="move-slot">
+          <div id="moveSlot" class="move-slot">
             <button id="undoBtn" type="button">
               <span class="btn-icon" aria-hidden="true">↶</span>
               <span class="btn-label" data-text="undo">Undo</span>
@@ -147,16 +146,11 @@
               <span class="btn-label" data-text="swap">Swap</span>
             </button>
           </div>
-          <div id="evalSlot" class="eval-slot is-pair">
+          <div id="evalSlot" class="eval-slot">
             <button id="evalBtn" type="button" aria-pressed="false">
               <span class="btn-icon" aria-hidden="true">◎</span>
               <span class="btn-label" data-text="evaluate">Evaluate</span>
             </button>
-            <select id="evalStrengthSelect" class="eval-mini-sel" aria-label="Evaluation strength">
-              <option value="fast" data-text="evalFast">Fast</option>
-              <option value="deep" selected data-text="evalDeep">Deep</option>
-              <option value="ultra" data-text="evalUltra">Max</option>
-            </select>
           </div>
           <div class="end-slot">
             <button id="newGameBtn" type="button">
@@ -246,6 +240,16 @@
         </div>
         <button id="rule2x2ToggleBtn" type="button" class="pill-btn" aria-pressed="false" data-text="ruleStandardShort">Standard</button>
       </div>
+      <div class="pref-row">
+        <label for="evalStrengthSelect" class="rule-label-col">
+          <strong data-text="evalDepthLabel">Evaluation depth</strong>
+        </label>
+        <select id="evalStrengthSelect" aria-label="Evaluation strength">
+          <option value="fast" data-text="evalFast">Fast</option>
+          <option value="deep" selected data-text="evalDeep">Deep</option>
+          <option value="ultra" data-text="evalUltra">Max</option>
+        </select>
+      </div>
     </div>
     <div class="menu-stack">
       <button id="soloAiBtn" type="button" class="menu-item">
@@ -264,48 +268,10 @@
         <strong data-text="endgameMode">Endgame setup</strong>
         <span data-text="endgameDesc">Place any pieces on the 4×4 board, set hand piece, and play or share</span>
       </button>
-      <button id="ioMenuBtn" type="button" class="menu-item">
-        <strong data-text="ioTitle">Save / Load notation</strong>
-        <span data-text="ioMenuDesc">Export or paste position codes (Q1:...), move lists, or share URLs</span>
-      </button>
       <button id="openShareFromMenuBtn" type="button" class="menu-item">
         <strong data-text="shareTitle">Share &amp; Notation</strong>
         <span data-text="shareMenuDesc">Share board image, QR code, position link, or copy game notation</span>
       </button>
-    </div>
-  </dialog>
-
-  <!-- Save / Load Notation Dialog -->
-  <dialog id="ioDialog" aria-labelledby="ioDialogTitle">
-    <form method="dialog" class="dialog-head">
-      <h2 id="ioDialogTitle" data-text="ioTitle">Save / Load notation</h2>
-      <button type="submit" class="icon-close" aria-label="Close">×</button>
-    </form>
-    <div class="notation-section">
-      <h3 data-text="ioExportHeading">Export current game</h3>
-      <div class="export-grid">
-        <button id="ioCopyPosBtn" type="button" class="export-card">
-          <strong data-text="copyPosCode">Copy position code</strong>
-          <span data-text="copyPosCodeDesc">Compact Q1:... code with rule &amp; hand piece</span>
-        </button>
-        <button id="ioCopyNotationBtn" type="button" class="export-card">
-          <strong data-text="copyNotation">Copy game notation</strong>
-          <span data-text="copyNotationDesc">Copy full move list (+DTQF @b2)</span>
-        </button>
-        <button id="ioCopyUrlBtn" type="button" class="export-card">
-          <strong data-text="copyShareUrl">Copy position link</strong>
-          <span data-text="copyShareUrlDesc">URL restoring rule &amp; every move</span>
-        </button>
-        <button id="ioDownloadTxtBtn" type="button" class="export-card">
-          <strong data-text="ioDownloadTxt">Download .txt notation</strong>
-          <span data-text="ioDownloadTxtDesc">Save position code &amp; move list</span>
-        </button>
-      </div>
-    </div>
-    <div class="notation-section io-import-section">
-      <h3 data-text="ioImportHeading">Import notation / position</h3>
-      <textarea id="ioImportInput" class="io-textarea" rows="4" spellcheck="false" dir="auto"></textarea>
-      <button id="ioImportBtn" type="button" class="primary-btn full-btn" data-text="ioImportBtn">Load notation / position</button>
     </div>
   </dialog>
 
@@ -357,6 +323,24 @@
         </button>
       </div>
     </div>
+    <details id="shareAdvancedIo" class="share-io-details">
+      <summary data-text="ioTitle">Save / Load notation</summary>
+      <div class="export-grid">
+        <button id="ioCopyPosBtn" type="button" class="export-card">
+          <strong data-text="copyPosCode">Copy position code</strong>
+          <span data-text="copyPosCodeDesc">Compact Q1:... code with rule &amp; hand piece</span>
+        </button>
+        <button id="ioDownloadTxtBtn" type="button" class="export-card">
+          <strong data-text="ioDownloadTxt">Download .txt notation</strong>
+          <span data-text="ioDownloadTxtDesc">Save position code &amp; move list</span>
+        </button>
+      </div>
+      <div class="io-import-section">
+        <h3 data-text="ioImportHeading">Import notation / position</h3>
+        <textarea id="ioImportInput" class="io-textarea" rows="3" spellcheck="false" dir="auto"></textarea>
+        <button id="ioImportBtn" type="button" class="primary-btn full-btn" data-text="ioImportBtn">Load notation / position</button>
+      </div>
+    </details>
   </dialog>
 
   <!-- QR Code Popup Dialog -->
@@ -455,6 +439,10 @@
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
     </form>
+    <div class="pref-row help-lang-row">
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
     <h3 data-text="rulesTitle">How to Play</h3>
     <p data-text="rulesText"></p>
     <!-- web:install -->

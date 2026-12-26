@@ -73,6 +73,9 @@ const QuartoP2P = (() => {
       const synced = engine.replayActions(packet.moves, { rule2x2, startPosition });
       if (!synced) return { ok: false, reason: 'corruptSyncReplay' };
       const assistMode = VALID_ASSIST.includes(packet.assistMode) ? packet.assistMode : 'off';
+      const resignedWinner = (packet.resignedWinner === engine.P1 || packet.resignedWinner === engine.P2)
+        ? packet.resignedWinner
+        : 0;
       return {
         ok: true,
         kind: 'sync',
@@ -80,7 +83,8 @@ const QuartoP2P = (() => {
         hostPlayer: packet.hostPlayer,
         rule2x2: synced.rule2x2,
         spectator: Boolean(packet.spectator),
-        assistMode
+        assistMode,
+        resignedWinner
       };
     }
 
