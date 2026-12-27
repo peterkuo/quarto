@@ -66,3 +66,22 @@
   - `node tools/audit-quarto.mjs`：Gate 1 / 2 / 3 / 5 全 PASS（含 `Q1:B` 2×2 保留與 `sync.resignedWinner` 回歸檢查）。
   - `stability-lint quarto`：0 error(s), 0 warn(s)。
   - `stability-smoke quarto`：5/5 gates PASS。
+
+## v004 對齊 TWO-PLAYER-GAME-SPEC v2 + R163 護眼配色（2026-12-27）
+- **版號與預設難度**：升至 `v004`；依 R106 預設 AI 難度調為新手友善 L2。
+- **修復全部 `stability-lint` 警告（R110/R174、R168、R095）**：
+  - `#helpDialog` 移至所有 `<dialog>` 第一個位置（R168）。
+  - `#helpDialog` 底部 `<footer>`（`<!-- /web:install -->` 之外）補上 `https://peterkuo.github.io/webApps/` 回主頁連結（R110/R174），並於 `tools/verify.mjs` 與 `tools/history.mjs` 精確白名單放行該網址。
+  - `app.js` `t(key)` 改用安全 fallback `?? ''`（R095）。
+- **R163 護眼背景與功能區配色**：於「？」偏好設定新增 6 組校準預設色票（暖米白／羊皮紙／豆沙綠／霧藍冷灰／書房深茶木／深夜炭墨）與自訂 `<input type="color">`（WCAG 亮度推導 `--surface`/`--btn`/`--line`/`--ink`/`--danger`，深色模式棋盤微降亮度濾鏡防刺眼），持久化於 `quarto.theme.v1`，並補齊全部 18 語系翻譯。
+- **手機 `390×844` 5 層 Flex 硬閘門與溢出修復**：隱藏手機 `.author-tag` 修正基線 `scrollWidth=407 > 390` 橫向溢出；`.board-stage { flex: 0 0 auto; }`、`.move-log { flex: 1 1 auto; }`、`#playBar button` 統一硬鎖 `44px`。
+- **v2 體驗與 R099**：
+  - 新增 `#evalBar` 細長勝率條（桌機 12px 垂直／手機 4px 水平，開關 0px 擠移）。
+  - 猜招升級：防洩題自動隱藏評估提示／棋池徽章、`提示`／`看正解` 閉環、±3% 好手同認、不灌水首答命中率、不破梗 `#challenge=...` 分享挑戰題連結。
+  - 賽後 3 大關鍵失誤覆盤（手動非同步掃描進度條＋SVG 勝率曲線＋點擊重練）與 `quarto.mistakes.v1` 本機錯題本分頁。
+  - 進行中開新局（3s）、認輸、清空擺陣、清空錯題本、切換規則皆加 3 秒兩段確認（R099）。
+- **驗收結果（v004）**：
+  - `node tools/offline.mjs` 重建離線單檔通過。
+  - `node --test tools/verify.mjs`：**18/18 PASS**；`node tools/audit-quarto.mjs`：**Gate 1/2/3/5 PASS**。
+  - `stability-lint quarto`：**0 error(s), 0 warn(s)**；`stability-smoke quarto`：**8/8 gates PASS**。
+  - 無頭 Edge v2 驗證：手機 `.topbar=44px`、`rawGap=11px`、按鈕全 `44px`、`overflow=false`、`overlap=false`、`evalShift=(0,0)px`、6 色票與自訂深色推導正常、桌機棋盤 `560×560`、0 錯誤。

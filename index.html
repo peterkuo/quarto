@@ -42,9 +42,9 @@
       <div class="top-controls">
         <select id="levelSelect" aria-label="Level" dir="ltr">
           <option value="1">L1</option>
-          <option value="2">L2</option>
+          <option value="2" selected>L2</option>
           <option value="3">L3</option>
-          <option value="4" selected>L4</option>
+          <option value="4">L4</option>
           <option value="5">L5</option>
           <option value="6">L6</option>
         </select>
@@ -69,6 +69,7 @@
               <span id="statusText" data-text="p1Give">Player 1: choose a piece for Player 2</span>
             </div>
             <div class="status-right">
+              <button id="reviewBtn" type="button" class="mini-pill" hidden data-text="reviewBtn">Find 3 blunders</button>
               <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
               <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
               <button id="winShareBtn" type="button" class="mini-pill win-share-btn" hidden data-text="shareAction">Share</button>
@@ -85,6 +86,9 @@
         </div>
 
         <div class="board-stage" dir="ltr">
+          <div id="evalBar" class="eval-bar eval-bar-hidden" role="img" aria-label="Evaluation bar" title="">
+            <div id="evalBarFill" class="eval-bar-fill"></div>
+          </div>
           <div class="board-wrap">
             <svg id="boardSvg" class="board-svg" viewBox="0 0 460 460" role="img" aria-label="Quarto 4x4 board">
               <defs>
@@ -128,6 +132,19 @@
           </div>
           <div id="poolGrid" class="pool-grid" role="group" aria-label="Available pieces"></div>
         </div>
+
+        <section id="reviewPanel" class="review-panel" hidden aria-label="Post-game review">
+          <div class="review-head">
+            <strong data-text="reviewTitle">Key blunders review</strong>
+            <button id="reviewCloseBtn" type="button" class="icon-close small-close" aria-label="Close">×</button>
+          </div>
+          <div id="reviewProgressWrap" class="review-progress-wrap" hidden>
+            <div id="reviewProgressBar" class="review-progress-bar"></div>
+          </div>
+          <p id="reviewStatus" class="inline-status" role="status"></p>
+          <svg id="reviewChart" class="review-chart" viewBox="0 0 280 64" hidden aria-label="Win-rate curve"></svg>
+          <div id="reviewList" class="review-list"></div>
+        </section>
 
         <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
@@ -215,7 +232,10 @@
           </div>
           <div class="study-pills">
             <button id="studyGuessBtn" type="button" class="pill-btn" aria-pressed="false" data-text="studyGuessMode">Guess move</button>
+            <button id="studyHintBtn" type="button" class="pill-btn" hidden data-text="studyHintBtn">Hint</button>
+            <button id="studyRevealBtn" type="button" class="pill-btn" hidden data-text="studyRevealBtn">Show solution</button>
             <button id="studyTakeoverBtn" type="button" class="pill-btn" data-text="studyTakeover">Play from here</button>
+            <button id="studyChallengeBtn" type="button" class="pill-btn" data-text="studyChallengeShare">Share challenge</button>
             <button id="studyShareBtn" type="button" class="pill-btn" data-text="studyShare">Share</button>
             <button id="studyListBtn" type="button" class="pill-btn" data-text="studyLibrary">Library</button>
             <button id="studyExitBtn" type="button" class="pill-btn" data-text="studyExit">Exit</button>
@@ -225,6 +245,68 @@
       </aside>
     </div>
   </main>
+
+  <!-- Help Dialog (first dialog per R168) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="prefs-box">
+      <div class="pref-row help-lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <div class="theme-pref">
+        <div class="theme-pref-head">
+          <span data-text="themeLabel">Background &amp; UI theme</span>
+          <span id="themeCurrentLabel" class="theme-current" dir="ltr"></span>
+        </div>
+        <div id="themeSwatches" class="theme-swatches" role="radiogroup" aria-label="Background theme">
+          <button type="button" class="theme-swatch" data-theme="warm" aria-label="Warm ivory" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+          <button type="button" class="theme-swatch" data-theme="parchment" aria-label="Parchment" style="--sw:#dfd9cb;--sw-ring:#38574a"></button>
+          <button type="button" class="theme-swatch" data-theme="sage" aria-label="Sage green" style="--sw:#d3dfd4;--sw-ring:#2e5242"></button>
+          <button type="button" class="theme-swatch" data-theme="slate" aria-label="Cool slate" style="--sw:#d4dce3;--sw-ring:#2e4a62"></button>
+          <button type="button" class="theme-swatch" data-theme="walnut" aria-label="Dark walnut" style="--sw:#231f1b;--sw-ring:#8fb8a3"></button>
+          <button type="button" class="theme-swatch" data-theme="charcoal" aria-label="Charcoal night" style="--sw:#161918;--sw-ring:#8fb8a3"></button>
+          <label class="theme-custom-wrap" title="Custom color">
+            <input id="customThemeColor" type="color" value="#f4f1e8" aria-label="Custom background color">
+            <span data-text="themeCustom">Custom</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <h3 data-text="rulesTitle">How to Play</h3>
+    <p data-text="rulesText"></p>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="quarto.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <p class="more-apps">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
+      </p>
+    </footer>
+  </dialog>
 
   <!-- Modes & Rules Dialog -->
   <dialog id="modeDialog" aria-labelledby="modeDialogTitle">
@@ -283,6 +365,10 @@
     </form>
     <input id="studySearch" type="search" class="study-search" autocomplete="off" spellcheck="false">
     <div id="studyCats" class="study-cats" role="tablist"></div>
+    <div id="studyMistakeBar" class="study-mistake-bar" hidden>
+      <span id="studyMistakeCount" class="muted"></span>
+      <button id="clearMistakesBtn" type="button" class="small-btn danger-btn" data-text="clearMistakes">Clear mistakes</button>
+    </div>
     <div id="studyList" class="study-list"></div>
   </dialog>
 
@@ -320,6 +406,10 @@
         <button id="copyNotationBtn" type="button" class="export-card export-card-wide">
           <strong data-text="copyNotation">Copy game notation</strong>
           <span data-text="copyNotationDesc">Copy move list to clipboard</span>
+        </button>
+        <button id="shareChallengeBtn" type="button" class="export-card export-card-wide" hidden>
+          <strong data-text="studyChallengeShare">Share challenge</strong>
+          <span data-text="studyChallengeDesc">Hides the solution until solved or revealed</span>
         </button>
       </div>
     </div>
@@ -431,45 +521,6 @@
         <button id="leaveRoomBtn" type="button" data-text="leaveRoom">Leave Room</button>
       </div>
     </div>
-  </dialog>
-
-  <!-- Help Dialog -->
-  <dialog id="helpDialog" aria-labelledby="guide">
-    <form method="dialog" class="dialog-head">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
-    </form>
-    <div class="pref-row help-lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
-    </div>
-    <h3 data-text="rulesTitle">How to Play</h3>
-    <p data-text="rulesText"></p>
-    <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="quarto.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
-    <!-- /web:install -->
-    <footer>
-      <p data-text="author"></p>
-      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-    </footer>
   </dialog>
 
   <div id="errorHatch" class="error-hatch" role="alert" hidden>

@@ -16,9 +16,62 @@
 
   const STORAGE_KEY = 'quarto.state.v1';
   const LANG_KEY = 'quarto.lang.v1';
+  const THEME_KEY = 'quarto.theme.v1';
+  const MISTAKES_KEY = 'quarto.mistakes.v1';
   const SCHEMA_VERSION = 1;
   const CANONICAL_URL = 'https://peterkuo.github.io/quarto/';
   const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const THEME_PRESETS = {
+    warm: {
+      bg: '#f4f1e8', surface: '#fbf9f3', surfaceAlt: '#efe9dc', btn: '#e7e2d5', btnActive: '#dcd5c4',
+      ink: '#2c2a26', muted: '#5b5449', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff',
+      accentSoft: '#eef3f0', accentSoftInk: '#1f4434', accentBorder: '#9cb9ab',
+      danger: '#a8322d', dangerSoft: '#f3dfde', dangerBorder: '#d7b2ae',
+      inputBg: '#ffffff', bannerBg: '#edf4ef', bannerBorder: '#b5cfc0', bannerInk: '#1d3528',
+      boardFilter: 'none', labelKey: 'themeWarm'
+    },
+    parchment: {
+      bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d6cebd', btn: '#ded6c5', btnActive: '#d0c7b4',
+      ink: '#26221c', muted: '#524b40', line: '#c2b9a5', accent: '#315243', accentInk: '#ffffff',
+      accentSoft: '#d5e2d8', accentSoftInk: '#1a3327', accentBorder: '#8da997',
+      danger: '#a02622', dangerSoft: '#f2dedd', dangerBorder: '#d6a4a2',
+      inputBg: '#f3efe6', bannerBg: '#efe4cf', bannerBorder: '#c9ad76', bannerInk: '#36270e',
+      boardFilter: 'brightness(0.97)', labelKey: 'themeParchment'
+    },
+    sage: {
+      bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c5d5c7', btn: '#cddbcd', btnActive: '#becebe',
+      ink: '#1c261f', muted: '#435247', line: '#b0c4b3', accent: '#25523d', accentInk: '#ffffff',
+      accentSoft: '#c6dac9', accentSoftInk: '#143324', accentBorder: '#7fa48a',
+      danger: '#9e2623', dangerSoft: '#eddcd9', dangerBorder: '#cfa09c',
+      inputBg: '#edf4ee', bannerBg: '#e7e2cd', bannerBorder: '#bca971', bannerInk: '#33290e',
+      boardFilter: 'brightness(0.96)', labelKey: 'themeSage'
+    },
+    slate: {
+      bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c6d1db', btn: '#cfd9e2', btnActive: '#c0ccd7',
+      ink: '#1b232a', muted: '#45515c', line: '#b2bfcc', accent: '#284c66', accentInk: '#ffffff',
+      accentSoft: '#c8d9e6', accentSoftInk: '#152e40', accentBorder: '#83a2b8',
+      danger: '#9e2727', dangerSoft: '#eedddd', dangerBorder: '#cfa0a0',
+      inputBg: '#eff3f7', bannerBg: '#eae4d4', bannerBorder: '#bfa977', bannerInk: '#342912',
+      boardFilter: 'brightness(0.96)', labelKey: 'themeSlate'
+    },
+    walnut: {
+      bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3b342c', btn: '#38312a', btnActive: '#473e35',
+      ink: '#f3ece0', muted: '#c7bba8', line: '#4f463b', accent: '#7fb399', accentInk: '#102018',
+      accentSoft: '#293e34', accentSoftInk: '#d8f0e3', accentBorder: '#4e7562',
+      danger: '#ff9b95', dangerSoft: '#4a2625', dangerBorder: '#8f4c49',
+      inputBg: '#1e1a16', bannerBg: '#41341f', bannerBorder: '#8b6d39', bannerInk: '#f7e5c2',
+      boardFilter: 'brightness(0.93)', labelKey: 'themeWalnut'
+    },
+    charcoal: {
+      bg: '#161918', surface: '#202523', surfaceAlt: '#2c3330', btn: '#29302d', btnActive: '#37403c',
+      ink: '#eef1ed', muted: '#b6bfb9', line: '#3d4642', accent: '#80baa0', accentInk: '#0f1f18',
+      accentSoft: '#1f362d', accentSoftInk: '#daf2e6', accentBorder: '#4a7562',
+      danger: '#ff9c97', dangerSoft: '#452424', dangerBorder: '#8a4a49',
+      inputBg: '#141716', bannerBg: '#3a301d', bannerBorder: '#826939', bannerInk: '#f6e4c1',
+      boardFilter: 'brightness(0.92)', labelKey: 'themeCharcoal'
+    }
+  };
 
   const $ = id => document.getElementById(id);
 
@@ -59,12 +112,22 @@
     winLayer: $('winLayer'),
     pieceLayer: $('pieceLayer'),
     evalBoardLayer: $('evalBoardLayer'),
+    evalBar: $('evalBar'),
+    evalBarFill: $('evalBarFill'),
     hitLayer: $('hitLayer'),
     pendingCard: $('pendingCard'),
     pendingTitle: $('pendingTitle'),
     pendingAttrs: $('pendingAttrs'),
     pendingPreview: $('pendingPreview'),
     evalSummary: $('evalSummary'),
+    reviewBtn: $('reviewBtn'),
+    reviewPanel: $('reviewPanel'),
+    reviewCloseBtn: $('reviewCloseBtn'),
+    reviewProgressWrap: $('reviewProgressWrap'),
+    reviewProgressBar: $('reviewProgressBar'),
+    reviewStatus: $('reviewStatus'),
+    reviewChart: $('reviewChart'),
+    reviewList: $('reviewList'),
     poolCard: $('poolCard'),
     poolTitle: $('poolTitle'),
     poolCount: $('poolCount'),
@@ -101,11 +164,20 @@
     studyNextBtn: $('studyNextBtn'),
     studyEvalBtn: $('studyEvalBtn'),
     studyGuessBtn: $('studyGuessBtn'),
+    studyHintBtn: $('studyHintBtn'),
+    studyRevealBtn: $('studyRevealBtn'),
+    studyChallengeBtn: $('studyChallengeBtn'),
     studyTakeoverBtn: $('studyTakeoverBtn'),
     studyShareBtn: $('studyShareBtn'),
     studyListBtn: $('studyListBtn'),
     studyExitBtn: $('studyExitBtn'),
     studyStatus: $('studyStatus'),
+    studyMistakeBar: $('studyMistakeBar'),
+    studyMistakeCount: $('studyMistakeCount'),
+    clearMistakesBtn: $('clearMistakesBtn'),
+    customThemeColor: $('customThemeColor'),
+    themeCurrentLabel: $('themeCurrentLabel'),
+    shareChallengeBtn: $('shareChallengeBtn'),
     modeDialog: $('modeDialog'),
     rule2x2ToggleBtn: $('rule2x2ToggleBtn'),
     soloAiBtn: $('soloAiBtn'),
@@ -172,16 +244,20 @@
 
   const app = {
     lang: 'en',
+    themePref: 'warm',
     mode: 'ai', // 'ai' | 'local' | 'pvp' | 'study' | 'setup'
-    aiLevel: 4,
+    aiLevel: 2,
     humanPlayer: Engine.P1,
     rule2x2: false,
     assistMode: 'off', // 'off' | 'both' | 'p1' | 'p2'
     evalOn: false,
+    evalBeforeGuess: false,
     evalStrength: 'deep',
     evalResult: null,
     aiTimer: null,
     aiThinking: false,
+    reviewRunning: false,
+    reviewToken: 0,
 
     // Timeline: history[0..historyIndex..history.length-1]
     state: Engine.createInitialState(),
@@ -194,6 +270,11 @@
     studyIndex: 0,
     studyTimer: null,
     studyGuess: false,
+    challengeHidden: false,
+    guessHintLevel: 0,
+    guessAttempted: new Set(),
+    guessCorrect: 0,
+    guessTotal: 0,
     studyCat: 'all',
     studyReturnSnap: null,
 
@@ -230,13 +311,159 @@
 
   function t(key, vars) {
     const dict = messages[currentLang()] || messages.en;
-    let str = dict[key] ?? messages.en[key] ?? key;
+    let str = dict[key] ?? messages.en[key] ?? '';
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll(`{${k}}`, String(v));
       }
     }
     return str;
+  }
+
+  // R163 Theme engine
+  function parseHex(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function mixHex(a, b, ratio) {
+    const ra = parseHex(a), rb = parseHex(b);
+    if (!ra || !rb) return a;
+    return rgbToHex(ra[0] + (rb[0] - ra[0]) * ratio, ra[1] + (rb[1] - ra[1]) * ratio, ra[2] + (rb[2] - ra[2]) * ratio);
+  }
+  function relLum(hex) {
+    const rgb = parseHex(hex) || [244, 241, 232];
+    const lin = rgb.map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+  function contrastRatio(a, b) {
+    const l1 = relLum(a), l2 = relLum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function deriveCustomTheme(hex) {
+    const clean = parseHex(hex) ? ('#' + hex.replace('#', '').toLowerCase()) : '#f4f1e8';
+    const isDark = relLum(clean) < 0.36;
+    const ink = isDark
+      ? (contrastRatio('#f2f0ea', clean) >= 7 ? '#f2f0ea' : '#ffffff')
+      : (contrastRatio('#1e1d1a', clean) >= 7 ? '#1e1d1a' : '#000000');
+    return {
+      bg: clean,
+      surface: isDark ? mixHex(clean, '#ffffff', 0.07) : mixHex(clean, '#ffffff', 0.42),
+      surfaceAlt: isDark ? mixHex(clean, '#ffffff', 0.14) : mixHex(clean, '#000000', 0.07),
+      btn: isDark ? mixHex(clean, '#ffffff', 0.11) : mixHex(clean, '#ffffff', 0.56),
+      btnActive: isDark ? mixHex(clean, '#ffffff', 0.18) : mixHex(clean, '#000000', 0.09),
+      ink,
+      muted: isDark ? mixHex(ink, clean, 0.28) : mixHex(ink, clean, 0.26),
+      line: isDark ? mixHex(clean, '#ffffff', 0.22) : mixHex(clean, '#000000', 0.16),
+      accent: isDark ? '#80baa0' : '#2f5242',
+      accentInk: isDark ? '#0e1d16' : '#ffffff',
+      accentSoft: isDark ? mixHex(clean, '#80baa0', 0.22) : mixHex(clean, '#2f5242', 0.14),
+      accentSoftInk: isDark ? '#dff3e9' : '#183025',
+      accentBorder: isDark ? '#54826d' : '#7b9f8d',
+      danger: isDark ? '#ff9c97' : '#a62622',
+      dangerSoft: isDark ? mixHex(clean, '#b52b27', 0.3) : mixHex('#ffffff', '#b52b27', 0.12),
+      dangerBorder: isDark ? '#8f4c49' : '#d6a4a2',
+      inputBg: isDark ? mixHex(clean, '#000000', 0.22) : mixHex(clean, '#ffffff', 0.78),
+      bannerBg: isDark ? mixHex(clean, '#a97b2f', 0.28) : '#edf4ef',
+      bannerBorder: isDark ? '#8b6d39' : '#b5cfc0',
+      bannerInk: isDark ? '#f7e6c4' : '#1d3528',
+      boardFilter: isDark ? 'brightness(0.93)' : 'none'
+    };
+  }
+  function applyTheme(pref) {
+    const p = pref || 'warm';
+    app.themePref = (THEME_PRESETS[p] || /^custom:#[0-9a-f]{6}$/i.test(p)) ? p : 'warm';
+    const isCustom = app.themePref.startsWith('custom:');
+    const tk = isCustom ? deriveCustomTheme(app.themePref.slice(7)) : THEME_PRESETS[app.themePref];
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', tk.bg); rs.setProperty('--surface', tk.surface); rs.setProperty('--surface-alt', tk.surfaceAlt);
+    rs.setProperty('--btn', tk.btn); rs.setProperty('--btn-active', tk.btnActive);
+    rs.setProperty('--ink', tk.ink); rs.setProperty('--muted', tk.muted); rs.setProperty('--line', tk.line);
+    rs.setProperty('--accent', tk.accent); rs.setProperty('--accent-ink', tk.accentInk);
+    rs.setProperty('--accent-soft', tk.accentSoft); rs.setProperty('--accent-soft-ink', tk.accentSoftInk); rs.setProperty('--accent-border', tk.accentBorder);
+    rs.setProperty('--danger', tk.danger); rs.setProperty('--danger-soft', tk.dangerSoft); rs.setProperty('--danger-border', tk.dangerBorder);
+    rs.setProperty('--input-bg', tk.inputBg); rs.setProperty('--banner-bg', tk.bannerBg);
+    rs.setProperty('--banner-border', tk.bannerBorder); rs.setProperty('--banner-ink', tk.bannerInk);
+    rs.setProperty('--board-filter', tk.boardFilter);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', tk.bg);
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      sw.setAttribute('aria-checked', (!isCustom && sw.dataset.theme === app.themePref) ? 'true' : 'false');
+    }
+    if (dom.customThemeColor) dom.customThemeColor.value = isCustom ? app.themePref.slice(7) : tk.bg;
+    if (dom.themeCurrentLabel) dom.themeCurrentLabel.textContent = isCustom ? app.themePref.slice(7) : (t(tk.labelKey) + ' ' + tk.bg);
+  }
+
+  // R099 3-second two-tap confirm helper
+  const confirmMap = new WeakMap();
+  function resetConfirm(btn) {
+    const rec = confirmMap.get(btn);
+    if (!rec) return;
+    if (rec.timer) clearTimeout(rec.timer);
+    btn.classList.remove('confirm-armed');
+    if (rec.labelEl) rec.labelEl.textContent = rec.orig;
+    else btn.textContent = rec.orig;
+    confirmMap.delete(btn);
+  }
+  function armConfirm(btn, promptKey, action) {
+    if (confirmMap.has(btn)) { resetConfirm(btn); action(); return; }
+    const labelEl = btn.querySelector('.btn-label');
+    const orig = labelEl ? labelEl.textContent : btn.textContent;
+    const msg = t(promptKey);
+    if (labelEl) labelEl.textContent = msg;
+    else btn.textContent = msg;
+    btn.classList.add('confirm-armed');
+    const timer = setTimeout(() => resetConfirm(btn), 3000);
+    confirmMap.set(btn, { timer, orig, labelEl });
+    showToast(msg, btn);
+  }
+
+  // Mistakes notebook
+  function loadMistakes() {
+    try {
+      const raw = safeGetStorage(MISTAKES_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x.pos === 'string' && typeof x.best === 'number') : [];
+    } catch { return []; }
+  }
+  function saveMistake(st, bestAction, source) {
+    const pos = Engine.encodePosition(st);
+    const list = loadMistakes().filter(x => x.pos !== pos);
+    list.unshift({ pos, best: bestAction, rule2x2: st.rule2x2, source: source || 'guess', at: Date.now() });
+    if (list.length > 50) list.length = 50;
+    safeSetStorage(MISTAKES_KEY, JSON.stringify(list));
+  }
+
+  // Challenge link encoder (obfuscates solution action)
+  function encodeChallenge(st, act) {
+    const bytes = new TextEncoder().encode(JSON.stringify({ p: Engine.encodePosition(st), a: act, r: st.rule2x2 ? 1 : 0 }));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ 0x5a);
+    return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  }
+  function decodeChallenge(tok) {
+    try {
+      let b64 = String(tok).replaceAll('-', '+').replaceAll('_', '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
+      const obj = JSON.parse(new TextDecoder().decode(bytes));
+      if (!obj || typeof obj.p !== 'string' || typeof obj.a !== 'number') return null;
+      const st = Engine.decodePosition(obj.p);
+      if (!st || !Engine.isLegalAction(st, obj.a)) return null;
+      return { state: st, action: obj.a };
+    } catch { return null; }
+  }
+  function buildChallengeUrl(st, act) {
+    const base = location.protocol === 'file:' ? CANONICAL_URL : (location.origin + location.pathname);
+    return base + '#challenge=' + encodeURIComponent(encodeChallenge(st, act));
   }
 
   function isViewingHistory() {
@@ -565,7 +792,7 @@
   }
 
   function canUseEval() {
-    if (app.mode === 'study') return true;
+    if (app.mode === 'study') return !app.studyGuess;
     if (app.mode === 'setup') return false;
     if (app.mode === 'ai') return true;
     if (app.mode === 'local') {
@@ -728,6 +955,19 @@
       dom.pendingPreview.removeAttribute('role');
       dom.pendingPreview.removeAttribute('aria-label');
       dom.pendingPreview.removeAttribute('title');
+    }
+
+    // Evaluation bar (fixed 12px/4px slot, 0px shift)
+    if (dom.evalBar && dom.evalBarFill) {
+      if (app.evalOn && app.evalResult && canUseEval() && !isSetup) {
+        dom.evalBar.classList.remove('eval-bar-hidden');
+        const p1Win = st.turn === Engine.P1 ? app.evalResult.winProb : (100 - app.evalResult.winProb);
+        const pct = Math.max(2, Math.min(98, Math.round(p1Win)));
+        dom.evalBarFill.style.setProperty('--eval-pct', pct + '%');
+        dom.evalBar.title = `${t('p1Name')} ${pct}% / ${t('p2Name')} ${100 - pct}%`;
+      } else {
+        dom.evalBar.classList.add('eval-bar-hidden');
+      }
     }
 
     // Eval summary box (safe DOM nodes)
@@ -910,6 +1150,8 @@
     dom.resumeAiBtn.hidden = !showResumeAi;
     dom.backToStudyBtn.hidden = !app.studyReturnSnap || app.mode === 'study';
     dom.winShareBtn.hidden = app.mode === 'setup' || (!st.finished && !isResignWin);
+    if (dom.reviewBtn) dom.reviewBtn.hidden = !(app.mode !== 'setup' && app.mode !== 'study' && st.finished && app.history.length >= 4 && !app.reviewRunning);
+    if (dom.shareChallengeBtn) dom.shareChallengeBtn.hidden = !(app.mode === 'study' && app.studyIndex < app.studyStates.length - 1);
 
     // Play bar buttons
     dom.undoBtn.disabled = app.historyIndex <= 0 || (app.mode === 'pvp' && app.pvp.spectator);
@@ -1069,7 +1311,12 @@
   function startNewGame(customState = null) {
     cancelAi();
     stopStudyAuto();
+    app.reviewToken++;
+    app.reviewRunning = false;
+    if (dom.reviewPanel) dom.reviewPanel.hidden = true;
     app.studyReturnSnap = null;
+    app.challengeHidden = false;
+    app.studyGuess = false;
     app.pvp.disconnectedBy = null;
     app.pvp.resignedWinner = 0;
 
@@ -1111,7 +1358,7 @@
   }
 
   function renderStudyCatalog() {
-    const cats = ['all', 'opening', 'tactics', 'endgame', 'variant'];
+    const cats = ['all', 'opening', 'tactics', 'endgame', 'variant', 'mistakes'];
     dom.studyCats.innerHTML = '';
     for (const c of cats) {
       const btn = document.createElement('button');
@@ -1126,6 +1373,48 @@
       dom.studyCats.appendChild(btn);
     }
 
+    dom.studyList.innerHTML = '';
+    if (app.studyCat === 'mistakes') {
+      const mistakes = loadMistakes();
+      dom.studyMistakeBar.hidden = false;
+      dom.studyMistakeCount.textContent = t('mistakeCountLabel', { n: mistakes.length });
+      dom.clearMistakesBtn.disabled = mistakes.length === 0;
+      if (!mistakes.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = t('mistakesEmpty');
+        dom.studyList.appendChild(p);
+        return;
+      }
+      for (const m of mistakes) {
+        const st = Engine.decodePosition(m.pos);
+        if (!st) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'study-item';
+        btn.innerHTML = `<strong>${escapeHtml(t('studyCat_mistakes'))} · ${escapeHtml(m.source)}</strong><small>${escapeHtml(m.pos)}</small>`;
+        btn.addEventListener('click', () => {
+          dom.studyDialog.close();
+          enterStudyItem({
+            id: 'mistake-' + m.at,
+            cat: 'mistakes',
+            title: { en: t('studyCat_mistakes') },
+            note: { en: '' },
+            startPosition: m.pos,
+            rule2x2: st.rule2x2,
+            moves: [m.best]
+          });
+          app.studyGuess = true;
+          app.challengeHidden = true;
+          dom.studyStatus.textContent = t('studyChallengeLoaded');
+          renderAll();
+        });
+        dom.studyList.appendChild(btn);
+      }
+      return;
+    }
+    dom.studyMistakeBar.hidden = true;
+
     const q = (dom.studySearch.value || '').trim().toLowerCase();
     const list = Classics.list().filter(it => {
       if (app.studyCat !== 'all' && it.cat !== app.studyCat) return false;
@@ -1135,7 +1424,6 @@
       return title.includes(q) || note.includes(q) || it.id.includes(q);
     });
 
-    dom.studyList.innerHTML = '';
     for (const it of list) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1158,6 +1446,11 @@
     app.mode = 'study';
     app.studyItem = item;
     app.studyGuess = false;
+    app.challengeHidden = false;
+    app.guessHintLevel = 0;
+    app.guessAttempted = new Set();
+    app.guessCorrect = 0;
+    app.guessTotal = 0;
     app.studyStates = [];
 
     let st = item.startPosition
@@ -1205,24 +1498,153 @@
     dom.studyFirstBtn.disabled = app.studyIndex <= 0;
     dom.studyPrevBtn.disabled = app.studyIndex <= 0;
     dom.studyNextBtn.disabled = app.studyIndex >= app.studyStates.length - 1;
-    dom.studyEvalBtn.setAttribute('aria-pressed', String(app.evalOn));
+    dom.studyEvalBtn.disabled = app.studyGuess;
+    dom.studyEvalBtn.setAttribute('aria-pressed', String(app.evalOn && !app.studyGuess));
     dom.studyGuessBtn.setAttribute('aria-pressed', String(app.studyGuess));
+    const showGuessTools = app.studyGuess && app.studyIndex < app.studyStates.length - 1;
+    if (dom.studyHintBtn) dom.studyHintBtn.hidden = !showGuessTools;
+    if (dom.studyRevealBtn) dom.studyRevealBtn.hidden = !showGuessTools;
+    dom.studyMoves.hidden = app.challengeHidden;
     const activeStudyChip = dom.studyMoves.querySelector('.is-active');
     if (activeStudyChip && activeStudyChip.scrollIntoView) {
       activeStudyChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   }
 
+  function formatGuessStatus(base) {
+    return app.guessTotal > 0 ? `${base} · ${t('studyGuessStats', { ok: app.guessCorrect, total: app.guessTotal })}` : base;
+  }
+
   function handleStudyGuess(action) {
     if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+    const st = app.studyStates[app.studyIndex];
     const expected = app.studyItem.moves[app.studyIndex];
+    const isFirst = !app.guessAttempted.has(app.studyIndex);
+    let ok = false, goodDiff = -1;
     if (action === expected) {
+      ok = true;
+    } else if (Engine.isLegalAction(st, action)) {
+      const ev = AI.evaluatePosition(st, { strength: 'fast', opponentLevel: 6 });
+      const cBook = ev.candidates.find(c => c.action === expected);
+      const cAct = ev.candidates.find(c => c.action === action);
+      if (cBook && cAct) {
+        const diff = cBook.winProb - cAct.winProb;
+        if (diff <= 3) { ok = true; goodDiff = Math.max(0, Math.round(diff)); }
+      }
+    }
+    if (isFirst) {
+      app.guessAttempted.add(app.studyIndex);
+      app.guessTotal++;
+      if (ok) app.guessCorrect++;
+    }
+    if (ok) {
+      const wasCh = app.challengeHidden;
+      app.challengeHidden = false;
+      app.guessHintLevel = 0;
+      const msg = goodDiff >= 0
+        ? t('studyGuessGood', { move: Engine.formatActionToken(expected), diff: goodDiff })
+        : t('studyGuessCorrect');
       app.studyIndex++;
-      dom.studyStatus.textContent = t('studyGuessCorrect');
+      dom.studyStatus.textContent = formatGuessStatus(msg);
+      if (wasCh && app.studyIndex >= app.studyStates.length - 1) {
+        showToast(t('studyChallengeSolved', { move: Engine.formatActionToken(expected) }));
+      }
       renderAll();
     } else {
-      dom.studyStatus.textContent = t('studyGuessWrong', { hint: Engine.formatActionToken(expected) });
+      saveMistake(st, expected, 'guess');
+      dom.studyStatus.textContent = formatGuessStatus(t('studyGuessWrong', { hint: app.guessHintLevel >= 1 ? Engine.formatActionToken(expected) : '?' }));
     }
+  }
+
+  // Post-game review: async scan for top 3 blunders
+  function startPostGameReview() {
+    if (app.reviewRunning || app.history.length < 4) return;
+    app.reviewRunning = true;
+    const tok = ++app.reviewToken;
+    dom.reviewPanel.hidden = false;
+    dom.reviewProgressWrap.hidden = false;
+    dom.reviewProgressBar.style.width = '0%';
+    dom.reviewChart.hidden = true;
+    dom.reviewList.textContent = '';
+    dom.reviewBtn.hidden = true;
+
+    const total = app.history.length - 1;
+    const p1Probs = new Array(app.history.length).fill(50);
+    const drops = [];
+    let idx = 0;
+
+    function step() {
+      if (tok !== app.reviewToken) return;
+      if (idx < app.history.length) {
+        dom.reviewStatus.textContent = t('reviewScanning', { cur: idx + 1, total: app.history.length });
+        dom.reviewProgressBar.style.width = Math.round(((idx + 1) / app.history.length) * 100) + '%';
+        const st = app.history[idx];
+        if (st.finished) {
+          p1Probs[idx] = st.winner === Engine.P1 ? 100 : (st.winner === Engine.P2 ? 0 : 50);
+        } else {
+          const ev = AI.evaluatePosition(st, { strength: 'fast', opponentLevel: 6 });
+          p1Probs[idx] = st.turn === Engine.P1 ? ev.winProb : (100 - ev.winProb);
+        }
+        if (idx >= 1) {
+          const prevSt = app.history[idx - 1];
+          const prevTurn = prevSt.turn;
+          const before = prevTurn === Engine.P1 ? p1Probs[idx - 1] : (100 - p1Probs[idx - 1]);
+          const after = prevTurn === Engine.P1 ? p1Probs[idx] : (100 - p1Probs[idx]);
+          const drop = before - after;
+          const lastAct = st.moves[st.moves.length - 1];
+          if (drop >= 8 && (app.mode !== 'ai' || prevTurn === app.humanPlayer)) {
+            drops.push({ ply: idx - 1, move: Engine.formatActionToken(lastAct), from: Math.round(before), to: Math.round(after), drop });
+            if (drop >= 14) {
+              const bEv = AI.evaluatePosition(prevSt, { strength: 'fast', opponentLevel: 6 });
+              if (bEv.bestAction >= 0) saveMistake(prevSt, bEv.bestAction, 'review');
+            }
+          }
+        }
+        idx++;
+        setTimeout(step, 16);
+        return;
+      }
+
+      app.reviewRunning = false;
+      dom.reviewProgressWrap.hidden = true;
+      dom.reviewChart.textContent = '';
+      const mid = document.createElementNS(SVG_NS, 'line');
+      mid.setAttribute('x1', '0'); mid.setAttribute('y1', '32'); mid.setAttribute('x2', '280'); mid.setAttribute('y2', '32');
+      mid.setAttribute('stroke', '#888'); mid.setAttribute('stroke-opacity', '0.35'); mid.setAttribute('stroke-dasharray', '4 3');
+      dom.reviewChart.appendChild(mid);
+      const pts = p1Probs.map((p, i) => `${(total > 0 ? (i / total) * 280 : 140).toFixed(1)},${(58 - (p / 100) * 52).toFixed(1)}`).join(' ');
+      const poly = document.createElementNS(SVG_NS, 'polyline');
+      poly.setAttribute('fill', 'none'); poly.setAttribute('stroke', 'var(--accent)'); poly.setAttribute('stroke-width', '2.2');
+      poly.setAttribute('points', pts); poly.setAttribute('stroke-linejoin', 'round');
+      dom.reviewChart.appendChild(poly);
+      dom.reviewChart.hidden = false;
+
+      drops.sort((a, b) => b.drop - a.drop);
+      const top3 = drops.slice(0, 3);
+      if (!top3.length) {
+        dom.reviewStatus.textContent = t('reviewNoBlunders');
+      } else {
+        dom.reviewStatus.textContent = t('reviewSummary', { n: top3.length });
+        for (const d of top3) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'review-item';
+          const lbl = document.createElement('span');
+          lbl.textContent = t('reviewMoveDrop', { ply: d.ply + 1, move: d.move, from: d.from, to: d.to });
+          const badge = document.createElement('span');
+          badge.className = 'review-drop';
+          badge.textContent = `-${Math.round(d.drop)}%`;
+          btn.append(lbl, badge);
+          btn.addEventListener('click', () => {
+            app.evalOn = true;
+            jumpToHistory(d.ply);
+          });
+          dom.reviewList.appendChild(btn);
+        }
+      }
+      renderStatusAndControls();
+    }
+    setTimeout(step, 16);
   }
 
   // ===== Endgame Setup Mode =====
@@ -1685,6 +2107,27 @@
       return;
     }
 
+    const chTok = hashParams.get('challenge');
+    if (chTok) {
+      const ch = decodeChallenge(chTok);
+      if (ch) {
+        enterStudyItem({
+          id: 'shared-challenge',
+          cat: 'tactics',
+          title: { en: t('studyChallengeTitle') },
+          note: { en: '' },
+          startPosition: Engine.encodePosition(ch.state),
+          rule2x2: ch.state.rule2x2,
+          moves: [ch.action]
+        });
+        app.studyGuess = true;
+        app.challengeHidden = true;
+        dom.studyStatus.textContent = t('studyChallengeLoaded');
+        renderAll();
+        return;
+      }
+    }
+
     const pos = params.get('pos') || hashParams.get('pos');
     const movesStr = params.get('moves') || hashParams.get('moves');
     const hasRuleParam = params.has('r') || hashParams.has('r');
@@ -1775,6 +2218,15 @@
     }
     dom.studySearch.placeholder = t('studySearchPlaceholder');
     dom.ioImportInput.placeholder = t('ioImportPlaceholder');
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      const tk = THEME_PRESETS[sw.dataset.theme];
+      if (tk) {
+        const name = t(tk.labelKey);
+        sw.setAttribute('aria-label', name);
+        sw.title = name;
+      }
+    }
+    applyTheme(app.themePref);
     renderAll();
   }
 
@@ -1791,7 +2243,7 @@
     });
 
     dom.levelSelect.addEventListener('change', () => {
-      app.aiLevel = Number(dom.levelSelect.value) || 4;
+      app.aiLevel = Number(dom.levelSelect.value) || 2;
       saveLocalState();
       renderAll();
     });
@@ -1803,6 +2255,35 @@
     });
 
     dom.help.addEventListener('click', () => dom.helpDialog.showModal());
+
+    // R163 Theme swatches + custom picker
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      sw.addEventListener('click', () => {
+        const k = sw.dataset.theme;
+        if (THEME_PRESETS[k]) { safeSetStorage(THEME_KEY, k); applyTheme(k); }
+      });
+    }
+    if (dom.customThemeColor) {
+      dom.customThemeColor.addEventListener('input', ev => {
+        const val = ev.target.value;
+        if (/^#[0-9a-f]{6}$/i.test(val)) {
+          const pref = 'custom:' + val.toLowerCase();
+          safeSetStorage(THEME_KEY, pref);
+          applyTheme(pref);
+        }
+      });
+    }
+
+    // Post-game review buttons
+    if (dom.reviewBtn) dom.reviewBtn.addEventListener('click', startPostGameReview);
+    if (dom.reviewCloseBtn) {
+      dom.reviewCloseBtn.addEventListener('click', () => {
+        app.reviewToken++;
+        app.reviewRunning = false;
+        dom.reviewPanel.hidden = true;
+        renderStatusAndControls();
+      });
+    }
 
     dom.quickShareBtn.addEventListener('click', () => {
       dom.shareRoomBox.hidden = !(app.mode === 'pvp' && app.pvp.roomCode);
@@ -1830,7 +2311,7 @@
         newGameArmed = true;
         dom.newGameBtn.classList.add('is-confirming');
         showToast(t('newGameConfirm'), dom.newGameBtn);
-        newGameArmTimer = setTimeout(clearNewGameArm, 2500);
+        newGameArmTimer = setTimeout(clearNewGameArm, 3000);
         return;
       }
       clearNewGameArm();
@@ -1906,10 +2387,15 @@
 
     // Mode dialog
     dom.rule2x2ToggleBtn.addEventListener('click', () => {
-      app.rule2x2 = !app.rule2x2;
-      renderStatusAndControls();
-      startNewGame(Engine.createInitialState({ rule2x2: app.rule2x2 }));
-      showToast(app.rule2x2 ? t('rule2x2Toast') : t('ruleStandardToast'), dom.rule2x2ToggleBtn);
+      const toggle = () => {
+        app.rule2x2 = !app.rule2x2;
+        renderStatusAndControls();
+        startNewGame(Engine.createInitialState({ rule2x2: app.rule2x2 }));
+        showToast(app.rule2x2 ? t('rule2x2Toast') : t('ruleStandardToast'), dom.rule2x2ToggleBtn);
+      };
+      const st = activeState();
+      if (app.history.length > 2 && !st.finished) armConfirm(dom.rule2x2ToggleBtn, 'confirmRuleReset', toggle);
+      else toggle();
     });
 
     dom.soloAiBtn.addEventListener('click', () => {
@@ -2007,16 +2493,64 @@
         renderAll();
       }, 900);
     });
-    dom.studyEvalBtn.addEventListener('click', () => { app.evalOn = !app.evalOn; renderAll(); });
+    dom.studyEvalBtn.addEventListener('click', () => { if (app.studyGuess) return; app.evalOn = !app.evalOn; renderAll(); });
     dom.studyGuessBtn.addEventListener('click', () => {
       app.studyGuess = !app.studyGuess;
-      dom.studyStatus.textContent = app.studyGuess ? t('studyGuessPrompt') : '';
+      if (app.studyGuess) {
+        app.evalBeforeGuess = app.evalOn;
+        app.guessHintLevel = 0;
+        dom.studyStatus.textContent = formatGuessStatus(t('studyGuessPrompt'));
+      } else {
+        app.evalOn = app.evalBeforeGuess;
+        app.challengeHidden = false;
+        dom.studyStatus.textContent = '';
+      }
       renderAll();
+    });
+    dom.studyHintBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const expected = app.studyItem.moves[app.studyIndex];
+      app.guessHintLevel = Math.min(2, app.guessHintLevel + 1);
+      if (expected < 16) dom.studyStatus.textContent = t('studyHintPhaseGive');
+      else {
+        const sq = expected - 16;
+        dom.studyStatus.textContent = t('studyHintPhasePlace', { hint: `${Engine.COLS[sq & 3]}${Engine.ROWS[sq >> 2]}` });
+      }
+    });
+    dom.studyRevealBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const expected = app.studyItem.moves[app.studyIndex];
+      app.challengeHidden = false;
+      app.studyIndex++;
+      dom.studyStatus.textContent = t('studyChallengeSolved', { move: Engine.formatActionToken(expected) });
+      renderAll();
+    });
+    dom.studyChallengeBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const url = buildChallengeUrl(app.studyStates[app.studyIndex], app.studyItem.moves[app.studyIndex]);
+      showQrPopup(url, 'qrCaption');
+      copyText(url, dom.studyChallengeBtn);
+      showToast(t('challengeCopiedToast'), dom.studyChallengeBtn);
+    });
+    dom.shareChallengeBtn.addEventListener('click', () => {
+      if (app.mode !== 'study' || !app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const url = buildChallengeUrl(app.studyStates[app.studyIndex], app.studyItem.moves[app.studyIndex]);
+      copyText(url, dom.shareChallengeBtn);
+      showToast(t('challengeCopiedToast'), dom.shareChallengeBtn);
+    });
+    dom.clearMistakesBtn.addEventListener('click', () => {
+      armConfirm(dom.clearMistakesBtn, 'confirmClear', () => {
+        safeRemoveStorage(MISTAKES_KEY);
+        renderStudyCatalog();
+      });
     });
     dom.studyTakeoverBtn.addEventListener('click', () => {
       stopStudyAuto();
       const snap = { item: app.studyItem, index: app.studyIndex };
       const st = activeState();
+      if (app.studyGuess) app.evalOn = app.evalBeforeGuess;
+      app.studyGuess = false;
+      app.challengeHidden = false;
       app.mode = 'ai';
       app.studyReturnSnap = snap;
       app.humanPlayer = st.turn;
@@ -2048,10 +2582,15 @@
       dom.shareDialog.showModal();
     });
     dom.setupClearBtn.addEventListener('click', () => {
-      app.setupBoard.fill(-1);
-      app.setupPending = -1;
-      app.setupSelectedPiece = 0;
-      renderAll();
+      const hasAny = app.setupPending >= 0 || app.setupBoard.some(v => v >= 0);
+      const doClear = () => {
+        app.setupBoard.fill(-1);
+        app.setupPending = -1;
+        app.setupSelectedPiece = 0;
+        renderAll();
+      };
+      if (hasAny) armConfirm(dom.setupClearBtn, 'confirmClear', doClear);
+      else doClear();
     });
     dom.setupCancelBtn.addEventListener('click', () => {
       if (app.setupBeforeSnap) {
@@ -2120,12 +2659,14 @@
     dom.copyLinkBtn.addEventListener('click', () => copyText(buildShareUrl(true), dom.copyLinkBtn));
     dom.resignBtn.addEventListener('click', () => {
       if (app.mode !== 'pvp' || app.pvp.spectator || !app.pvp.session) return;
-      app.pvp.session.send({ type: 'resign', player: app.pvp.myPlayer });
-      app.pvp.disconnectedBy = 'resign';
-      app.pvp.resignedWinner = Engine.opponent(app.pvp.myPlayer);
-      if (app.pvp.role === 'host') broadcastSpectatorSync();
-      dom.pvpDialog.close();
-      renderAll();
+      armConfirm(dom.resignBtn, 'confirmResign', () => {
+        app.pvp.session.send({ type: 'resign', player: app.pvp.myPlayer });
+        app.pvp.disconnectedBy = 'resign';
+        app.pvp.resignedWinner = Engine.opponent(app.pvp.myPlayer);
+        if (app.pvp.role === 'host') broadcastSpectatorSync();
+        dom.pvpDialog.close();
+        renderAll();
+      });
     });
     dom.leaveRoomBtn.addEventListener('click', () => {
       dom.pvpDialog.close();
@@ -2195,6 +2736,8 @@
       dom.errorResetBtn.addEventListener('click', () => {
         safeRemoveStorage(STORAGE_KEY);
         safeRemoveStorage(LANG_KEY);
+        safeRemoveStorage(THEME_KEY);
+        safeRemoveStorage(MISTAKES_KEY);
         history.go(0);
       });
     }
@@ -2224,8 +2767,13 @@
   bindEvents();
   restoreInitialState();
 
+  const savedTheme = safeGetStorage(THEME_KEY);
+  if (savedTheme && (THEME_PRESETS[savedTheme] || /^custom:#[0-9a-f]{6}$/i.test(savedTheme))) {
+    app.themePref = savedTheme;
+  }
   const urlLang = new URLSearchParams(location.search).get('lang');
   const savedLang = safeGetStorage(LANG_KEY) || 'auto';
   applyLanguage(urlLang && messages[urlLang] ? urlLang : savedLang);
+  dom.levelSelect.value = String(app.aiLevel);
   scheduleAiIfNeeded();
 })();

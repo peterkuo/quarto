@@ -24,9 +24,21 @@
   --line: #d6cfc0;
   --accent: #38574a;
   --accent-ink: #ffffff;
+  --accent-soft: #eef3f0;
+  --accent-soft-ink: #1f4434;
+  --accent-border: #9cb9ab;
   --p1: #38574a;
   --p2: #9b5a2e;
   --danger: #a8322d;
+  --danger-soft: #f3dfde;
+  --danger-border: #d7b2ae;
+  --input-bg: #ffffff;
+  --banner-bg: #edf4ef;
+  --banner-border: #b5cfc0;
+  --banner-ink: #1d3528;
+  --board-filter: none;
+  --eval-p1: #f7f4ed;
+  --eval-p2: #2e2b26;
   --radius: 12px;
   --tap-min: 44px;
   --shadow-sm: 0 2px 8px rgba(44, 42, 38, 0.06);
@@ -101,11 +113,11 @@ main {
   background: var(--btn);
   color: var(--ink);
 }
-.mode-badge.is-local { background: #f3ead6; color: #6b4e16; }
-.mode-badge.is-pvp { background: #e4ebf5; color: #244a75; }
-.mode-badge.is-study { background: #e3efe7; color: #1f5438; }
-.mode-badge.is-endgame { background: #f5e6e4; color: #7a2320; }
-.rule-badge { background: #e8e1d1; color: #5c4928; border: 1px solid #cbbba0; }
+.mode-badge.is-local { background: var(--banner-bg); color: var(--banner-ink); }
+.mode-badge.is-pvp { background: var(--accent-soft); color: var(--accent-soft-ink); }
+.mode-badge.is-study { background: var(--accent-soft); color: var(--accent-soft-ink); }
+.mode-badge.is-endgame { background: var(--danger-soft); color: var(--danger); }
+.rule-badge { background: var(--surface-alt); color: var(--ink); border: 1px solid var(--line); }
 
 .version-line {
   display: inline-flex;
@@ -152,7 +164,8 @@ button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { opacity: 0.48; cursor: not-allowed; }
 button.primary-btn { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 button.primary-btn:hover { filter: brightness(1.08); background: var(--accent); }
-button.danger-btn { background: #f3dfde; color: var(--danger); font-weight: 600; }
+button.danger-btn { background: var(--danger-soft); color: var(--danger); font-weight: 600; border: 1px solid var(--danger-border); }
+button.confirm-armed { background: var(--danger) !important; color: #fff !important; border-color: var(--danger) !important; }
 button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 button.primary-btn:focus-visible, button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
@@ -161,12 +174,12 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 #language { min-width: 112px; max-width: 9.2rem; white-space: nowrap; }
 #levelSelect { font-weight: 600; min-width: 54px; }
 #quickShareBtn, #help { min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; }
-.pvp-badge { background: #e4ebf5; color: #244a75; font-weight: 700; font-size: 0.82rem; }
+.pvp-badge { background: var(--accent-soft); color: var(--accent-soft-ink); font-weight: 700; font-size: 0.82rem; }
 
 /* Workspace: Desktop 2-column, Mobile 1-column */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(304px, 370px);
   gap: 14px;
   align-items: start;
   min-width: 0;
@@ -239,8 +252,9 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   gap: 8px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: #edf4ef;
-  border: 1px solid #b5cfc0;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
+  color: var(--banner-ink);
   font-size: 0.86rem;
   flex-wrap: wrap;
 }
@@ -249,16 +263,43 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 /* Board */
 .board-stage {
   display: flex;
+  flex-direction: row;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  gap: 6px;
   width: 100%;
   min-width: 0;
 }
-.board-wrap {
+.eval-bar {
+  flex: 0 0 12px;
+  width: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--eval-p2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: opacity 160ms ease;
+}
+.eval-bar.eval-bar-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.eval-bar-fill {
   width: 100%;
-  max-width: 480px;
+  height: var(--eval-pct, 50%);
+  background: var(--eval-p1);
+  transition: height 220ms ease, width 220ms ease;
+}
+.board-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 560px;
   aspect-ratio: 1 / 1;
-  filter: drop-shadow(0 6px 14px rgba(44, 38, 28, 0.12));
+  filter: var(--board-filter) drop-shadow(0 6px 14px rgba(44, 38, 28, 0.12));
 }
 .board-svg {
   width: 100%;
@@ -319,8 +360,8 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   width: 62px;
   height: 62px;
   border-radius: 12px;
-  background: #efe9dc;
-  border: 1px dashed #c7bca8;
+  background: var(--surface-alt);
+  border: 1px dashed var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -329,14 +370,14 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .pending-preview.has-piece {
   border-style: solid;
   border-color: var(--accent);
-  background: #f7f3ea;
+  background: var(--surface);
 }
 .pending-preview.is-removable {
   cursor: pointer;
 }
 .pending-preview.is-removable:hover {
   border-color: var(--danger);
-  background: #fae9e8;
+  background: var(--danger-soft);
 }
 .eval-summary {
   flex: 1;
@@ -345,8 +386,9 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   line-height: 1.4;
   padding: 6px 10px;
   border-radius: 10px;
-  background: #eef3f0;
-  color: #1f4434;
+  background: var(--accent-soft);
+  color: var(--accent-soft-ink);
+  border: 1px solid var(--accent-border);
 }
 .eval-summary strong { font-variant-numeric: tabular-nums; }
 
@@ -367,34 +409,34 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   aspect-ratio: 1 / 1;
   padding: 2px;
   border-radius: 10px;
-  background: #f2ede2;
-  border: 1.5px solid #d9d0be;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .pool-item:hover:not(:disabled) {
   border-color: var(--accent);
-  background: #e6efe9;
+  background: var(--accent-soft);
 }
 .pool-item.is-selected {
   border-color: var(--accent);
-  background: #dcebe2;
+  background: var(--accent-soft);
   box-shadow: 0 0 0 2px rgba(56, 87, 74, 0.25);
 }
 .pool-item.is-used {
-  opacity: 0.22;
-  background: #ece7dc;
+  opacity: 0.24;
+  background: var(--surface-alt);
   border-style: dashed;
   cursor: default;
 }
 .pool-item.is-best {
-  border-color: #2c7a4b;
+  border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(44, 122, 75, 0.35);
 }
 .pool-item.is-poison {
-  border-color: #c2413b;
-  background: #fae9e8;
+  border-color: var(--danger);
+  background: var(--danger-soft);
 }
 .pool-item svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 .pool-badge {
@@ -406,11 +448,12 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   line-height: 1;
   padding: 1px 3px;
   border-radius: 4px;
-  background: rgba(255,255,255,0.88);
-  color: #1f4434;
+  background: var(--surface);
+  color: var(--accent-soft-ink);
+  border: 1px solid var(--line);
   pointer-events: none;
 }
-.pool-badge.is-bad { color: #a8322d; }
+.pool-badge.is-bad { color: var(--danger); }
 
 /* Move log */
 .move-log {
@@ -437,8 +480,114 @@ select { font-size: 0.86rem; padding-inline: 8px; }
   font-variant-numeric: tabular-nums;
   flex: none;
 }
-.move-chip.is-active { background: var(--accent); color: #fff; font-weight: 700; }
+.move-chip.is-active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .move-chip-empty { font-size: 0.78rem; color: var(--muted); }
+
+/* Post-game review panel */
+.review-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+.small-close { min-width: 34px; min-height: 34px; width: 34px; height: 34px; padding: 0; font-size: 1.05rem; }
+.review-progress-wrap { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+.review-progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 120ms linear; }
+.review-chart { width: 100%; height: 64px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; display: block; }
+.review-list { display: flex; flex-direction: column; gap: 4px; }
+.review-item {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--ink);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  text-align: start;
+  white-space: normal;
+}
+.review-drop { color: var(--danger); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Theme swatches (R163) */
+.prefs-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 10px;
+}
+.theme-pref {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+.theme-pref-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.86rem; font-weight: 600; }
+.theme-current { font-size: 0.76rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 400; }
+.theme-swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.theme-swatch {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--sw, #f4f1e8);
+}
+.theme-swatch[aria-checked="true"] {
+  border-color: var(--sw-ring, var(--accent));
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--sw-ring, var(--accent));
+}
+.theme-custom-wrap {
+  min-height: var(--tap-min);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--btn);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-custom-wrap input[type="color"] {
+  min-width: 26px;
+  min-height: 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+}
+.study-mistake-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+}
 
 /* Action bar */
 .action-bar {
@@ -459,8 +608,8 @@ select { font-size: 0.86rem; padding-inline: 8px; }
 .end-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .action-bar button, .action-bar select { min-width: 0; font-size: 0.86rem; }
 #newGameBtn.is-confirming {
-  background: #f3dfde;
-  color: var(--danger);
+  background: var(--danger);
+  color: #fff;
   font-weight: 700;
 }
 .eval-mini-sel { width: 100%; max-width: none; }
@@ -520,7 +669,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 .icon-close { min-width: var(--tap-min); min-height: var(--tap-min); padding: 0; font-size: 1.35rem; }
 
 .rule-box {
-  background: #f0ece2;
+  background: var(--surface-alt);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 9px 11px;
@@ -532,10 +681,8 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   border-top: 1px solid var(--line);
 }
 .help-lang-row {
-  padding: 8px 10px;
-  border-radius: 10px;
-  background: var(--surface-alt);
-  margin-bottom: 8px;
+  padding: 2px 0;
+  margin-bottom: 0;
 }
 .help-lang-row label { font-size: 0.88rem; font-weight: 600; }
 .share-io-details {
@@ -593,13 +740,13 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 .export-card.is-featured:focus-visible { outline-color: var(--ink); }
 .export-card-wide { grid-column: 1 / -1; }
 .export-pair-card {
-  background: #edf3f8;
-  border: 1px solid #c3d4e6;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   border-radius: 12px;
   padding: 9px 10px;
   margin-bottom: 8px;
 }
-.export-pair-desc { display: block; font-size: 0.8rem; font-weight: 700; color: #244a75; margin-bottom: 6px; }
+.export-pair-desc { display: block; font-size: 0.8rem; font-weight: 700; color: var(--accent-soft-ink); margin-bottom: 6px; }
 .export-pair-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .io-textarea {
@@ -608,7 +755,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   font-size: 0.82rem;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--input-bg);
   color: var(--ink);
   padding: 8px;
   margin-bottom: 8px;
@@ -618,7 +765,8 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 
 .study-search {
   width: 100%;
-  background: #fff;
+  background: var(--input-bg);
+  color: var(--ink);
   border: 1px solid var(--line);
   margin-bottom: 8px;
   text-align: start;
@@ -654,7 +802,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
 .pref-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pref-inline { display: flex; align-items: center; gap: 6px; }
 .join-row { display: flex; gap: 6px; }
-.join-row input { flex: 1; background: #fff; border: 1px solid var(--line); text-align: center; font-weight: 700; letter-spacing: 0.14em; }
+.join-row input { flex: 1; background: var(--input-bg); color: var(--ink); border: 1px solid var(--line); text-align: center; font-weight: 700; letter-spacing: 0.14em; }
 .pvp-note { font-size: 0.78rem; color: var(--muted); margin: 0; }
 .room-code-box {
   display: flex;
@@ -663,10 +811,10 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   gap: 10px;
   padding: 10px;
   border-radius: 12px;
-  background: #edf3f8;
+  background: var(--accent-soft);
   margin-bottom: 8px;
 }
-.room-code-box strong { font-size: 1.5rem; letter-spacing: 0.16em; color: #1f446b; }
+.room-code-box strong { font-size: 1.5rem; letter-spacing: 0.16em; color: var(--accent-soft-ink); }
 .pvp-status { margin: 0 0 6px; font-size: 0.86rem; font-weight: 600; text-align: center; }
 .pvp-spectators { margin: 0 0 8px; font-size: 0.8rem; color: var(--muted); text-align: center; }
 .pvp-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
@@ -717,45 +865,158 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
   gap: 8px 12px;
   padding: 10px 14px;
   border-radius: var(--radius);
-  border: 1px solid #d7b2ae;
-  background: #fdf3f2;
-  color: #4f1a17;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--ink);
   font-size: 0.84rem;
   box-shadow: 0 12px 32px rgba(44, 20, 18, 0.18);
 }
 .error-hatch-actions { display: flex; gap: 6px; margin-inline-start: auto; }
 
-/* Mobile portrait (<= 820px) */
+/* Mobile portrait (<= 820px) - 5-layer Flex stack, 0px overflow */
 @media (max-width: 820px) {
   body {
     padding: calc(env(safe-area-inset-top, 0px) + 6px)
              max(6px, env(safe-area-inset-right))
-             max(10px, env(safe-area-inset-bottom))
+             max(6px, env(safe-area-inset-bottom))
              max(6px, env(safe-area-inset-left));
+    height: 100dvh;
+    overflow: hidden;
   }
+  main {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    gap: 4px;
+  }
+  .topbar {
+    flex: 0 0 auto;
+    gap: 4px;
+    flex-wrap: nowrap;
+    max-height: 52px;
+  }
+  .title-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: 4px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .title-group strong {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .author-tag { display: none; }
+  .version-line { flex: 0 0 auto; font-size: 0.72rem; }
+  .top-controls {
+    flex: 0 0 auto;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  #levelSelect { min-width: 48px; padding-inline: 5px; }
   .workspace {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 4px;
   }
-  .board-wrap { max-width: min(86vw, 320px); }
-  .pending-card { padding: 6px 10px; }
-  .pending-head { margin-bottom: 4px; }
-  .pending-body { min-height: 46px; gap: 8px; }
-  .pending-preview { width: 46px; height: 46px; }
-  .pool-card { padding: 7px 9px; }
-  .pool-head { margin-bottom: 5px; }
-  .pool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .board-column {
+    flex: 0 0 auto;
+    gap: 4px;
+    width: 100%;
+  }
+  .status-bar {
+    padding: 4px 9px;
+    min-height: 34px;
+    flex-wrap: nowrap;
+  }
+  .turn-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+  #statusText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .board-stage {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .eval-bar {
+    flex: 0 0 4px;
+    width: min(86vw, 240px);
+    height: 4px;
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .eval-bar-fill {
+    height: 100%;
+    width: var(--eval-pct, 50%);
+  }
+  .board-wrap {
+    flex: 0 0 auto;
+    width: min(86vw, 240px);
+    max-width: min(86vw, 240px);
+  }
+  .side-column {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pending-card { flex: 0 0 auto; padding: 5px 9px; }
+  .pending-head { margin-bottom: 3px; }
+  .pending-body { min-height: 40px; gap: 8px; }
+  .pending-preview { width: 42px; height: 42px; }
+  .pool-card { flex: 0 0 auto; padding: 5px 8px; }
+  .pool-head { margin-bottom: 4px; }
+  .pool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .pool-item {
     aspect-ratio: auto;
-    min-height: var(--tap-min);
-    height: 48px;
-    padding: 3px 6px;
+    min-height: 44px;
+    height: 44px;
+    padding: 2px 4px;
   }
-  .pool-item svg { width: 42px; height: 42px; }
-  .pool-badge { top: 2px; bottom: auto; right: 3px; font-size: 0.64rem; }
+  .pool-item svg { width: 38px; height: 38px; }
+  .pool-badge { top: 1px; bottom: auto; right: 2px; font-size: 0.62rem; }
+  .review-panel { flex: 0 0 auto; max-height: 140px; overflow-y: auto; }
+  .move-log {
+    flex: 1 1 auto;
+    min-height: 40px;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: auto;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    padding: 4px 6px;
+  }
+  .setup-bar, .study-bar {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px 8px;
+  }
+  #playBar {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+  #playBar button {
+    height: 44px;
+    min-height: 44px;
+    max-height: 56px;
+    padding: 4px 6px;
+    font-size: 0.82rem;
+  }
   .export-grid { grid-template-columns: minmax(0, 1fr); }
-  .topbar { gap: 5px; flex-wrap: nowrap; }
-  .top-controls { gap: 4px; flex-wrap: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -780,9 +1041,9 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
       <div class="top-controls">
         <select id="levelSelect" aria-label="Level" dir="ltr">
           <option value="1">L1</option>
-          <option value="2">L2</option>
+          <option value="2" selected>L2</option>
           <option value="3">L3</option>
-          <option value="4" selected>L4</option>
+          <option value="4">L4</option>
           <option value="5">L5</option>
           <option value="6">L6</option>
         </select>
@@ -807,6 +1068,7 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
               <span id="statusText" data-text="p1Give">Player 1: choose a piece for Player 2</span>
             </div>
             <div class="status-right">
+              <button id="reviewBtn" type="button" class="mini-pill" hidden data-text="reviewBtn">Find 3 blunders</button>
               <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
               <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
               <button id="winShareBtn" type="button" class="mini-pill win-share-btn" hidden data-text="shareAction">Share</button>
@@ -823,6 +1085,9 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
         </div>
 
         <div class="board-stage" dir="ltr">
+          <div id="evalBar" class="eval-bar eval-bar-hidden" role="img" aria-label="Evaluation bar" title="">
+            <div id="evalBarFill" class="eval-bar-fill"></div>
+          </div>
           <div class="board-wrap">
             <svg id="boardSvg" class="board-svg" viewBox="0 0 460 460" role="img" aria-label="Quarto 4x4 board">
               <defs>
@@ -866,6 +1131,19 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
           </div>
           <div id="poolGrid" class="pool-grid" role="group" aria-label="Available pieces"></div>
         </div>
+
+        <section id="reviewPanel" class="review-panel" hidden aria-label="Post-game review">
+          <div class="review-head">
+            <strong data-text="reviewTitle">Key blunders review</strong>
+            <button id="reviewCloseBtn" type="button" class="icon-close small-close" aria-label="Close">×</button>
+          </div>
+          <div id="reviewProgressWrap" class="review-progress-wrap" hidden>
+            <div id="reviewProgressBar" class="review-progress-bar"></div>
+          </div>
+          <p id="reviewStatus" class="inline-status" role="status"></p>
+          <svg id="reviewChart" class="review-chart" viewBox="0 0 280 64" hidden aria-label="Win-rate curve"></svg>
+          <div id="reviewList" class="review-list"></div>
+        </section>
 
         <div id="moveLog" class="move-log" aria-label="Move history"></div>
 
@@ -953,7 +1231,10 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
           </div>
           <div class="study-pills">
             <button id="studyGuessBtn" type="button" class="pill-btn" aria-pressed="false" data-text="studyGuessMode">Guess move</button>
+            <button id="studyHintBtn" type="button" class="pill-btn" hidden data-text="studyHintBtn">Hint</button>
+            <button id="studyRevealBtn" type="button" class="pill-btn" hidden data-text="studyRevealBtn">Show solution</button>
             <button id="studyTakeoverBtn" type="button" class="pill-btn" data-text="studyTakeover">Play from here</button>
+            <button id="studyChallengeBtn" type="button" class="pill-btn" data-text="studyChallengeShare">Share challenge</button>
             <button id="studyShareBtn" type="button" class="pill-btn" data-text="studyShare">Share</button>
             <button id="studyListBtn" type="button" class="pill-btn" data-text="studyLibrary">Library</button>
             <button id="studyExitBtn" type="button" class="pill-btn" data-text="studyExit">Exit</button>
@@ -963,6 +1244,68 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
       </aside>
     </div>
   </main>
+
+  <!-- Help Dialog (first dialog per R168) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="prefs-box">
+      <div class="pref-row help-lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <div class="theme-pref">
+        <div class="theme-pref-head">
+          <span data-text="themeLabel">Background &amp; UI theme</span>
+          <span id="themeCurrentLabel" class="theme-current" dir="ltr"></span>
+        </div>
+        <div id="themeSwatches" class="theme-swatches" role="radiogroup" aria-label="Background theme">
+          <button type="button" class="theme-swatch" data-theme="warm" aria-label="Warm ivory" style="--sw:#f4f1e8;--sw-ring:#38574a"></button>
+          <button type="button" class="theme-swatch" data-theme="parchment" aria-label="Parchment" style="--sw:#dfd9cb;--sw-ring:#38574a"></button>
+          <button type="button" class="theme-swatch" data-theme="sage" aria-label="Sage green" style="--sw:#d3dfd4;--sw-ring:#2e5242"></button>
+          <button type="button" class="theme-swatch" data-theme="slate" aria-label="Cool slate" style="--sw:#d4dce3;--sw-ring:#2e4a62"></button>
+          <button type="button" class="theme-swatch" data-theme="walnut" aria-label="Dark walnut" style="--sw:#231f1b;--sw-ring:#8fb8a3"></button>
+          <button type="button" class="theme-swatch" data-theme="charcoal" aria-label="Charcoal night" style="--sw:#161918;--sw-ring:#8fb8a3"></button>
+          <label class="theme-custom-wrap" title="Custom color">
+            <input id="customThemeColor" type="color" value="#f4f1e8" aria-label="Custom background color">
+            <span data-text="themeCustom">Custom</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <h3 data-text="rulesTitle">How to Play</h3>
+    <p data-text="rulesText"></p>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      <p class="more-apps">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">View more apps by TaiOne ↗</a>
+      </p>
+    </footer>
+  </dialog>
 
   <!-- Modes & Rules Dialog -->
   <dialog id="modeDialog" aria-labelledby="modeDialogTitle">
@@ -1021,6 +1364,10 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
     </form>
     <input id="studySearch" type="search" class="study-search" autocomplete="off" spellcheck="false">
     <div id="studyCats" class="study-cats" role="tablist"></div>
+    <div id="studyMistakeBar" class="study-mistake-bar" hidden>
+      <span id="studyMistakeCount" class="muted"></span>
+      <button id="clearMistakesBtn" type="button" class="small-btn danger-btn" data-text="clearMistakes">Clear mistakes</button>
+    </div>
     <div id="studyList" class="study-list"></div>
   </dialog>
 
@@ -1058,6 +1405,10 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
         <button id="copyNotationBtn" type="button" class="export-card export-card-wide">
           <strong data-text="copyNotation">Copy game notation</strong>
           <span data-text="copyNotationDesc">Copy move list to clipboard</span>
+        </button>
+        <button id="shareChallengeBtn" type="button" class="export-card export-card-wide" hidden>
+          <strong data-text="studyChallengeShare">Share challenge</strong>
+          <span data-text="studyChallengeDesc">Hides the solution until solved or revealed</span>
         </button>
       </div>
     </div>
@@ -1171,45 +1522,6 @@ dialog::backdrop { background: rgba(24, 22, 18, 0.45); }
     </div>
   </dialog>
 
-  <!-- Help Dialog -->
-  <dialog id="helpDialog" aria-labelledby="guide">
-    <form method="dialog" class="dialog-head">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
-    </form>
-    <div class="pref-row help-lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
-    </div>
-    <h3 data-text="rulesTitle">How to Play</h3>
-    <p data-text="rulesText"></p>
-    <p data-text="fixedVersion"></p>
-    <footer>
-      <p data-text="author"></p>
-      <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
-
-Copyright (c) 2026 TaiOne
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.</pre></details>
-    </footer>
-  </dialog>
-
   <div id="errorHatch" class="error-hatch" role="alert" hidden>
     <span id="errorHatchText" data-text="errorNotice">Something went wrong. You can reload or reset saved settings.</span>
     <div class="error-hatch-actions">
@@ -1219,7 +1531,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" class="app-toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1435,7 +1747,41 @@ const messages = {
     "setupRemovePendingHint": "Tap to clear piece in hand",
     "evalDepthLabel": "Evaluation depth",
     "plyCount": "Move {n}",
-    "pvpOfflineDisabled": "Online rooms are unavailable in offline HTML; use Same Device mode"
+    "pvpOfflineDisabled": "Online rooms are unavailable in offline HTML; use Same Device mode",
+    "moreApps": "View more apps by TaiOne ↗",
+    "themeLabel": "Background & UI theme",
+    "themeCustom": "Custom",
+    "themeWarm": "Warm ivory",
+    "themeParchment": "Parchment",
+    "themeSage": "Sage green",
+    "themeSlate": "Cool slate",
+    "themeWalnut": "Dark walnut",
+    "themeCharcoal": "Charcoal night",
+    "reviewBtn": "Find 3 blunders",
+    "reviewTitle": "Key blunders review",
+    "reviewScanning": "Scanning move {cur}/{total}…",
+    "reviewNoBlunders": "No major blunders found in this game!",
+    "reviewSummary": "Top {n} biggest win-rate drops (tap to retry):",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Mistakes",
+    "clearMistakes": "Clear mistakes",
+    "mistakesEmpty": "No saved mistakes yet. Missed guesses and game blunders appear here.",
+    "mistakeCountLabel": "{n} saved mistake(s)",
+    "studyHintBtn": "Hint",
+    "studyRevealBtn": "Show solution",
+    "studyChallengeShare": "Share challenge",
+    "studyChallengeDesc": "Hides the solution until solved or revealed",
+    "studyChallengeTitle": "Shared Challenge",
+    "studyChallengeLoaded": "Challenge loaded! Find the best move (solution hidden).",
+    "studyChallengeSolved": "Challenge solved! Solution: {move}",
+    "studyGuessGood": "Great move! ({diff}% vs book {move})",
+    "studyGuessStats": "Accuracy: {ok}/{total}",
+    "studyHintPhaseGive": "Hint: try handing a piece without giving a 4-in-a-row.",
+    "studyHintPhasePlace": "Hint: place near row/column {hint}.",
+    "confirmResign": "Tap again to resign",
+    "confirmClear": "Tap again to clear board",
+    "confirmRuleReset": "Tap again to restart with new rule",
+    "challengeCopiedToast": "Challenge link copied!"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1647,7 +1993,41 @@ const messages = {
     "setupRemovePendingHint": "點此清除待放手牌",
     "evalDepthLabel": "評估深度",
     "plyCount": "第 {n} 手",
-    "pvpOfflineDisabled": "離線單檔不支援線上連線，請使用同機雙人模式"
+    "pvpOfflineDisabled": "離線單檔不支援線上連線，請使用同機雙人模式",
+    "moreApps": "查看 TaiOne 的其他小工具 ↗",
+    "themeLabel": "背景與功能區配色",
+    "themeCustom": "自訂",
+    "themeWarm": "暖米白",
+    "themeParchment": "護眼羊皮紙",
+    "themeSage": "護眼豆沙綠",
+    "themeSlate": "霧藍冷灰",
+    "themeWalnut": "書房深茶木",
+    "themeCharcoal": "深夜炭墨",
+    "reviewBtn": "覆盤找 3 大失誤",
+    "reviewTitle": "賽後 3 大關鍵失誤覆盤",
+    "reviewScanning": "背景掃描第 {cur}/{total} 手…",
+    "reviewNoBlunders": "本局沒有明顯大失誤，下得相當穩健！",
+    "reviewSummary": "跌幅前 {n} 大失誤（點擊跳回該步重練）：",
+    "reviewMoveDrop": "第 {ply} 手 {move}（{from}% → {to}%）",
+    "studyCat_mistakes": "錯題本",
+    "clearMistakes": "清空錯題本",
+    "mistakesEmpty": "目前尚無錯題。猜招答錯與實戰大失誤會自動收錄於此。",
+    "mistakeCountLabel": "已收錄 {n} 題錯題",
+    "studyHintBtn": "提示",
+    "studyRevealBtn": "看正解",
+    "studyChallengeShare": "分享挑戰題",
+    "studyChallengeDesc": "隱藏後續棋譜，答完或主動揭曉才顯示答案",
+    "studyChallengeTitle": "好友挑戰題",
+    "studyChallengeLoaded": "已載入挑戰題！請找出最佳著法（答案已隱藏）。",
+    "studyChallengeSolved": "挑戰成功！原譜正解：{move}",
+    "studyGuessGood": "好手同認！（與原譜 {move} 僅差 {diff}%）",
+    "studyGuessStats": "首答命中率：{ok}/{total}",
+    "studyHintPhaseGive": "提示：從棋池挑一顆不會立刻送勝的安全子。",
+    "studyHintPhasePlace": "提示：留意 {hint} 所在的列或行。",
+    "confirmResign": "再按一次確認認輸",
+    "confirmClear": "再按一次確認清空",
+    "confirmRuleReset": "再按一次以新規則重開",
+    "challengeCopiedToast": "已複製挑戰題連結（不破梗）！"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1859,7 +2239,41 @@ const messages = {
     "setupRemovePendingHint": "点此清除待放手牌",
     "evalDepthLabel": "评估深度",
     "plyCount": "第 {n} 手",
-    "pvpOfflineDisabled": "离线单文件不支持在线联机，请使用同机双人模式"
+    "pvpOfflineDisabled": "离线单文件不支持在线联机，请使用同机双人模式",
+    "moreApps": "查看 TaiOne 的其他小工具 ↗",
+    "themeLabel": "背景与功能区配色",
+    "themeCustom": "自定义",
+    "themeWarm": "暖米白",
+    "themeParchment": "护眼羊皮纸",
+    "themeSage": "护眼豆沙绿",
+    "themeSlate": "雾蓝冷灰",
+    "themeWalnut": "书房深茶木",
+    "themeCharcoal": "深夜炭墨",
+    "reviewBtn": "复盘找 3 大失误",
+    "reviewTitle": "赛后 3 大关键失误复盘",
+    "reviewScanning": "后台扫描第 {cur}/{total} 步…",
+    "reviewNoBlunders": "本局没有明显大失误，下得相当稳健！",
+    "reviewSummary": "跌幅前 {n} 大失误（点击跳回该步重练）：",
+    "reviewMoveDrop": "第 {ply} 步 {move}（{from}% → {to}%）",
+    "studyCat_mistakes": "错题本",
+    "clearMistakes": "清空错题本",
+    "mistakesEmpty": "目前暂无错题。猜招答错与实战大失误会自动收录于此。",
+    "mistakeCountLabel": "已收录 {n} 道错题",
+    "studyHintBtn": "提示",
+    "studyRevealBtn": "看正解",
+    "studyChallengeShare": "分享挑战题",
+    "studyChallengeDesc": "隐藏后续棋谱，答完或主动揭晓才显示答案",
+    "studyChallengeTitle": "好友挑战题",
+    "studyChallengeLoaded": "已载入挑战题！请找出最佳走法（答案已隐藏）。",
+    "studyChallengeSolved": "挑战成功！原谱正解：{move}",
+    "studyGuessGood": "好手同认！（与原谱 {move} 仅差 {diff}%）",
+    "studyGuessStats": "首答命中率：{ok}/{total}",
+    "studyHintPhaseGive": "提示：从棋池挑一颗不会立刻送胜的安全子。",
+    "studyHintPhasePlace": "提示：留意 {hint} 所在的行或列。",
+    "confirmResign": "再按一次确认认输",
+    "confirmClear": "再按一次确认清空",
+    "confirmRuleReset": "再按一次以新规则重开",
+    "challengeCopiedToast": "已复制挑战题链接（不剧透）！"
   },
   "ja": {
     "name": "日本語",
@@ -2071,7 +2485,41 @@ const messages = {
     "setupRemovePendingHint": "タップして手駒をクリア",
     "evalDepthLabel": "評価の深さ",
     "plyCount": "{n}手目",
-    "pvpOfflineDisabled": "オフラインHTMLではオンライン対局は使えません（同じ端末で対局してください）"
+    "pvpOfflineDisabled": "オフラインHTMLではオンライン対局は使えません（同じ端末で対局してください）",
+    "moreApps": "TaiOne の他のアプリ ↗",
+    "themeLabel": "背景とUI配色",
+    "themeCustom": "カスタム",
+    "themeWarm": "ウォームアイボリー",
+    "themeParchment": "羊皮紙",
+    "themeSage": "セージグリーン",
+    "themeSlate": "スレート",
+    "themeWalnut": "ウォールナット",
+    "themeCharcoal": "チャコール",
+    "reviewBtn": "悪手3件を解析",
+    "reviewTitle": "終局レビュー（悪手3件）",
+    "reviewScanning": "解析中 {cur}/{total}…",
+    "reviewNoBlunders": "大きな悪手はありませんでした。",
+    "reviewSummary": "勝率低下上位 {n} 手：",
+    "reviewMoveDrop": "{ply}手目 {move}（{from}% → {to}%）",
+    "studyCat_mistakes": "ミス集",
+    "clearMistakes": "消去",
+    "mistakesEmpty": "ミスはまだありません。",
+    "mistakeCountLabel": "{n} 件",
+    "studyHintBtn": "ヒント",
+    "studyRevealBtn": "正解を見る",
+    "studyChallengeShare": "問題共有",
+    "studyChallengeDesc": "解答まで答えを隠します",
+    "studyChallengeTitle": "共有問題",
+    "studyChallengeLoaded": "最善手を見つけてください。",
+    "studyChallengeSolved": "正解！ {move}",
+    "studyGuessGood": "好手！（差 {diff}% / {move}）",
+    "studyGuessStats": "正答率：{ok}/{total}",
+    "studyHintPhaseGive": "ヒント：相手に即勝利を与えない駒を選んでください。",
+    "studyHintPhasePlace": "ヒント：{hint} 付近を確認してください。",
+    "confirmResign": "もう一度押して投了",
+    "confirmClear": "もう一度押して消去",
+    "confirmRuleReset": "もう一度押して再開",
+    "challengeCopiedToast": "問題リンクをコピーしました！"
   },
   "ko": {
     "name": "한국어",
@@ -2283,7 +2731,41 @@ const messages = {
     "setupRemovePendingHint": "눌러서 손에 든 말 지우기",
     "evalDepthLabel": "평가 깊이",
     "plyCount": "{n}수",
-    "pvpOfflineDisabled": "오프라인 HTML에서는 온라인 방을 사용할 수 없습니다. 같은 기기 모드를 이용하세요"
+    "pvpOfflineDisabled": "오프라인 HTML에서는 온라인 방을 사용할 수 없습니다. 같은 기기 모드를 이용하세요",
+    "moreApps": "TaiOne의 다른 앱 보기 ↗",
+    "themeLabel": "배경 및 UI 테마",
+    "themeCustom": "사용자 지정",
+    "themeWarm": "아이보리",
+    "themeParchment": "양피지",
+    "themeSage": "세이지 그린",
+    "themeSlate": "슬레이트",
+    "themeWalnut": "월넛",
+    "themeCharcoal": "차콜",
+    "reviewBtn": "실수 3수 복기",
+    "reviewTitle": "대국 복기 (주요 실수 3수)",
+    "reviewScanning": "{cur}/{total}수 분석 중…",
+    "reviewNoBlunders": "큰 실수가 없습니다!",
+    "reviewSummary": "하락 상위 {n}수:",
+    "reviewMoveDrop": "{ply}수 {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "오답노트",
+    "clearMistakes": "비우기",
+    "mistakesEmpty": "저장된 오답이 없습니다.",
+    "mistakeCountLabel": "{n}개",
+    "studyHintBtn": "힌트",
+    "studyRevealBtn": "정답 보기",
+    "studyChallengeShare": "문제 공유",
+    "studyChallengeDesc": "풀기 전 정답 숨김",
+    "studyChallengeTitle": "공유 문제",
+    "studyChallengeLoaded": "최선의 수를 찾아보세요.",
+    "studyChallengeSolved": "정답: {move}",
+    "studyGuessGood": "좋은 수! ({diff}% / {move})",
+    "studyGuessStats": "정확도: {ok}/{total}",
+    "studyHintPhaseGive": "힌트: 즉시 패배하지 않는 말을 주세요.",
+    "studyHintPhasePlace": "힌트: {hint} 근처를 보세요.",
+    "confirmResign": "한 번 더 눌러 기권",
+    "confirmClear": "한 번 더 눌러 초기화",
+    "confirmRuleReset": "한 번 더 눌러 재시작",
+    "challengeCopiedToast": "문제 링크 복사됨!"
   },
   "es": {
     "name": "Español",
@@ -2495,7 +2977,41 @@ const messages = {
     "setupRemovePendingHint": "Toca para quitar la pieza en mano",
     "evalDepthLabel": "Profundidad de evaluación",
     "plyCount": "Jugada {n}",
-    "pvpOfflineDisabled": "Las salas en línea no están disponibles sin conexión; usa el modo en un dispositivo"
+    "pvpOfflineDisabled": "Las salas en línea no están disponibles sin conexión; usa el modo en un dispositivo",
+    "moreApps": "Ver más apps de TaiOne ↗",
+    "themeLabel": "Tema de fondo e interfaz",
+    "themeCustom": "Personalizado",
+    "themeWarm": "Marfil",
+    "themeParchment": "Pergamino",
+    "themeSage": "Salvia",
+    "themeSlate": "Pizarra",
+    "themeWalnut": "Nogal",
+    "themeCharcoal": "Carbón",
+    "reviewBtn": "Buscar 3 errores",
+    "reviewTitle": "Revisión de 3 errores",
+    "reviewScanning": "Analizando {cur}/{total}…",
+    "reviewNoBlunders": "Sin grandes errores.",
+    "reviewSummary": "Top {n} caídas:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Errores",
+    "clearMistakes": "Borrar",
+    "mistakesEmpty": "Sin errores guardados.",
+    "mistakeCountLabel": "{n} error(es)",
+    "studyHintBtn": "Pista",
+    "studyRevealBtn": "Ver solución",
+    "studyChallengeShare": "Compartir reto",
+    "studyChallengeDesc": "Oculta la solución",
+    "studyChallengeTitle": "Reto compartido",
+    "studyChallengeLoaded": "Encuentra la mejor jugada.",
+    "studyChallengeSolved": "Solución: {move}",
+    "studyGuessGood": "¡Buena jugada! ({diff}% vs {move})",
+    "studyGuessStats": "Precisión: {ok}/{total}",
+    "studyHintPhaseGive": "Pista: entrega una pieza segura.",
+    "studyHintPhasePlace": "Pista: mira cerca de {hint}.",
+    "confirmResign": "Toca otra vez para rendirte",
+    "confirmClear": "Toca otra vez para limpiar",
+    "confirmRuleReset": "Toca otra vez para reiniciar",
+    "challengeCopiedToast": "¡Enlace copiado!"
   },
   "pt": {
     "name": "Português",
@@ -2707,7 +3223,41 @@ const messages = {
     "setupRemovePendingHint": "Toque para limpar a peça na mão",
     "evalDepthLabel": "Profundidade da avaliação",
     "plyCount": "Lance {n}",
-    "pvpOfflineDisabled": "Salas online indisponíveis no arquivo offline; use o modo no mesmo dispositivo"
+    "pvpOfflineDisabled": "Salas online indisponíveis no arquivo offline; use o modo no mesmo dispositivo",
+    "moreApps": "Mais apps de TaiOne ↗",
+    "themeLabel": "Tema de fundo e UI",
+    "themeCustom": "Personalizado",
+    "themeWarm": "Marfim",
+    "themeParchment": "Pergaminho",
+    "themeSage": "Sálvia",
+    "themeSlate": "Ardósia",
+    "themeWalnut": "Nogueira",
+    "themeCharcoal": "Carvão",
+    "reviewBtn": "Achar 3 erros",
+    "reviewTitle": "Revisão de 3 erros",
+    "reviewScanning": "Analisando {cur}/{total}…",
+    "reviewNoBlunders": "Sem grandes erros.",
+    "reviewSummary": "Top {n} quedas:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Erros",
+    "clearMistakes": "Limpar",
+    "mistakesEmpty": "Nenhum erro salvo.",
+    "mistakeCountLabel": "{n} erro(s)",
+    "studyHintBtn": "Dica",
+    "studyRevealBtn": "Solução",
+    "studyChallengeShare": "Compartilhar desafio",
+    "studyChallengeDesc": "Oculta a solução",
+    "studyChallengeTitle": "Desafio",
+    "studyChallengeLoaded": "Encontre o melhor lance.",
+    "studyChallengeSolved": "Solução: {move}",
+    "studyGuessGood": "Bom lance! ({diff}% vs {move})",
+    "studyGuessStats": "Precisão: {ok}/{total}",
+    "studyHintPhaseGive": "Dica: dê uma peça segura.",
+    "studyHintPhasePlace": "Dica: observe {hint}.",
+    "confirmResign": "Toque de novo para desistir",
+    "confirmClear": "Toque de novo para limpar",
+    "confirmRuleReset": "Toque de novo para reiniciar",
+    "challengeCopiedToast": "Link copiado!"
   },
   "fr": {
     "name": "Français",
@@ -2919,7 +3469,41 @@ const messages = {
     "setupRemovePendingHint": "Touchez pour retirer la pièce en main",
     "evalDepthLabel": "Profondeur d’évaluation",
     "plyCount": "Coup {n}",
-    "pvpOfflineDisabled": "Les salons en ligne sont indisponibles hors ligne ; utilisez le mode même appareil"
+    "pvpOfflineDisabled": "Les salons en ligne sont indisponibles hors ligne ; utilisez le mode même appareil",
+    "moreApps": "Plus d’apps par TaiOne ↗",
+    "themeLabel": "Thème de fond et interface",
+    "themeCustom": "Personnalisé",
+    "themeWarm": "Ivoire",
+    "themeParchment": "Parchemin",
+    "themeSage": "Sauge",
+    "themeSlate": "Ardoise",
+    "themeWalnut": "Noyer",
+    "themeCharcoal": "Charbon",
+    "reviewBtn": "3 erreurs",
+    "reviewTitle": "Analyse des 3 erreurs",
+    "reviewScanning": "Analyse {cur}/{total}…",
+    "reviewNoBlunders": "Aucune grosse erreur !",
+    "reviewSummary": "{n} chutes :",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Erreurs",
+    "clearMistakes": "Vider",
+    "mistakesEmpty": "Aucune erreur.",
+    "mistakeCountLabel": "{n} erreur(s)",
+    "studyHintBtn": "Indice",
+    "studyRevealBtn": "Solution",
+    "studyChallengeShare": "Partager défi",
+    "studyChallengeDesc": "Cache la solution",
+    "studyChallengeTitle": "Défi",
+    "studyChallengeLoaded": "Trouvez le meilleur coup.",
+    "studyChallengeSolved": "Solution : {move}",
+    "studyGuessGood": "Bon coup ! ({diff}% vs {move})",
+    "studyGuessStats": "Précision : {ok}/{total}",
+    "studyHintPhaseGive": "Indice : donnez une pièce sûre.",
+    "studyHintPhasePlace": "Indice : regardez {hint}.",
+    "confirmResign": "Appuyez encore pour abandonner",
+    "confirmClear": "Appuyez encore pour effacer",
+    "confirmRuleReset": "Appuyez encore pour redémarrer",
+    "challengeCopiedToast": "Lien copié !"
   },
   "de": {
     "name": "Deutsch",
@@ -3131,7 +3715,41 @@ const messages = {
     "setupRemovePendingHint": "Tippen, um die Handfigur zu entfernen",
     "evalDepthLabel": "Bewertungstiefe",
     "plyCount": "Zug {n}",
-    "pvpOfflineDisabled": "Online-Räume sind in der Offline-Datei nicht verfügbar; nutze Ein Gerät"
+    "pvpOfflineDisabled": "Online-Räume sind in der Offline-Datei nicht verfügbar; nutze Ein Gerät",
+    "moreApps": "Weitere Apps von TaiOne ↗",
+    "themeLabel": "Hintergrund & UI-Farbe",
+    "themeCustom": "Eigene",
+    "themeWarm": "Elfenbein",
+    "themeParchment": "Pergament",
+    "themeSage": "Salbei",
+    "themeSlate": "Schiefer",
+    "themeWalnut": "Walnuss",
+    "themeCharcoal": "Anthrazit",
+    "reviewBtn": "3 Fehler",
+    "reviewTitle": "Analyse: 3 Fehler",
+    "reviewScanning": "Prüfe {cur}/{total}…",
+    "reviewNoBlunders": "Keine groben Fehler!",
+    "reviewSummary": "Top {n} Verluste:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Fehler",
+    "clearMistakes": "Löschen",
+    "mistakesEmpty": "Keine Fehler gespeichert.",
+    "mistakeCountLabel": "{n} Fehler",
+    "studyHintBtn": "Tipp",
+    "studyRevealBtn": "Lösung",
+    "studyChallengeShare": "Aufgabe teilen",
+    "studyChallengeDesc": "Verbirgt Lösung",
+    "studyChallengeTitle": "Aufgabe",
+    "studyChallengeLoaded": "Finde den besten Zug.",
+    "studyChallengeSolved": "Lösung: {move}",
+    "studyGuessGood": "Starker Zug! ({diff}% gg. {move})",
+    "studyGuessStats": "Treffer: {ok}/{total}",
+    "studyHintPhaseGive": "Tipp: gib einen sicheren Stein.",
+    "studyHintPhasePlace": "Tipp: achte auf {hint}.",
+    "confirmResign": "Nochmal tippen zum Aufgeben",
+    "confirmClear": "Nochmal tippen zum Leeren",
+    "confirmRuleReset": "Nochmal tippen für Neustart",
+    "challengeCopiedToast": "Link kopiert!"
   },
   "it": {
     "name": "Italiano",
@@ -3343,7 +3961,41 @@ const messages = {
     "setupRemovePendingHint": "Tocca per rimuovere il pezzo in mano",
     "evalDepthLabel": "Profondità di valutazione",
     "plyCount": "Mossa {n}",
-    "pvpOfflineDisabled": "Le stanze online non sono disponibili offline; usa la modalità stesso dispositivo"
+    "pvpOfflineDisabled": "Le stanze online non sono disponibili offline; usa la modalità stesso dispositivo",
+    "moreApps": "Altre app di TaiOne ↗",
+    "themeLabel": "Tema sfondo e UI",
+    "themeCustom": "Personalizzato",
+    "themeWarm": "Avorio",
+    "themeParchment": "Pergamena",
+    "themeSage": "Salvia",
+    "themeSlate": "Ardesia",
+    "themeWalnut": "Noce",
+    "themeCharcoal": "Carbone",
+    "reviewBtn": "3 errori",
+    "reviewTitle": "Analisi 3 errori",
+    "reviewScanning": "Scansione {cur}/{total}…",
+    "reviewNoBlunders": "Nessun grave errore!",
+    "reviewSummary": "Prime {n} perdite:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Errori",
+    "clearMistakes": "Cancella",
+    "mistakesEmpty": "Nessun errore salvato.",
+    "mistakeCountLabel": "{n} errori",
+    "studyHintBtn": "Aiuto",
+    "studyRevealBtn": "Soluzione",
+    "studyChallengeShare": "Condividi sfida",
+    "studyChallengeDesc": "Nasconde la soluzione",
+    "studyChallengeTitle": "Sfida",
+    "studyChallengeLoaded": "Trova la mossa migliore.",
+    "studyChallengeSolved": "Soluzione: {move}",
+    "studyGuessGood": "Ottima mossa! ({diff}% vs {move})",
+    "studyGuessStats": "Precisione: {ok}/{total}",
+    "studyHintPhaseGive": "Aiuto: passa un pezzo sicuro.",
+    "studyHintPhasePlace": "Aiuto: guarda {hint}.",
+    "confirmResign": "Tocca ancora per arrenderti",
+    "confirmClear": "Tocca ancora per pulire",
+    "confirmRuleReset": "Tocca ancora per riavviare",
+    "challengeCopiedToast": "Link copiato!"
   },
   "ru": {
     "name": "Русский",
@@ -3555,7 +4207,41 @@ const messages = {
     "setupRemovePendingHint": "Нажмите, чтобы убрать фигуру в руке",
     "evalDepthLabel": "Глубина оценки",
     "plyCount": "Ход {n}",
-    "pvpOfflineDisabled": "Онлайн-комнаты недоступны в офлайн-файле; используйте режим на одном устройстве"
+    "pvpOfflineDisabled": "Онлайн-комнаты недоступны в офлайн-файле; используйте режим на одном устройстве",
+    "moreApps": "Другие приложения TaiOne ↗",
+    "themeLabel": "Тема фона и интерфейса",
+    "themeCustom": "Свой",
+    "themeWarm": "Беж",
+    "themeParchment": "Пергамент",
+    "themeSage": "Шалфей",
+    "themeSlate": "Сланец",
+    "themeWalnut": "Орех",
+    "themeCharcoal": "Уголь",
+    "reviewBtn": "3 ошибки",
+    "reviewTitle": "Разбор 3 ошибок",
+    "reviewScanning": "Анализ {cur}/{total}…",
+    "reviewNoBlunders": "Крупных ошибок нет!",
+    "reviewSummary": "Топ-{n}:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Ошибки",
+    "clearMistakes": "Очистить",
+    "mistakesEmpty": "Ошибок нет.",
+    "mistakeCountLabel": "{n} ош.",
+    "studyHintBtn": "Подсказка",
+    "studyRevealBtn": "Ответ",
+    "studyChallengeShare": "Поделиться задачей",
+    "studyChallengeDesc": "Скрывает ответ",
+    "studyChallengeTitle": "Задача",
+    "studyChallengeLoaded": "Найдите лучший ход.",
+    "studyChallengeSolved": "Ответ: {move}",
+    "studyGuessGood": "Хороший ход! ({diff}% от {move})",
+    "studyGuessStats": "Точность: {ok}/{total}",
+    "studyHintPhaseGive": "Подсказка: отдайте безопасную фигуру.",
+    "studyHintPhasePlace": "Подсказка: смотрите {hint}.",
+    "confirmResign": "Нажмите ещё раз для сдачи",
+    "confirmClear": "Нажмите ещё раз для очистки",
+    "confirmRuleReset": "Нажмите ещё раз для перезапуска",
+    "challengeCopiedToast": "Ссылка скопирована!"
   },
   "tr": {
     "name": "Türkçe",
@@ -3767,7 +4453,41 @@ const messages = {
     "setupRemovePendingHint": "Eldeki taşı temizlemek için dokunun",
     "evalDepthLabel": "Değerlendirme derinliği",
     "plyCount": "Hamle {n}",
-    "pvpOfflineDisabled": "Çevrimdışı HTML dosyasında çevrimiçi odalar kullanılamaz; Aynı cihaz modunu kullanın"
+    "pvpOfflineDisabled": "Çevrimdışı HTML dosyasında çevrimiçi odalar kullanılamaz; Aynı cihaz modunu kullanın",
+    "moreApps": "TaiOne uygulamaları ↗",
+    "themeLabel": "Arka plan ve UI teması",
+    "themeCustom": "Özel",
+    "themeWarm": "Fildişi",
+    "themeParchment": "Parşömen",
+    "themeSage": "Adaçayı",
+    "themeSlate": "Arduvaz",
+    "themeWalnut": "Ceviz",
+    "themeCharcoal": "Kömür",
+    "reviewBtn": "3 hata",
+    "reviewTitle": "3 Kritik Hata",
+    "reviewScanning": "{cur}/{total} taranıyor…",
+    "reviewNoBlunders": "Büyük hata yok!",
+    "reviewSummary": "İlk {n} düşüş:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Hatalar",
+    "clearMistakes": "Temizle",
+    "mistakesEmpty": "Kayıtlı hata yok.",
+    "mistakeCountLabel": "{n} hata",
+    "studyHintBtn": "İpucu",
+    "studyRevealBtn": "Çözüm",
+    "studyChallengeShare": "Soruyu paylaş",
+    "studyChallengeDesc": "Cevabı gizler",
+    "studyChallengeTitle": "Soru",
+    "studyChallengeLoaded": "En iyi hamleyi bulun.",
+    "studyChallengeSolved": "Çözüm: {move}",
+    "studyGuessGood": "Harika hamle! ({diff}% / {move})",
+    "studyGuessStats": "Doğruluk: {ok}/{total}",
+    "studyHintPhaseGive": "İpucu: güvenli bir taş verin.",
+    "studyHintPhasePlace": "İpucu: {hint} çevresine bakın.",
+    "confirmResign": "Teslim için tekrar dokun",
+    "confirmClear": "Temizlemek için tekrar dokun",
+    "confirmRuleReset": "Tekrar dokunarak yeniden başlat",
+    "challengeCopiedToast": "Bağlantı kopyalandı!"
   },
   "ar": {
     "name": "العربية",
@@ -3979,7 +4699,41 @@ const messages = {
     "setupRemovePendingHint": "انقر لإزالة القطعة في اليد",
     "evalDepthLabel": "عمق التقييم",
     "plyCount": "النقلة {n}",
-    "pvpOfflineDisabled": "الغرف عبر الإنترنت غير متاحة في الملف غير المتصل؛ استخدم وضع نفس الجهاز"
+    "pvpOfflineDisabled": "الغرف عبر الإنترنت غير متاحة في الملف غير المتصل؛ استخدم وضع نفس الجهاز",
+    "moreApps": "تطبيقات TaiOne الأخرى ↗",
+    "themeLabel": "لون الخلفية والواجهة",
+    "themeCustom": "مخصص",
+    "themeWarm": "عاجي",
+    "themeParchment": "رق",
+    "themeSage": "أخضر هادئ",
+    "themeSlate": "رمادي بارد",
+    "themeWalnut": "جوز داكن",
+    "themeCharcoal": "فحمي",
+    "reviewBtn": "3 أخطاء",
+    "reviewTitle": "مراجعة 3 أخطاء",
+    "reviewScanning": "فحص {cur}/{total}…",
+    "reviewNoBlunders": "لا توجد أخطاء كبيرة!",
+    "reviewSummary": "أكبر {n} تراجع:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "الأخطاء",
+    "clearMistakes": "مسح",
+    "mistakesEmpty": "لا أخطاء محفوظة.",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "تلميح",
+    "studyRevealBtn": "الحل",
+    "studyChallengeShare": "مشاركة التحدي",
+    "studyChallengeDesc": "يخفي الحل",
+    "studyChallengeTitle": "تحدٍ",
+    "studyChallengeLoaded": "اعثر على أفضل نقلة.",
+    "studyChallengeSolved": "الحل: {move}",
+    "studyGuessGood": "نقلة جيدة! ({diff}% / {move})",
+    "studyGuessStats": "الدقة: {ok}/{total}",
+    "studyHintPhaseGive": "تلميح: اختر قطعة آمنة.",
+    "studyHintPhasePlace": "تلميح: راقب {hint}.",
+    "confirmResign": "اضغط مجدداً للاستسلام",
+    "confirmClear": "اضغط مجدداً للمسح",
+    "confirmRuleReset": "اضغط مجدداً لإعادة البدء",
+    "challengeCopiedToast": "تم نسخ الرابط!"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4191,7 +4945,41 @@ const messages = {
     "setupRemovePendingHint": "हाथ का मोहरा हटाने के लिए टैप करें",
     "evalDepthLabel": "मूल्यांकन गहराई",
     "plyCount": "चाल {n}",
-    "pvpOfflineDisabled": "ऑफ़लाइन HTML में ऑनलाइन रूम उपलब्ध नहीं हैं; एक ही डिवाइस मोड उपयोग करें"
+    "pvpOfflineDisabled": "ऑफ़लाइन HTML में ऑनलाइन रूम उपलब्ध नहीं हैं; एक ही डिवाइस मोड उपयोग करें",
+    "moreApps": "TaiOne के अन्य ऐप ↗",
+    "themeLabel": "पृष्ठभूमि और UI थीम",
+    "themeCustom": "कस्टम",
+    "themeWarm": "हाथीदांत",
+    "themeParchment": "चर्मपत्र",
+    "themeSage": "सेज",
+    "themeSlate": "स्लेट",
+    "themeWalnut": "अखरोट",
+    "themeCharcoal": "चारकोल",
+    "reviewBtn": "3 गलतियाँ",
+    "reviewTitle": "3 गलतियों की समीक्षा",
+    "reviewScanning": "{cur}/{total}…",
+    "reviewNoBlunders": "कोई बड़ी गलती नहीं!",
+    "reviewSummary": "शीर्ष {n} गिरावटें:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "गलतियाँ",
+    "clearMistakes": "साफ़ करें",
+    "mistakesEmpty": "कोई गलती नहीं।",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "संकेत",
+    "studyRevealBtn": "हल देखें",
+    "studyChallengeShare": "चुनौती साझा करें",
+    "studyChallengeDesc": "उत्तर छुपा रहता है",
+    "studyChallengeTitle": "चुनौती",
+    "studyChallengeLoaded": "सर्वोत्तम चाल खोजें।",
+    "studyChallengeSolved": "हल: {move}",
+    "studyGuessGood": "अच्छी चाल! ({diff}% / {move})",
+    "studyGuessStats": "सटीकता: {ok}/{total}",
+    "studyHintPhaseGive": "संकेत: सुरक्षित मोहरा दें।",
+    "studyHintPhasePlace": "संकेत: {hint} के पास देखें।",
+    "confirmResign": "हार के लिए फिर टैप करें",
+    "confirmClear": "साफ़ करने के लिए फिर टैप करें",
+    "confirmRuleReset": "नए नियम हेतु फिर टैप करें",
+    "challengeCopiedToast": "लिंक कॉपी हो गया!"
   },
   "bn": {
     "name": "বাংলা",
@@ -4403,7 +5191,41 @@ const messages = {
     "setupRemovePendingHint": "হাতের ঘুঁটি সরাতে ট্যাপ করুন",
     "evalDepthLabel": "মূল্যায়নের গভীরতা",
     "plyCount": "চাল {n}",
-    "pvpOfflineDisabled": "অফলাইন HTML-এ অনলাইন রুম উপলব্ধ নয়; একই ডিভাইস মোড ব্যবহার করুন"
+    "pvpOfflineDisabled": "অফলাইন HTML-এ অনলাইন রুম উপলব্ধ নয়; একই ডিভাইস মোড ব্যবহার করুন",
+    "moreApps": "TaiOne-এর আরও অ্যাপ ↗",
+    "themeLabel": "পটভূমি ও UI থিম",
+    "themeCustom": "কাস্টম",
+    "themeWarm": "আইভরি",
+    "themeParchment": "পার্চমেন্ট",
+    "themeSage": "সেজ",
+    "themeSlate": "স্লেট",
+    "themeWalnut": "আখরোট",
+    "themeCharcoal": "চারকোল",
+    "reviewBtn": "৩টি ভুল",
+    "reviewTitle": "৩টি ভুলের পর্যালোচনা",
+    "reviewScanning": "{cur}/{total}…",
+    "reviewNoBlunders": "বড় ভুল নেই!",
+    "reviewSummary": "শীর্ষ {n} পতন:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "ভুলসমূহ",
+    "clearMistakes": "মুছুন",
+    "mistakesEmpty": "কোনো ভুল নেই।",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "ইঙ্গিত",
+    "studyRevealBtn": "সমাধান",
+    "studyChallengeShare": "চ্যালেঞ্জ শেয়ার",
+    "studyChallengeDesc": "উত্তর লুকানো থাকে",
+    "studyChallengeTitle": "চ্যালেঞ্জ",
+    "studyChallengeLoaded": "সেরা চাল খুঁজুন।",
+    "studyChallengeSolved": "উত্তর: {move}",
+    "studyGuessGood": "ভালো চাল! ({diff}% / {move})",
+    "studyGuessStats": "সঠিকতা: {ok}/{total}",
+    "studyHintPhaseGive": "ইঙ্গিত: নিরাপদ ঘুঁটি দিন।",
+    "studyHintPhasePlace": "ইঙ্গিত: {hint} দেখুন।",
+    "confirmResign": "ছেড়ে দিতে আবার ট্যাপ",
+    "confirmClear": "মুছতে আবার ট্যাপ",
+    "confirmRuleReset": "নতুন নিয়মে শুরু করতে ট্যাপ",
+    "challengeCopiedToast": "লিংক কপি হয়েছে!"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4615,7 +5437,41 @@ const messages = {
     "setupRemovePendingHint": "Ketuk untuk menghapus bidak di tangan",
     "evalDepthLabel": "Kedalaman evaluasi",
     "plyCount": "Langkah {n}",
-    "pvpOfflineDisabled": "Ruang daring tidak tersedia di berkas luring; gunakan mode Perangkat sama"
+    "pvpOfflineDisabled": "Ruang daring tidak tersedia di berkas luring; gunakan mode Perangkat sama",
+    "moreApps": "Aplikasi TaiOne lainnya ↗",
+    "themeLabel": "Tema latar & UI",
+    "themeCustom": "Kustom",
+    "themeWarm": "Gading",
+    "themeParchment": "Perkamen",
+    "themeSage": "Sage",
+    "themeSlate": "Batu tulis",
+    "themeWalnut": "Kenari",
+    "themeCharcoal": "Arang",
+    "reviewBtn": "3 kesalahan",
+    "reviewTitle": "Tinjauan 3 kesalahan",
+    "reviewScanning": "{cur}/{total}…",
+    "reviewNoBlunders": "Tidak ada kesalahan besar!",
+    "reviewSummary": "Top {n} penurunan:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Kesalahan",
+    "clearMistakes": "Hapus",
+    "mistakesEmpty": "Belum ada kesalahan.",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "Petunjuk",
+    "studyRevealBtn": "Jawaban",
+    "studyChallengeShare": "Bagikan tantangan",
+    "studyChallengeDesc": "Sembunyikan jawaban",
+    "studyChallengeTitle": "Tantangan",
+    "studyChallengeLoaded": "Temukan langkah terbaik.",
+    "studyChallengeSolved": "Jawaban: {move}",
+    "studyGuessGood": "Langkah bagus! ({diff}% / {move})",
+    "studyGuessStats": "Akurasi: {ok}/{total}",
+    "studyHintPhaseGive": "Petunjuk: berikan bidak aman.",
+    "studyHintPhasePlace": "Petunjuk: lihat sekitar {hint}.",
+    "confirmResign": "Ketuk lagi untuk menyerah",
+    "confirmClear": "Ketuk lagi untuk bersihkan",
+    "confirmRuleReset": "Ketuk lagi untuk mulai ulang",
+    "challengeCopiedToast": "Tautan disalin!"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -4827,7 +5683,41 @@ const messages = {
     "setupRemovePendingHint": "Chạm để bỏ quân đang cầm",
     "evalDepthLabel": "Độ sâu đánh giá",
     "plyCount": "Nước {n}",
-    "pvpOfflineDisabled": "Phòng trực tuyến không khả dụng ở bản ngoại tuyến; hãy dùng chế độ Cùng thiết bị"
+    "pvpOfflineDisabled": "Phòng trực tuyến không khả dụng ở bản ngoại tuyến; hãy dùng chế độ Cùng thiết bị",
+    "moreApps": "Xem thêm ứng dụng của TaiOne ↗",
+    "themeLabel": "Màu nền & giao diện",
+    "themeCustom": "Tùy chỉnh",
+    "themeWarm": "Ngà ấm",
+    "themeParchment": "Giấy da",
+    "themeSage": "Xô thơm",
+    "themeSlate": "Xám xanh",
+    "themeWalnut": "Óc chó",
+    "themeCharcoal": "Than đêm",
+    "reviewBtn": "3 sai lầm",
+    "reviewTitle": "Xem lại 3 sai lầm",
+    "reviewScanning": "{cur}/{total}…",
+    "reviewNoBlunders": "Không có sai lầm lớn!",
+    "reviewSummary": "Top {n}:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "Lỗi sai",
+    "clearMistakes": "Xóa",
+    "mistakesEmpty": "Chưa có lỗi sai.",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "Gợi ý",
+    "studyRevealBtn": "Đáp án",
+    "studyChallengeShare": "Chia sẻ thử thách",
+    "studyChallengeDesc": "Ẩn đáp án",
+    "studyChallengeTitle": "Thử thách",
+    "studyChallengeLoaded": "Tìm nước đi tốt nhất.",
+    "studyChallengeSolved": "Đáp án: {move}",
+    "studyGuessGood": "Nước hay! ({diff}% / {move})",
+    "studyGuessStats": "Chính xác: {ok}/{total}",
+    "studyHintPhaseGive": "Gợi ý: đưa quân an toàn.",
+    "studyHintPhasePlace": "Gợi ý: xem quanh {hint}.",
+    "confirmResign": "Chạm lại để chịu thua",
+    "confirmClear": "Chạm lại để xóa bàn",
+    "confirmRuleReset": "Chạm lại để chơi lại",
+    "challengeCopiedToast": "Đã sao chép liên kết!"
   },
   "th": {
     "name": "ไทย",
@@ -5039,7 +5929,41 @@ const messages = {
     "setupRemovePendingHint": "แตะเพื่อล้างหมากในมือ",
     "evalDepthLabel": "ความลึกการประเมิน",
     "plyCount": "ตาที่ {n}",
-    "pvpOfflineDisabled": "ห้องออนไลน์ไม่พร้อมใช้งานในไฟล์ออฟไลน์ โปรดใช้โหมดเครื่องเดียวกัน"
+    "pvpOfflineDisabled": "ห้องออนไลน์ไม่พร้อมใช้งานในไฟล์ออฟไลน์ โปรดใช้โหมดเครื่องเดียวกัน",
+    "moreApps": "ดูแอปอื่นของ TaiOne ↗",
+    "themeLabel": "สีพื้นหลังและ UI",
+    "themeCustom": "กำหนดเอง",
+    "themeWarm": "งาช้าง",
+    "themeParchment": "กระดาษหนัง",
+    "themeSage": "เขียวเซจ",
+    "themeSlate": "เทาฟ้า",
+    "themeWalnut": "วอลนัท",
+    "themeCharcoal": "ถ่าน",
+    "reviewBtn": "3 ข้อผิดพลาด",
+    "reviewTitle": "ทบทวน 3 ข้อผิดพลาด",
+    "reviewScanning": "{cur}/{total}…",
+    "reviewNoBlunders": "ไม่พบข้อผิดพลาดใหญ่!",
+    "reviewSummary": "ลดลงมากสุด {n}:",
+    "reviewMoveDrop": "#{ply} {move} ({from}% → {to}%)",
+    "studyCat_mistakes": "ข้อผิดพลาด",
+    "clearMistakes": "ล้าง",
+    "mistakesEmpty": "ยังไม่มีข้อผิดพลาด",
+    "mistakeCountLabel": "{n}",
+    "studyHintBtn": "คำใบ้",
+    "studyRevealBtn": "เฉลย",
+    "studyChallengeShare": "แชร์โจทย์",
+    "studyChallengeDesc": "ซ่อนเฉลยจนตอบเสร็จ",
+    "studyChallengeTitle": "โจทย์ท้าทาย",
+    "studyChallengeLoaded": "หาตาเดินที่ดีที่สุด",
+    "studyChallengeSolved": "เฉลย: {move}",
+    "studyGuessGood": "ตาเดินดี! ({diff}% / {move})",
+    "studyGuessStats": "ความแม่นยำ: {ok}/{total}",
+    "studyHintPhaseGive": "คำใบ้: เลือกหมากที่ปลอดภัย",
+    "studyHintPhasePlace": "คำใบ้: ดูแถว {hint}",
+    "confirmResign": "แตะอีกครั้งเพื่อยอมแพ้",
+    "confirmClear": "แตะอีกครั้งเพื่อล้าง",
+    "confirmRuleReset": "แตะอีกครั้งเพื่อเริ่มใหม่",
+    "challengeCopiedToast": "คัดลอกลิงก์แล้ว!"
   }
 };
 
@@ -7978,9 +8902,62 @@ return exports.encodeQR;
 
   const STORAGE_KEY = 'quarto.state.v1';
   const LANG_KEY = 'quarto.lang.v1';
+  const THEME_KEY = 'quarto.theme.v1';
+  const MISTAKES_KEY = 'quarto.mistakes.v1';
   const SCHEMA_VERSION = 1;
   const CANONICAL_URL = 'https://peterkuo.github.io/quarto/';
   const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const THEME_PRESETS = {
+    warm: {
+      bg: '#f4f1e8', surface: '#fbf9f3', surfaceAlt: '#efe9dc', btn: '#e7e2d5', btnActive: '#dcd5c4',
+      ink: '#2c2a26', muted: '#5b5449', line: '#d6cfc0', accent: '#38574a', accentInk: '#ffffff',
+      accentSoft: '#eef3f0', accentSoftInk: '#1f4434', accentBorder: '#9cb9ab',
+      danger: '#a8322d', dangerSoft: '#f3dfde', dangerBorder: '#d7b2ae',
+      inputBg: '#ffffff', bannerBg: '#edf4ef', bannerBorder: '#b5cfc0', bannerInk: '#1d3528',
+      boardFilter: 'none', labelKey: 'themeWarm'
+    },
+    parchment: {
+      bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d6cebd', btn: '#ded6c5', btnActive: '#d0c7b4',
+      ink: '#26221c', muted: '#524b40', line: '#c2b9a5', accent: '#315243', accentInk: '#ffffff',
+      accentSoft: '#d5e2d8', accentSoftInk: '#1a3327', accentBorder: '#8da997',
+      danger: '#a02622', dangerSoft: '#f2dedd', dangerBorder: '#d6a4a2',
+      inputBg: '#f3efe6', bannerBg: '#efe4cf', bannerBorder: '#c9ad76', bannerInk: '#36270e',
+      boardFilter: 'brightness(0.97)', labelKey: 'themeParchment'
+    },
+    sage: {
+      bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c5d5c7', btn: '#cddbcd', btnActive: '#becebe',
+      ink: '#1c261f', muted: '#435247', line: '#b0c4b3', accent: '#25523d', accentInk: '#ffffff',
+      accentSoft: '#c6dac9', accentSoftInk: '#143324', accentBorder: '#7fa48a',
+      danger: '#9e2623', dangerSoft: '#eddcd9', dangerBorder: '#cfa09c',
+      inputBg: '#edf4ee', bannerBg: '#e7e2cd', bannerBorder: '#bca971', bannerInk: '#33290e',
+      boardFilter: 'brightness(0.96)', labelKey: 'themeSage'
+    },
+    slate: {
+      bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c6d1db', btn: '#cfd9e2', btnActive: '#c0ccd7',
+      ink: '#1b232a', muted: '#45515c', line: '#b2bfcc', accent: '#284c66', accentInk: '#ffffff',
+      accentSoft: '#c8d9e6', accentSoftInk: '#152e40', accentBorder: '#83a2b8',
+      danger: '#9e2727', dangerSoft: '#eedddd', dangerBorder: '#cfa0a0',
+      inputBg: '#eff3f7', bannerBg: '#eae4d4', bannerBorder: '#bfa977', bannerInk: '#342912',
+      boardFilter: 'brightness(0.96)', labelKey: 'themeSlate'
+    },
+    walnut: {
+      bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3b342c', btn: '#38312a', btnActive: '#473e35',
+      ink: '#f3ece0', muted: '#c7bba8', line: '#4f463b', accent: '#7fb399', accentInk: '#102018',
+      accentSoft: '#293e34', accentSoftInk: '#d8f0e3', accentBorder: '#4e7562',
+      danger: '#ff9b95', dangerSoft: '#4a2625', dangerBorder: '#8f4c49',
+      inputBg: '#1e1a16', bannerBg: '#41341f', bannerBorder: '#8b6d39', bannerInk: '#f7e5c2',
+      boardFilter: 'brightness(0.93)', labelKey: 'themeWalnut'
+    },
+    charcoal: {
+      bg: '#161918', surface: '#202523', surfaceAlt: '#2c3330', btn: '#29302d', btnActive: '#37403c',
+      ink: '#eef1ed', muted: '#b6bfb9', line: '#3d4642', accent: '#80baa0', accentInk: '#0f1f18',
+      accentSoft: '#1f362d', accentSoftInk: '#daf2e6', accentBorder: '#4a7562',
+      danger: '#ff9c97', dangerSoft: '#452424', dangerBorder: '#8a4a49',
+      inputBg: '#141716', bannerBg: '#3a301d', bannerBorder: '#826939', bannerInk: '#f6e4c1',
+      boardFilter: 'brightness(0.92)', labelKey: 'themeCharcoal'
+    }
+  };
 
   const $ = id => document.getElementById(id);
 
@@ -8021,12 +8998,22 @@ return exports.encodeQR;
     winLayer: $('winLayer'),
     pieceLayer: $('pieceLayer'),
     evalBoardLayer: $('evalBoardLayer'),
+    evalBar: $('evalBar'),
+    evalBarFill: $('evalBarFill'),
     hitLayer: $('hitLayer'),
     pendingCard: $('pendingCard'),
     pendingTitle: $('pendingTitle'),
     pendingAttrs: $('pendingAttrs'),
     pendingPreview: $('pendingPreview'),
     evalSummary: $('evalSummary'),
+    reviewBtn: $('reviewBtn'),
+    reviewPanel: $('reviewPanel'),
+    reviewCloseBtn: $('reviewCloseBtn'),
+    reviewProgressWrap: $('reviewProgressWrap'),
+    reviewProgressBar: $('reviewProgressBar'),
+    reviewStatus: $('reviewStatus'),
+    reviewChart: $('reviewChart'),
+    reviewList: $('reviewList'),
     poolCard: $('poolCard'),
     poolTitle: $('poolTitle'),
     poolCount: $('poolCount'),
@@ -8063,11 +9050,20 @@ return exports.encodeQR;
     studyNextBtn: $('studyNextBtn'),
     studyEvalBtn: $('studyEvalBtn'),
     studyGuessBtn: $('studyGuessBtn'),
+    studyHintBtn: $('studyHintBtn'),
+    studyRevealBtn: $('studyRevealBtn'),
+    studyChallengeBtn: $('studyChallengeBtn'),
     studyTakeoverBtn: $('studyTakeoverBtn'),
     studyShareBtn: $('studyShareBtn'),
     studyListBtn: $('studyListBtn'),
     studyExitBtn: $('studyExitBtn'),
     studyStatus: $('studyStatus'),
+    studyMistakeBar: $('studyMistakeBar'),
+    studyMistakeCount: $('studyMistakeCount'),
+    clearMistakesBtn: $('clearMistakesBtn'),
+    customThemeColor: $('customThemeColor'),
+    themeCurrentLabel: $('themeCurrentLabel'),
+    shareChallengeBtn: $('shareChallengeBtn'),
     modeDialog: $('modeDialog'),
     rule2x2ToggleBtn: $('rule2x2ToggleBtn'),
     soloAiBtn: $('soloAiBtn'),
@@ -8134,16 +9130,20 @@ return exports.encodeQR;
 
   const app = {
     lang: 'en',
+    themePref: 'warm',
     mode: 'ai', // 'ai' | 'local' | 'pvp' | 'study' | 'setup'
-    aiLevel: 4,
+    aiLevel: 2,
     humanPlayer: Engine.P1,
     rule2x2: false,
     assistMode: 'off', // 'off' | 'both' | 'p1' | 'p2'
     evalOn: false,
+    evalBeforeGuess: false,
     evalStrength: 'deep',
     evalResult: null,
     aiTimer: null,
     aiThinking: false,
+    reviewRunning: false,
+    reviewToken: 0,
 
     // Timeline: history[0..historyIndex..history.length-1]
     state: Engine.createInitialState(),
@@ -8156,6 +9156,11 @@ return exports.encodeQR;
     studyIndex: 0,
     studyTimer: null,
     studyGuess: false,
+    challengeHidden: false,
+    guessHintLevel: 0,
+    guessAttempted: new Set(),
+    guessCorrect: 0,
+    guessTotal: 0,
     studyCat: 'all',
     studyReturnSnap: null,
 
@@ -8192,13 +9197,159 @@ return exports.encodeQR;
 
   function t(key, vars) {
     const dict = messages[currentLang()] || messages.en;
-    let str = dict[key] ?? messages.en[key] ?? key;
+    let str = dict[key] ?? messages.en[key] ?? '';
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         str = str.replaceAll(`{${k}}`, String(v));
       }
     }
     return str;
+  }
+
+  // R163 Theme engine
+  function parseHex(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function mixHex(a, b, ratio) {
+    const ra = parseHex(a), rb = parseHex(b);
+    if (!ra || !rb) return a;
+    return rgbToHex(ra[0] + (rb[0] - ra[0]) * ratio, ra[1] + (rb[1] - ra[1]) * ratio, ra[2] + (rb[2] - ra[2]) * ratio);
+  }
+  function relLum(hex) {
+    const rgb = parseHex(hex) || [244, 241, 232];
+    const lin = rgb.map(v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+  function contrastRatio(a, b) {
+    const l1 = relLum(a), l2 = relLum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function deriveCustomTheme(hex) {
+    const clean = parseHex(hex) ? ('#' + hex.replace('#', '').toLowerCase()) : '#f4f1e8';
+    const isDark = relLum(clean) < 0.36;
+    const ink = isDark
+      ? (contrastRatio('#f2f0ea', clean) >= 7 ? '#f2f0ea' : '#ffffff')
+      : (contrastRatio('#1e1d1a', clean) >= 7 ? '#1e1d1a' : '#000000');
+    return {
+      bg: clean,
+      surface: isDark ? mixHex(clean, '#ffffff', 0.07) : mixHex(clean, '#ffffff', 0.42),
+      surfaceAlt: isDark ? mixHex(clean, '#ffffff', 0.14) : mixHex(clean, '#000000', 0.07),
+      btn: isDark ? mixHex(clean, '#ffffff', 0.11) : mixHex(clean, '#ffffff', 0.56),
+      btnActive: isDark ? mixHex(clean, '#ffffff', 0.18) : mixHex(clean, '#000000', 0.09),
+      ink,
+      muted: isDark ? mixHex(ink, clean, 0.28) : mixHex(ink, clean, 0.26),
+      line: isDark ? mixHex(clean, '#ffffff', 0.22) : mixHex(clean, '#000000', 0.16),
+      accent: isDark ? '#80baa0' : '#2f5242',
+      accentInk: isDark ? '#0e1d16' : '#ffffff',
+      accentSoft: isDark ? mixHex(clean, '#80baa0', 0.22) : mixHex(clean, '#2f5242', 0.14),
+      accentSoftInk: isDark ? '#dff3e9' : '#183025',
+      accentBorder: isDark ? '#54826d' : '#7b9f8d',
+      danger: isDark ? '#ff9c97' : '#a62622',
+      dangerSoft: isDark ? mixHex(clean, '#b52b27', 0.3) : mixHex('#ffffff', '#b52b27', 0.12),
+      dangerBorder: isDark ? '#8f4c49' : '#d6a4a2',
+      inputBg: isDark ? mixHex(clean, '#000000', 0.22) : mixHex(clean, '#ffffff', 0.78),
+      bannerBg: isDark ? mixHex(clean, '#a97b2f', 0.28) : '#edf4ef',
+      bannerBorder: isDark ? '#8b6d39' : '#b5cfc0',
+      bannerInk: isDark ? '#f7e6c4' : '#1d3528',
+      boardFilter: isDark ? 'brightness(0.93)' : 'none'
+    };
+  }
+  function applyTheme(pref) {
+    const p = pref || 'warm';
+    app.themePref = (THEME_PRESETS[p] || /^custom:#[0-9a-f]{6}$/i.test(p)) ? p : 'warm';
+    const isCustom = app.themePref.startsWith('custom:');
+    const tk = isCustom ? deriveCustomTheme(app.themePref.slice(7)) : THEME_PRESETS[app.themePref];
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', tk.bg); rs.setProperty('--surface', tk.surface); rs.setProperty('--surface-alt', tk.surfaceAlt);
+    rs.setProperty('--btn', tk.btn); rs.setProperty('--btn-active', tk.btnActive);
+    rs.setProperty('--ink', tk.ink); rs.setProperty('--muted', tk.muted); rs.setProperty('--line', tk.line);
+    rs.setProperty('--accent', tk.accent); rs.setProperty('--accent-ink', tk.accentInk);
+    rs.setProperty('--accent-soft', tk.accentSoft); rs.setProperty('--accent-soft-ink', tk.accentSoftInk); rs.setProperty('--accent-border', tk.accentBorder);
+    rs.setProperty('--danger', tk.danger); rs.setProperty('--danger-soft', tk.dangerSoft); rs.setProperty('--danger-border', tk.dangerBorder);
+    rs.setProperty('--input-bg', tk.inputBg); rs.setProperty('--banner-bg', tk.bannerBg);
+    rs.setProperty('--banner-border', tk.bannerBorder); rs.setProperty('--banner-ink', tk.bannerInk);
+    rs.setProperty('--board-filter', tk.boardFilter);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', tk.bg);
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      sw.setAttribute('aria-checked', (!isCustom && sw.dataset.theme === app.themePref) ? 'true' : 'false');
+    }
+    if (dom.customThemeColor) dom.customThemeColor.value = isCustom ? app.themePref.slice(7) : tk.bg;
+    if (dom.themeCurrentLabel) dom.themeCurrentLabel.textContent = isCustom ? app.themePref.slice(7) : (t(tk.labelKey) + ' ' + tk.bg);
+  }
+
+  // R099 3-second two-tap confirm helper
+  const confirmMap = new WeakMap();
+  function resetConfirm(btn) {
+    const rec = confirmMap.get(btn);
+    if (!rec) return;
+    if (rec.timer) clearTimeout(rec.timer);
+    btn.classList.remove('confirm-armed');
+    if (rec.labelEl) rec.labelEl.textContent = rec.orig;
+    else btn.textContent = rec.orig;
+    confirmMap.delete(btn);
+  }
+  function armConfirm(btn, promptKey, action) {
+    if (confirmMap.has(btn)) { resetConfirm(btn); action(); return; }
+    const labelEl = btn.querySelector('.btn-label');
+    const orig = labelEl ? labelEl.textContent : btn.textContent;
+    const msg = t(promptKey);
+    if (labelEl) labelEl.textContent = msg;
+    else btn.textContent = msg;
+    btn.classList.add('confirm-armed');
+    const timer = setTimeout(() => resetConfirm(btn), 3000);
+    confirmMap.set(btn, { timer, orig, labelEl });
+    showToast(msg, btn);
+  }
+
+  // Mistakes notebook
+  function loadMistakes() {
+    try {
+      const raw = safeGetStorage(MISTAKES_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x.pos === 'string' && typeof x.best === 'number') : [];
+    } catch { return []; }
+  }
+  function saveMistake(st, bestAction, source) {
+    const pos = Engine.encodePosition(st);
+    const list = loadMistakes().filter(x => x.pos !== pos);
+    list.unshift({ pos, best: bestAction, rule2x2: st.rule2x2, source: source || 'guess', at: Date.now() });
+    if (list.length > 50) list.length = 50;
+    safeSetStorage(MISTAKES_KEY, JSON.stringify(list));
+  }
+
+  // Challenge link encoder (obfuscates solution action)
+  function encodeChallenge(st, act) {
+    const bytes = new TextEncoder().encode(JSON.stringify({ p: Engine.encodePosition(st), a: act, r: st.rule2x2 ? 1 : 0 }));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i] ^ 0x5a);
+    return btoa(bin).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  }
+  function decodeChallenge(tok) {
+    try {
+      let b64 = String(tok).replaceAll('-', '+').replaceAll('_', '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) ^ 0x5a;
+      const obj = JSON.parse(new TextDecoder().decode(bytes));
+      if (!obj || typeof obj.p !== 'string' || typeof obj.a !== 'number') return null;
+      const st = Engine.decodePosition(obj.p);
+      if (!st || !Engine.isLegalAction(st, obj.a)) return null;
+      return { state: st, action: obj.a };
+    } catch { return null; }
+  }
+  function buildChallengeUrl(st, act) {
+    const base = location.protocol === 'file:' ? CANONICAL_URL : (location.origin + location.pathname);
+    return base + '#challenge=' + encodeURIComponent(encodeChallenge(st, act));
   }
 
   function isViewingHistory() {
@@ -8527,7 +9678,7 @@ return exports.encodeQR;
   }
 
   function canUseEval() {
-    if (app.mode === 'study') return true;
+    if (app.mode === 'study') return !app.studyGuess;
     if (app.mode === 'setup') return false;
     if (app.mode === 'ai') return true;
     if (app.mode === 'local') {
@@ -8690,6 +9841,19 @@ return exports.encodeQR;
       dom.pendingPreview.removeAttribute('role');
       dom.pendingPreview.removeAttribute('aria-label');
       dom.pendingPreview.removeAttribute('title');
+    }
+
+    // Evaluation bar (fixed 12px/4px slot, 0px shift)
+    if (dom.evalBar && dom.evalBarFill) {
+      if (app.evalOn && app.evalResult && canUseEval() && !isSetup) {
+        dom.evalBar.classList.remove('eval-bar-hidden');
+        const p1Win = st.turn === Engine.P1 ? app.evalResult.winProb : (100 - app.evalResult.winProb);
+        const pct = Math.max(2, Math.min(98, Math.round(p1Win)));
+        dom.evalBarFill.style.setProperty('--eval-pct', pct + '%');
+        dom.evalBar.title = `${t('p1Name')} ${pct}% / ${t('p2Name')} ${100 - pct}%`;
+      } else {
+        dom.evalBar.classList.add('eval-bar-hidden');
+      }
     }
 
     // Eval summary box (safe DOM nodes)
@@ -8872,6 +10036,8 @@ return exports.encodeQR;
     dom.resumeAiBtn.hidden = !showResumeAi;
     dom.backToStudyBtn.hidden = !app.studyReturnSnap || app.mode === 'study';
     dom.winShareBtn.hidden = app.mode === 'setup' || (!st.finished && !isResignWin);
+    if (dom.reviewBtn) dom.reviewBtn.hidden = !(app.mode !== 'setup' && app.mode !== 'study' && st.finished && app.history.length >= 4 && !app.reviewRunning);
+    if (dom.shareChallengeBtn) dom.shareChallengeBtn.hidden = !(app.mode === 'study' && app.studyIndex < app.studyStates.length - 1);
 
     // Play bar buttons
     dom.undoBtn.disabled = app.historyIndex <= 0 || (app.mode === 'pvp' && app.pvp.spectator);
@@ -9031,7 +10197,12 @@ return exports.encodeQR;
   function startNewGame(customState = null) {
     cancelAi();
     stopStudyAuto();
+    app.reviewToken++;
+    app.reviewRunning = false;
+    if (dom.reviewPanel) dom.reviewPanel.hidden = true;
     app.studyReturnSnap = null;
+    app.challengeHidden = false;
+    app.studyGuess = false;
     app.pvp.disconnectedBy = null;
     app.pvp.resignedWinner = 0;
 
@@ -9073,7 +10244,7 @@ return exports.encodeQR;
   }
 
   function renderStudyCatalog() {
-    const cats = ['all', 'opening', 'tactics', 'endgame', 'variant'];
+    const cats = ['all', 'opening', 'tactics', 'endgame', 'variant', 'mistakes'];
     dom.studyCats.innerHTML = '';
     for (const c of cats) {
       const btn = document.createElement('button');
@@ -9088,6 +10259,48 @@ return exports.encodeQR;
       dom.studyCats.appendChild(btn);
     }
 
+    dom.studyList.innerHTML = '';
+    if (app.studyCat === 'mistakes') {
+      const mistakes = loadMistakes();
+      dom.studyMistakeBar.hidden = false;
+      dom.studyMistakeCount.textContent = t('mistakeCountLabel', { n: mistakes.length });
+      dom.clearMistakesBtn.disabled = mistakes.length === 0;
+      if (!mistakes.length) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = t('mistakesEmpty');
+        dom.studyList.appendChild(p);
+        return;
+      }
+      for (const m of mistakes) {
+        const st = Engine.decodePosition(m.pos);
+        if (!st) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'study-item';
+        btn.innerHTML = `<strong>${escapeHtml(t('studyCat_mistakes'))} · ${escapeHtml(m.source)}</strong><small>${escapeHtml(m.pos)}</small>`;
+        btn.addEventListener('click', () => {
+          dom.studyDialog.close();
+          enterStudyItem({
+            id: 'mistake-' + m.at,
+            cat: 'mistakes',
+            title: { en: t('studyCat_mistakes') },
+            note: { en: '' },
+            startPosition: m.pos,
+            rule2x2: st.rule2x2,
+            moves: [m.best]
+          });
+          app.studyGuess = true;
+          app.challengeHidden = true;
+          dom.studyStatus.textContent = t('studyChallengeLoaded');
+          renderAll();
+        });
+        dom.studyList.appendChild(btn);
+      }
+      return;
+    }
+    dom.studyMistakeBar.hidden = true;
+
     const q = (dom.studySearch.value || '').trim().toLowerCase();
     const list = Classics.list().filter(it => {
       if (app.studyCat !== 'all' && it.cat !== app.studyCat) return false;
@@ -9097,7 +10310,6 @@ return exports.encodeQR;
       return title.includes(q) || note.includes(q) || it.id.includes(q);
     });
 
-    dom.studyList.innerHTML = '';
     for (const it of list) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -9120,6 +10332,11 @@ return exports.encodeQR;
     app.mode = 'study';
     app.studyItem = item;
     app.studyGuess = false;
+    app.challengeHidden = false;
+    app.guessHintLevel = 0;
+    app.guessAttempted = new Set();
+    app.guessCorrect = 0;
+    app.guessTotal = 0;
     app.studyStates = [];
 
     let st = item.startPosition
@@ -9167,24 +10384,153 @@ return exports.encodeQR;
     dom.studyFirstBtn.disabled = app.studyIndex <= 0;
     dom.studyPrevBtn.disabled = app.studyIndex <= 0;
     dom.studyNextBtn.disabled = app.studyIndex >= app.studyStates.length - 1;
-    dom.studyEvalBtn.setAttribute('aria-pressed', String(app.evalOn));
+    dom.studyEvalBtn.disabled = app.studyGuess;
+    dom.studyEvalBtn.setAttribute('aria-pressed', String(app.evalOn && !app.studyGuess));
     dom.studyGuessBtn.setAttribute('aria-pressed', String(app.studyGuess));
+    const showGuessTools = app.studyGuess && app.studyIndex < app.studyStates.length - 1;
+    if (dom.studyHintBtn) dom.studyHintBtn.hidden = !showGuessTools;
+    if (dom.studyRevealBtn) dom.studyRevealBtn.hidden = !showGuessTools;
+    dom.studyMoves.hidden = app.challengeHidden;
     const activeStudyChip = dom.studyMoves.querySelector('.is-active');
     if (activeStudyChip && activeStudyChip.scrollIntoView) {
       activeStudyChip.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   }
 
+  function formatGuessStatus(base) {
+    return app.guessTotal > 0 ? `${base} · ${t('studyGuessStats', { ok: app.guessCorrect, total: app.guessTotal })}` : base;
+  }
+
   function handleStudyGuess(action) {
     if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+    const st = app.studyStates[app.studyIndex];
     const expected = app.studyItem.moves[app.studyIndex];
+    const isFirst = !app.guessAttempted.has(app.studyIndex);
+    let ok = false, goodDiff = -1;
     if (action === expected) {
+      ok = true;
+    } else if (Engine.isLegalAction(st, action)) {
+      const ev = AI.evaluatePosition(st, { strength: 'fast', opponentLevel: 6 });
+      const cBook = ev.candidates.find(c => c.action === expected);
+      const cAct = ev.candidates.find(c => c.action === action);
+      if (cBook && cAct) {
+        const diff = cBook.winProb - cAct.winProb;
+        if (diff <= 3) { ok = true; goodDiff = Math.max(0, Math.round(diff)); }
+      }
+    }
+    if (isFirst) {
+      app.guessAttempted.add(app.studyIndex);
+      app.guessTotal++;
+      if (ok) app.guessCorrect++;
+    }
+    if (ok) {
+      const wasCh = app.challengeHidden;
+      app.challengeHidden = false;
+      app.guessHintLevel = 0;
+      const msg = goodDiff >= 0
+        ? t('studyGuessGood', { move: Engine.formatActionToken(expected), diff: goodDiff })
+        : t('studyGuessCorrect');
       app.studyIndex++;
-      dom.studyStatus.textContent = t('studyGuessCorrect');
+      dom.studyStatus.textContent = formatGuessStatus(msg);
+      if (wasCh && app.studyIndex >= app.studyStates.length - 1) {
+        showToast(t('studyChallengeSolved', { move: Engine.formatActionToken(expected) }));
+      }
       renderAll();
     } else {
-      dom.studyStatus.textContent = t('studyGuessWrong', { hint: Engine.formatActionToken(expected) });
+      saveMistake(st, expected, 'guess');
+      dom.studyStatus.textContent = formatGuessStatus(t('studyGuessWrong', { hint: app.guessHintLevel >= 1 ? Engine.formatActionToken(expected) : '?' }));
     }
+  }
+
+  // Post-game review: async scan for top 3 blunders
+  function startPostGameReview() {
+    if (app.reviewRunning || app.history.length < 4) return;
+    app.reviewRunning = true;
+    const tok = ++app.reviewToken;
+    dom.reviewPanel.hidden = false;
+    dom.reviewProgressWrap.hidden = false;
+    dom.reviewProgressBar.style.width = '0%';
+    dom.reviewChart.hidden = true;
+    dom.reviewList.textContent = '';
+    dom.reviewBtn.hidden = true;
+
+    const total = app.history.length - 1;
+    const p1Probs = new Array(app.history.length).fill(50);
+    const drops = [];
+    let idx = 0;
+
+    function step() {
+      if (tok !== app.reviewToken) return;
+      if (idx < app.history.length) {
+        dom.reviewStatus.textContent = t('reviewScanning', { cur: idx + 1, total: app.history.length });
+        dom.reviewProgressBar.style.width = Math.round(((idx + 1) / app.history.length) * 100) + '%';
+        const st = app.history[idx];
+        if (st.finished) {
+          p1Probs[idx] = st.winner === Engine.P1 ? 100 : (st.winner === Engine.P2 ? 0 : 50);
+        } else {
+          const ev = AI.evaluatePosition(st, { strength: 'fast', opponentLevel: 6 });
+          p1Probs[idx] = st.turn === Engine.P1 ? ev.winProb : (100 - ev.winProb);
+        }
+        if (idx >= 1) {
+          const prevSt = app.history[idx - 1];
+          const prevTurn = prevSt.turn;
+          const before = prevTurn === Engine.P1 ? p1Probs[idx - 1] : (100 - p1Probs[idx - 1]);
+          const after = prevTurn === Engine.P1 ? p1Probs[idx] : (100 - p1Probs[idx]);
+          const drop = before - after;
+          const lastAct = st.moves[st.moves.length - 1];
+          if (drop >= 8 && (app.mode !== 'ai' || prevTurn === app.humanPlayer)) {
+            drops.push({ ply: idx - 1, move: Engine.formatActionToken(lastAct), from: Math.round(before), to: Math.round(after), drop });
+            if (drop >= 14) {
+              const bEv = AI.evaluatePosition(prevSt, { strength: 'fast', opponentLevel: 6 });
+              if (bEv.bestAction >= 0) saveMistake(prevSt, bEv.bestAction, 'review');
+            }
+          }
+        }
+        idx++;
+        setTimeout(step, 16);
+        return;
+      }
+
+      app.reviewRunning = false;
+      dom.reviewProgressWrap.hidden = true;
+      dom.reviewChart.textContent = '';
+      const mid = document.createElementNS(SVG_NS, 'line');
+      mid.setAttribute('x1', '0'); mid.setAttribute('y1', '32'); mid.setAttribute('x2', '280'); mid.setAttribute('y2', '32');
+      mid.setAttribute('stroke', '#888'); mid.setAttribute('stroke-opacity', '0.35'); mid.setAttribute('stroke-dasharray', '4 3');
+      dom.reviewChart.appendChild(mid);
+      const pts = p1Probs.map((p, i) => `${(total > 0 ? (i / total) * 280 : 140).toFixed(1)},${(58 - (p / 100) * 52).toFixed(1)}`).join(' ');
+      const poly = document.createElementNS(SVG_NS, 'polyline');
+      poly.setAttribute('fill', 'none'); poly.setAttribute('stroke', 'var(--accent)'); poly.setAttribute('stroke-width', '2.2');
+      poly.setAttribute('points', pts); poly.setAttribute('stroke-linejoin', 'round');
+      dom.reviewChart.appendChild(poly);
+      dom.reviewChart.hidden = false;
+
+      drops.sort((a, b) => b.drop - a.drop);
+      const top3 = drops.slice(0, 3);
+      if (!top3.length) {
+        dom.reviewStatus.textContent = t('reviewNoBlunders');
+      } else {
+        dom.reviewStatus.textContent = t('reviewSummary', { n: top3.length });
+        for (const d of top3) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'review-item';
+          const lbl = document.createElement('span');
+          lbl.textContent = t('reviewMoveDrop', { ply: d.ply + 1, move: d.move, from: d.from, to: d.to });
+          const badge = document.createElement('span');
+          badge.className = 'review-drop';
+          badge.textContent = `-${Math.round(d.drop)}%`;
+          btn.append(lbl, badge);
+          btn.addEventListener('click', () => {
+            app.evalOn = true;
+            jumpToHistory(d.ply);
+          });
+          dom.reviewList.appendChild(btn);
+        }
+      }
+      renderStatusAndControls();
+    }
+    setTimeout(step, 16);
   }
 
   // ===== Endgame Setup Mode =====
@@ -9647,6 +10993,27 @@ return exports.encodeQR;
       return;
     }
 
+    const chTok = hashParams.get('challenge');
+    if (chTok) {
+      const ch = decodeChallenge(chTok);
+      if (ch) {
+        enterStudyItem({
+          id: 'shared-challenge',
+          cat: 'tactics',
+          title: { en: t('studyChallengeTitle') },
+          note: { en: '' },
+          startPosition: Engine.encodePosition(ch.state),
+          rule2x2: ch.state.rule2x2,
+          moves: [ch.action]
+        });
+        app.studyGuess = true;
+        app.challengeHidden = true;
+        dom.studyStatus.textContent = t('studyChallengeLoaded');
+        renderAll();
+        return;
+      }
+    }
+
     const pos = params.get('pos') || hashParams.get('pos');
     const movesStr = params.get('moves') || hashParams.get('moves');
     const hasRuleParam = params.has('r') || hashParams.has('r');
@@ -9737,6 +11104,15 @@ return exports.encodeQR;
     }
     dom.studySearch.placeholder = t('studySearchPlaceholder');
     dom.ioImportInput.placeholder = t('ioImportPlaceholder');
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      const tk = THEME_PRESETS[sw.dataset.theme];
+      if (tk) {
+        const name = t(tk.labelKey);
+        sw.setAttribute('aria-label', name);
+        sw.title = name;
+      }
+    }
+    applyTheme(app.themePref);
     renderAll();
   }
 
@@ -9753,7 +11129,7 @@ return exports.encodeQR;
     });
 
     dom.levelSelect.addEventListener('change', () => {
-      app.aiLevel = Number(dom.levelSelect.value) || 4;
+      app.aiLevel = Number(dom.levelSelect.value) || 2;
       saveLocalState();
       renderAll();
     });
@@ -9765,6 +11141,35 @@ return exports.encodeQR;
     });
 
     dom.help.addEventListener('click', () => dom.helpDialog.showModal());
+
+    // R163 Theme swatches + custom picker
+    for (const sw of document.querySelectorAll('.theme-swatch')) {
+      sw.addEventListener('click', () => {
+        const k = sw.dataset.theme;
+        if (THEME_PRESETS[k]) { safeSetStorage(THEME_KEY, k); applyTheme(k); }
+      });
+    }
+    if (dom.customThemeColor) {
+      dom.customThemeColor.addEventListener('input', ev => {
+        const val = ev.target.value;
+        if (/^#[0-9a-f]{6}$/i.test(val)) {
+          const pref = 'custom:' + val.toLowerCase();
+          safeSetStorage(THEME_KEY, pref);
+          applyTheme(pref);
+        }
+      });
+    }
+
+    // Post-game review buttons
+    if (dom.reviewBtn) dom.reviewBtn.addEventListener('click', startPostGameReview);
+    if (dom.reviewCloseBtn) {
+      dom.reviewCloseBtn.addEventListener('click', () => {
+        app.reviewToken++;
+        app.reviewRunning = false;
+        dom.reviewPanel.hidden = true;
+        renderStatusAndControls();
+      });
+    }
 
     dom.quickShareBtn.addEventListener('click', () => {
       dom.shareRoomBox.hidden = !(app.mode === 'pvp' && app.pvp.roomCode);
@@ -9792,7 +11197,7 @@ return exports.encodeQR;
         newGameArmed = true;
         dom.newGameBtn.classList.add('is-confirming');
         showToast(t('newGameConfirm'), dom.newGameBtn);
-        newGameArmTimer = setTimeout(clearNewGameArm, 2500);
+        newGameArmTimer = setTimeout(clearNewGameArm, 3000);
         return;
       }
       clearNewGameArm();
@@ -9868,10 +11273,15 @@ return exports.encodeQR;
 
     // Mode dialog
     dom.rule2x2ToggleBtn.addEventListener('click', () => {
-      app.rule2x2 = !app.rule2x2;
-      renderStatusAndControls();
-      startNewGame(Engine.createInitialState({ rule2x2: app.rule2x2 }));
-      showToast(app.rule2x2 ? t('rule2x2Toast') : t('ruleStandardToast'), dom.rule2x2ToggleBtn);
+      const toggle = () => {
+        app.rule2x2 = !app.rule2x2;
+        renderStatusAndControls();
+        startNewGame(Engine.createInitialState({ rule2x2: app.rule2x2 }));
+        showToast(app.rule2x2 ? t('rule2x2Toast') : t('ruleStandardToast'), dom.rule2x2ToggleBtn);
+      };
+      const st = activeState();
+      if (app.history.length > 2 && !st.finished) armConfirm(dom.rule2x2ToggleBtn, 'confirmRuleReset', toggle);
+      else toggle();
     });
 
     dom.soloAiBtn.addEventListener('click', () => {
@@ -9969,16 +11379,64 @@ return exports.encodeQR;
         renderAll();
       }, 900);
     });
-    dom.studyEvalBtn.addEventListener('click', () => { app.evalOn = !app.evalOn; renderAll(); });
+    dom.studyEvalBtn.addEventListener('click', () => { if (app.studyGuess) return; app.evalOn = !app.evalOn; renderAll(); });
     dom.studyGuessBtn.addEventListener('click', () => {
       app.studyGuess = !app.studyGuess;
-      dom.studyStatus.textContent = app.studyGuess ? t('studyGuessPrompt') : '';
+      if (app.studyGuess) {
+        app.evalBeforeGuess = app.evalOn;
+        app.guessHintLevel = 0;
+        dom.studyStatus.textContent = formatGuessStatus(t('studyGuessPrompt'));
+      } else {
+        app.evalOn = app.evalBeforeGuess;
+        app.challengeHidden = false;
+        dom.studyStatus.textContent = '';
+      }
       renderAll();
+    });
+    dom.studyHintBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const expected = app.studyItem.moves[app.studyIndex];
+      app.guessHintLevel = Math.min(2, app.guessHintLevel + 1);
+      if (expected < 16) dom.studyStatus.textContent = t('studyHintPhaseGive');
+      else {
+        const sq = expected - 16;
+        dom.studyStatus.textContent = t('studyHintPhasePlace', { hint: `${Engine.COLS[sq & 3]}${Engine.ROWS[sq >> 2]}` });
+      }
+    });
+    dom.studyRevealBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const expected = app.studyItem.moves[app.studyIndex];
+      app.challengeHidden = false;
+      app.studyIndex++;
+      dom.studyStatus.textContent = t('studyChallengeSolved', { move: Engine.formatActionToken(expected) });
+      renderAll();
+    });
+    dom.studyChallengeBtn.addEventListener('click', () => {
+      if (!app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const url = buildChallengeUrl(app.studyStates[app.studyIndex], app.studyItem.moves[app.studyIndex]);
+      showQrPopup(url, 'qrCaption');
+      copyText(url, dom.studyChallengeBtn);
+      showToast(t('challengeCopiedToast'), dom.studyChallengeBtn);
+    });
+    dom.shareChallengeBtn.addEventListener('click', () => {
+      if (app.mode !== 'study' || !app.studyItem || app.studyIndex >= app.studyStates.length - 1) return;
+      const url = buildChallengeUrl(app.studyStates[app.studyIndex], app.studyItem.moves[app.studyIndex]);
+      copyText(url, dom.shareChallengeBtn);
+      showToast(t('challengeCopiedToast'), dom.shareChallengeBtn);
+    });
+    dom.clearMistakesBtn.addEventListener('click', () => {
+      armConfirm(dom.clearMistakesBtn, 'confirmClear', () => {
+        safeRemoveStorage(MISTAKES_KEY);
+        renderStudyCatalog();
+      });
     });
     dom.studyTakeoverBtn.addEventListener('click', () => {
       stopStudyAuto();
       const snap = { item: app.studyItem, index: app.studyIndex };
       const st = activeState();
+      if (app.studyGuess) app.evalOn = app.evalBeforeGuess;
+      app.studyGuess = false;
+      app.challengeHidden = false;
       app.mode = 'ai';
       app.studyReturnSnap = snap;
       app.humanPlayer = st.turn;
@@ -10010,10 +11468,15 @@ return exports.encodeQR;
       dom.shareDialog.showModal();
     });
     dom.setupClearBtn.addEventListener('click', () => {
-      app.setupBoard.fill(-1);
-      app.setupPending = -1;
-      app.setupSelectedPiece = 0;
-      renderAll();
+      const hasAny = app.setupPending >= 0 || app.setupBoard.some(v => v >= 0);
+      const doClear = () => {
+        app.setupBoard.fill(-1);
+        app.setupPending = -1;
+        app.setupSelectedPiece = 0;
+        renderAll();
+      };
+      if (hasAny) armConfirm(dom.setupClearBtn, 'confirmClear', doClear);
+      else doClear();
     });
     dom.setupCancelBtn.addEventListener('click', () => {
       if (app.setupBeforeSnap) {
@@ -10082,12 +11545,14 @@ return exports.encodeQR;
     dom.copyLinkBtn.addEventListener('click', () => copyText(buildShareUrl(true), dom.copyLinkBtn));
     dom.resignBtn.addEventListener('click', () => {
       if (app.mode !== 'pvp' || app.pvp.spectator || !app.pvp.session) return;
-      app.pvp.session.send({ type: 'resign', player: app.pvp.myPlayer });
-      app.pvp.disconnectedBy = 'resign';
-      app.pvp.resignedWinner = Engine.opponent(app.pvp.myPlayer);
-      if (app.pvp.role === 'host') broadcastSpectatorSync();
-      dom.pvpDialog.close();
-      renderAll();
+      armConfirm(dom.resignBtn, 'confirmResign', () => {
+        app.pvp.session.send({ type: 'resign', player: app.pvp.myPlayer });
+        app.pvp.disconnectedBy = 'resign';
+        app.pvp.resignedWinner = Engine.opponent(app.pvp.myPlayer);
+        if (app.pvp.role === 'host') broadcastSpectatorSync();
+        dom.pvpDialog.close();
+        renderAll();
+      });
     });
     dom.leaveRoomBtn.addEventListener('click', () => {
       dom.pvpDialog.close();
@@ -10157,6 +11622,8 @@ return exports.encodeQR;
       dom.errorResetBtn.addEventListener('click', () => {
         safeRemoveStorage(STORAGE_KEY);
         safeRemoveStorage(LANG_KEY);
+        safeRemoveStorage(THEME_KEY);
+        safeRemoveStorage(MISTAKES_KEY);
         history.go(0);
       });
     }
@@ -10186,9 +11653,14 @@ return exports.encodeQR;
   bindEvents();
   restoreInitialState();
 
+  const savedTheme = safeGetStorage(THEME_KEY);
+  if (savedTheme && (THEME_PRESETS[savedTheme] || /^custom:#[0-9a-f]{6}$/i.test(savedTheme))) {
+    app.themePref = savedTheme;
+  }
   const urlLang = new URLSearchParams(location.search).get('lang');
   const savedLang = safeGetStorage(LANG_KEY) || 'auto';
   applyLanguage(urlLang && messages[urlLang] ? urlLang : savedLang);
+  dom.levelSelect.value = String(app.aiLevel);
   scheduleAiIfNeeded();
 })();
 </script>
