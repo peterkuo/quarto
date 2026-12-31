@@ -1473,7 +1473,7 @@
     if (!it) return;
     dom.studyTitle.textContent = it.title[currentLang()] || it.title.en;
     const note = it.note[currentLang()] || it.note.en;
-    dom.studyNote.textContent = note;
+    dom.studyNote.textContent = app.studyGuess && app.studyIndex < it.moves.length ? '' : note;
     dom.studyNote.hidden = !note;
 
     dom.studyMoves.innerHTML = '';
@@ -1484,7 +1484,7 @@
       if (i === 0) btn.textContent = t('studyStartChip');
       else {
         const act = it.moves[i - 1];
-        btn.textContent = `${i}.${Engine.formatActionToken(act)}`;
+        btn.textContent = `${i}.${app.studyGuess && i > app.studyIndex ? '?' : Engine.formatActionToken(act)}`;
       }
       btn.addEventListener('click', () => {
         stopStudyAuto();

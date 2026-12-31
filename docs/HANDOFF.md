@@ -85,3 +85,7 @@
   - `node --test tools/verify.mjs`：**18/18 PASS**；`node tools/audit-quarto.mjs`：**Gate 1/2/3/5 PASS**。
   - `stability-lint quarto`：**0 error(s), 0 warn(s)**；`stability-smoke quarto`：**8/8 gates PASS**。
   - 無頭 Edge v2 驗證：手機 `.topbar=44px`、`rawGap=11px`、按鈕全 `44px`、`overflow=false`、`overlap=false`、`evalShift=(0,0)px`、6 色票與自訂深色推導正常、桌機棋盤 `560×560`、0 錯誤。
+
+## 2026-12-29 · wave4 QUARTO-P2-001
+
+已修正「猜著模式揭示落子答案」。Chrome 本機與離線版回測及專案驗證 18 項通過，靜態檢查無新增項目。v005 僅本機預覽，未提交、未發布。
